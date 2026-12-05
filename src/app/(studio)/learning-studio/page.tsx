@@ -8,6 +8,7 @@ import { ProgramGrid, StatBand } from "@/components/marketing/learning-studio/Po
 import { ProgrammeMarquee } from "@/components/marketing/learning-studio/ProgrammeMarquee";
 import { StudioFaq, type Faq } from "@/components/marketing/learning-studio/StudioFaq";
 import { StudioEnquire } from "@/components/marketing/learning-studio/StudioParts";
+import { Ambient } from "@/components/ui/ambient";
 
 /*
  * /learning-studio: the hub. One line, then the split straight away:
@@ -105,7 +106,8 @@ export default function LearningStudioHub() {
       </noscript>
 
       {/* ── Hero ── */}
-      <section className="relative overflow-hidden bg-board pb-16 pt-28 text-chalk sm:pb-20 sm:pt-36">
+      <section className="relative isolate overflow-hidden bg-board pb-16 pt-28 text-chalk sm:pb-20 sm:pt-36">
+        <Ambient tone="dark" variant={1} />
         <div aria-hidden className="grid-dots pointer-events-none" />
         <div
           aria-hidden
@@ -164,7 +166,7 @@ export default function LearningStudioHub() {
       </Scene>
 
       {/* ── How we work ── */}
-      <Scene tone="dark" id="how" labelledBy="how-heading">
+      <Scene ambient={1} tone="dark" id="how" labelledBy="how-heading">
         <Inner>
           <Kicker tone="dark">How we work</Kicker>
           <Statement id="how-heading" className="mt-8">
@@ -177,7 +179,7 @@ export default function LearningStudioHub() {
       </Scene>
 
       {/* ── Our record ── */}
-      <Scene tone="cream" labelledBy="record">
+      <Scene ambient={2} tone="cream" labelledBy="record">
         <Inner>
           <Kicker tone="cream">Our record</Kicker>
           <h2 id="record" className="sx-focus mt-8 max-w-4xl font-playfair text-[clamp(2.2rem,6vw,4rem)] font-bold leading-[1.06] tracking-tight">

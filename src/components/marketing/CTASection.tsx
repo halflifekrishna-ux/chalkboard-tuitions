@@ -1,5 +1,6 @@
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
+import { Ambient } from "@/components/ui/ambient";
 
 /**
  * CTASection — the closing call-to-action band that ends a page. Server
@@ -20,7 +21,8 @@ export function CTASection({
   secondary?: { label: string; href: string; external?: boolean };
 }) {
   return (
-    <section className="bg-board-deep text-chalk py-16 sm:py-20">
+    <section className="relative isolate bg-board-deep text-chalk py-16 sm:py-20 overflow-clip">
+      <Ambient tone="dark" variant={1} />
       <Container>
         <div
           className="relative overflow-hidden rounded-3xl border border-chalk-yellow/15 px-6 py-12 sm:px-12 sm:py-16 text-center"

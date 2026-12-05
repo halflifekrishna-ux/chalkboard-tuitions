@@ -54,13 +54,8 @@ export default function AboutPage() {
           <SectionHeading align="left" eyebrow="Our Philosophy" title="Learning is personal. So is trust." />
           <div className="mt-6 space-y-4 text-gray-600 leading-relaxed">
             <p>
-              Big classrooms lose children. Crowded tuition rooms lose them faster. Keep the room small
-              enough that a teacher knows every child&rsquo;s name, pace and blind spots, and progress
-              stops being a surprise.
-            </p>
-            <p>
-              We did not arrive at that from theory. We watched it work, for years, in one teacher&rsquo;s
-              classes.
+              Keep the room small enough that a teacher knows every child&rsquo;s name, pace and blind
+              spots. We watched that work for years, in one teacher&rsquo;s classes.
             </p>
           </div>
         </Container>
@@ -108,9 +103,7 @@ export default function AboutPage() {
         <Container size="narrow">
           <SectionHeading align="left" eyebrow="Our Future" title="Learning for every stage of life" />
           <p className="mt-6 text-gray-600 dark:text-chalk/70 leading-relaxed">
-            Chalkboard is growing from school tuitions into a broader learning ecosystem, supporting
-            students, colleges and organisations alike. The mission stays the same at every stage:
-            personal, measurable, trustworthy learning.
+            School tuitions, college programmes and training for teams at work, taught the same way.
           </p>
         </Container>
       </Section>

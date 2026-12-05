@@ -426,3 +426,25 @@ section { @apply scroll-mt-20; }
 @keyframes fromBelow { from { transform: translateY(140px) scale(0.85); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes fromRight { from { transform: translate(120px, 40px) rotate(8deg); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes wordmarkSlide { from { transform: translateX(5%); } to { transform: translateX(-35%); } }
+
+/* ── Ambient: slow looping light behind sections (components/ui/ambient.tsx) ──
+   Two soft glows drift on 30 to 40 s loops over a faint chalk ruling. Plain
+   radial gradients moved by transform only, so they run on the compositor. */
+.amb-orb { position: absolute; width: 70vmax; height: 70vmax; border-radius: 9999px; }
+.amb-dark .amb-orb-1 { background: radial-gradient(closest-side, color-mix(in srgb, var(--chalk-yellow) 13%, transparent), transparent 70%); }
+.amb-dark .amb-orb-2 { background: radial-gradient(closest-side, color-mix(in srgb, var(--signal-green) 26%, transparent), transparent 70%); }
+.amb-light .amb-orb-1 { background: radial-gradient(closest-side, color-mix(in srgb, var(--gold) 16%, transparent), transparent 70%); }
+.amb-light .amb-orb-2 { background: radial-gradient(closest-side, color-mix(in srgb, var(--signal-green) 10%, transparent), transparent 70%); }
+.amb-v0 .amb-orb-1 { left: -25vmax; top: -30vmax; }  .amb-v0 .amb-orb-2 { right: -30vmax; bottom: -35vmax; }
+.amb-v1 .amb-orb-1 { right: -25vmax; top: -25vmax; } .amb-v1 .amb-orb-2 { left: -30vmax; bottom: -30vmax; }
+.amb-v2 .amb-orb-1 { left: 20%; top: -40vmax; }      .amb-v2 .amb-orb-2 { left: -20vmax; bottom: -40vmax; }
+.amb-lines { position: absolute; inset: -40px 0 0 0; background-image: repeating-linear-gradient(0deg, transparent 0 39px, color-mix(in srgb, var(--chalk) 3.5%, transparent) 39px 40px); }
+.amb-light .amb-lines { background-image: repeating-linear-gradient(0deg, transparent 0 39px, color-mix(in srgb, var(--ink) 4%, transparent) 39px 40px); }
+@media (prefers-reduced-motion: no-preference) {
+  .amb-orb-1 { animation: ambDriftA 34s ease-in-out infinite alternate; }
+  .amb-orb-2 { animation: ambDriftB 41s ease-in-out infinite alternate; }
+  .amb-lines { animation: ambLines 18s linear infinite; }
+}
+@keyframes ambDriftA { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(18vmax, 12vmax) scale(1.15); } 100% { transform: translate(6vmax, 22vmax) scale(0.95); } }
+@keyframes ambDriftB { 0% { transform: translate(0, 0) scale(1.05); } 50% { transform: translate(-20vmax, -10vmax) scale(0.9); } 100% { transform: translate(-8vmax, -20vmax) scale(1.12); } }
+@keyframes ambLines { to { transform: translateY(40px); } }

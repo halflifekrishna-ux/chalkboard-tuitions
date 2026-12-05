@@ -28,7 +28,8 @@
     .sx-focus {
       animation: sx-focus linear both;
       animation-timeline: view();
-      animation-range: entry 5% cover 38%;
+      /* Sharp by the time the whole heading is on screen, never blurred mid-screen. */
+      animation-range: entry 0% entry 90%;
     }
     /* Gold hairlines that draw themselves. */
     .sx-draw {
@@ -60,7 +61,7 @@
 }
 @keyframes sx-focus {
   from {
-    filter: blur(14px);
+    filter: blur(8px);
     transform: scale(0.97);
   }
 }

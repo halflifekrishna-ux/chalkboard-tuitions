@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Ambient } from "@/components/ui/ambient";
 
 /**
  * The Learning Studio's page kit. One idea per section, big type, a lot of
@@ -22,23 +23,27 @@ export function Scene({
   className,
   children,
   labelledBy,
+  ambient = 0,
 }: {
   tone: Tone;
   id?: string;
   className?: string;
   children: React.ReactNode;
   labelledBy?: string;
+  /** Where the looping background glows start (0 to 2), or false for none. */
+  ambient?: 0 | 1 | 2 | false;
 }) {
   return (
     <section
       id={id}
       aria-labelledby={labelledBy}
       className={cn(
-        "relative scroll-mt-16 overflow-clip py-24 sm:py-32",
+        "relative isolate scroll-mt-16 overflow-clip py-24 sm:py-32",
         tone === "dark" ? "bg-board text-chalk" : "bg-chalk text-ink",
         className
       )}
     >
+      {ambient !== false && <Ambient tone={tone === "dark" ? "dark" : "light"} variant={ambient} />}
       {children}
     </section>
   );

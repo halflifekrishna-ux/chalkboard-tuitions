@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, lazy, useState } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
 
 const Spline = lazy(() => import("@splinetool/react-spline"));
@@ -8,21 +8,26 @@ const Spline = lazy(() => import("@splinetool/react-spline"));
 interface SplineSceneProps {
   scene: string;
   className?: string;
+  /** A still of the scene, shown until the live scene is ready. */
+  poster?: string;
 }
 
-function Loader() {
+/**
+ * A still of the same robot, same framing. It is on screen from the first
+ * paint, so there is never a loading screen: the live 3D scene loads behind it
+ * and cross-fades in once it is ready.
+ */
+function Poster({ src, hidden }: { src: string; hidden: boolean }) {
   return (
-    <div className="w-full h-full flex items-center justify-center">
-      <div className="flex flex-col items-center gap-4">
-        <div className="relative w-12 h-12">
-          <div className="absolute inset-0 rounded-full border-2 border-chalk-yellow/20" />
-          <div className="absolute inset-0 rounded-full border-2 border-t-chalk-yellow animate-spin" />
-        </div>
-        <span className="text-chalk/40 text-xs font-sans tracking-wider uppercase">
-          Loading...
-        </span>
-      </div>
-    </div>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt=""
+      aria-hidden
+      fetchPriority="high"
+      decoding="async"
+      className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${hidden ? "opacity-0" : "opacity-100"}`}
+    />
   );
 }
 
@@ -37,9 +42,9 @@ function SceneFallback() {
       className="w-full h-full"
       aria-hidden
       style={{
-        backgroundColor: "#1e3a2f",
+        backgroundColor: "var(--board)",
         backgroundImage:
-          "radial-gradient(ellipse 70% 55% at 50% 45%, rgba(244,196,48,0.16) 0%, transparent 70%), repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(255,255,255,0.035) 27px, rgba(255,255,255,0.035) 28px)",
+          "radial-gradient(ellipse 70% 55% at 50% 45%, color-mix(in srgb, var(--chalk-yellow) 16%, transparent) 0%, transparent 70%), repeating-linear-gradient(0deg, transparent, transparent 27px, color-mix(in srgb, var(--chalk) 3.5%, transparent) 27px, color-mix(in srgb, var(--chalk) 3.5%, transparent) 28px)",
       }}
     />
   );
@@ -50,10 +55,10 @@ function TapHint() {
   return (
     <span className="flex flex-col items-center gap-1.5">
       <span className="relative flex h-7 w-7 items-center justify-center">
-        <span className="absolute inset-0 animate-ping rounded-full bg-chalk/15" style={{ animationDuration: "2.6s" }} />
+        <span className="absolute inset-0 motion-safe:animate-ping rounded-full bg-chalk/15" style={{ animationDuration: "2.6s" }} />
         <span className="h-2 w-2 rounded-full bg-chalk/50" />
       </span>
-      <span className="font-sans text-[9px] uppercase tracking-[0.16em] text-chalk/35">tap here</span>
+      <span className="font-sans text-[11px] text-chalk/60">Tap here</span>
     </span>
   );
 }
@@ -66,16 +71,34 @@ function TapHint() {
  * appear once the scene has actually loaded — inviting someone to drag a blank
  * panel is worse than saying nothing. It fades out on first interaction.
  */
-export function SplineScene({ scene, className }: SplineSceneProps) {
+export function SplineScene({ scene, className, poster }: SplineSceneProps) {
   const [loaded, setLoaded] = useState(false);
   const [touched, setTouched] = useState(false);
+  // The 3D runtime is large. Start it only once the page has finished loading
+  // and the browser is idle, so the text and buttons are usable first.
+  const [start, setStart] = useState(false);
+  useEffect(() => {
+    const go = () => {
+      const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+      if (ric) ric(() => setStart(true), { timeout: 2500 });
+      else setTimeout(() => setStart(true), 600);
+    };
+    if (document.readyState === "complete") go();
+    else window.addEventListener("load", go, { once: true });
+    return () => window.removeEventListener("load", go);
+  }, []);
 
   return (
     <ErrorBoundary label="SplineScene" fallback={<SceneFallback />}>
       <div className="relative h-full w-full" onPointerDown={() => setTouched(true)}>
-        <Suspense fallback={<Loader />}>
-          <Spline scene={scene} className={className} onLoad={() => setLoaded(true)} />
-        </Suspense>
+        {poster && <Poster src={poster} hidden={loaded} />}
+        {start && (
+          <div className={`h-full w-full transition-opacity duration-700 ${loaded ? "opacity-100" : "opacity-0"}`}>
+            <Suspense fallback={null}>
+              <Spline scene={scene} className={className} onLoad={() => setLoaded(true)} />
+            </Suspense>
+          </div>
+        )}
 
         {/* Two quiet prompts either side of the model, where a thumb already
             rests, plus the drag hint underneath. All three disappear the moment
@@ -89,7 +112,7 @@ export function SplineScene({ scene, className }: SplineSceneProps) {
               <TapHint />
             </span>
             <span
-              className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-chalk/10 bg-board-deep/70 px-3 py-1.5 font-sans text-[10px] uppercase tracking-[0.18em] text-chalk/40 backdrop-blur-sm"
+              className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-chalk/10 bg-board-deep/70 px-3 py-1.5 font-sans text-xs text-chalk/70 backdrop-blur-sm"
               aria-hidden
             >
               Drag to explore

@@ -6,6 +6,7 @@ import { STUDIO_PAGES, studioAlternates, studioGraph, breadcrumbs } from "@/lib/
 import { CONTACT_EMAIL } from "@/lib/contact";
 import { Reveal } from "@/components/marketing/Reveal";
 import { Eyebrow } from "@/components/marketing/learning-studio/StudioParts";
+import { Ambient } from "@/components/ui/ambient";
 
 /*
  * /learning-studio/trainers — the supply side. It used to sit at the bottom of
@@ -60,7 +61,8 @@ export default function TrainersPage() {
       </noscript>
 
       {/* ── 1 · Hook ── */}
-      <section className="relative overflow-hidden bg-board-deep pb-20 pt-32 text-chalk sm:pb-24 sm:pt-40">
+      <section className="relative isolate overflow-hidden bg-board-deep pb-20 pt-32 text-chalk sm:pb-24 sm:pt-40">
+        <Ambient tone="dark" variant={1} />
         <div aria-hidden className="grid-dots pointer-events-none" />
         <Container className="relative z-10">
           <div className="max-w-3xl">
@@ -77,7 +79,8 @@ export default function TrainersPage() {
       </section>
 
       {/* ── 2 · Who we're looking for ── */}
-      <section className="relative py-20 text-board sm:py-24">
+      <section className="relative isolate py-20 text-board sm:py-24 overflow-clip">
+        <Ambient tone="light" variant={0} />
         <Container className="relative">
           <Reveal>
             <Eyebrow label="Who We Work With" />
@@ -106,7 +109,8 @@ export default function TrainersPage() {
       </section>
 
       {/* ── 3 · Act ── */}
-      <section className="relative border-t border-board/10 pb-24 pt-16 text-board sm:pb-28">
+      <section className="relative isolate border-t border-board/10 pb-24 pt-16 text-board sm:pb-28 overflow-clip">
+        <Ambient tone="light" variant={2} />
         <Container className="relative">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
             <Reveal className="min-w-0 lg:col-span-5">

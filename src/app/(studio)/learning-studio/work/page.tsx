@@ -7,6 +7,7 @@ import { Scene, Inner, Kicker } from "@/components/marketing/learning-studio/Sce
 import { ProgramTiles, StatBand } from "@/components/marketing/learning-studio/Portfolio";
 import { LessonPlayer } from "@/components/marketing/learning-studio/LessonPlayer";
 import { StudioEnquire } from "@/components/marketing/learning-studio/StudioParts";
+import { Ambient } from "@/components/ui/ambient";
 
 /*
  * /learning-studio/work: the portfolio. Numbers first, then three sample
@@ -111,7 +112,8 @@ export default function WorkPage() {
         <style>{`.reveal{opacity:1 !important;transform:none !important}`}</style>
       </noscript>
 
-      <section className="relative overflow-hidden bg-board pb-20 pt-32 text-chalk sm:pb-24 sm:pt-40">
+      <section className="relative isolate overflow-hidden bg-board pb-20 pt-32 text-chalk sm:pb-24 sm:pt-40">
+        <Ambient tone="dark" variant={1} />
         <div aria-hidden className="grid-dots pointer-events-none" />
         <Inner className="relative">
           <Kicker tone="dark">Our work</Kicker>
@@ -141,7 +143,7 @@ export default function WorkPage() {
         </Inner>
       </Scene>
 
-      <Scene tone="dark" id={LESSONS_ID} labelledBy="lessons-heading" className="py-20 sm:py-24">
+      <Scene ambient={1} tone="dark" id={LESSONS_ID} labelledBy="lessons-heading" className="py-20 sm:py-24">
         <Inner>
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:gap-16">
             <div className="lg:sticky lg:top-28">
@@ -171,7 +173,7 @@ export default function WorkPage() {
         </Inner>
       </Scene>
 
-      <Scene tone="cream" labelledBy="programs-heading" className="py-20 sm:py-24">
+      <Scene ambient={2} tone="cream" labelledBy="programs-heading" className="py-20 sm:py-24">
         <Inner>
           <Kicker tone="cream">Programs</Kicker>
           <h2 id="programs-heading" className="sx-focus mt-6 max-w-3xl font-playfair text-[clamp(2.2rem,6vw,4rem)] font-bold leading-[1.06] tracking-tight">

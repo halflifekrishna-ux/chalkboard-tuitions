@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { StaggerTestimonials } from "@/components/ui/stagger-testimonials";
 import { RATING } from "@/lib/reviews";
+import { Ambient } from "@/components/ui/ambient";
 
 const testimonials = [
   {
@@ -57,7 +58,8 @@ export function Testimonials() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="testimonials" className="py-24 chalk-bg relative overflow-hidden">
+    <section id="testimonials" className="py-24 isolate chalk-bg relative overflow-hidden">
+      <Ambient tone="dark" variant={1} />
       {/* Background accent */}
       <div
         className="absolute inset-0 opacity-30 pointer-events-none"

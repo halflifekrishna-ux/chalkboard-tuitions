@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { STUDIO_PAGES, STUDIO_ID, studioAlternates, studioGraph, studioUrl, breadcrumbs } from "@/lib/studio";
 import { CLUSTERS, POSTS, postPath } from "@/lib/insights";
 import { Scene, Inner, Kicker } from "@/components/marketing/learning-studio/Scene";
+import { Ambient } from "@/components/ui/ambient";
 
 /*
  * /learning-studio/insights: posts grouped by topic cluster. Each cluster
@@ -53,7 +54,8 @@ export default function InsightsIndex() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      <section className="relative overflow-hidden bg-board pb-20 pt-32 text-chalk sm:pb-24 sm:pt-40">
+      <section className="relative isolate overflow-hidden bg-board pb-20 pt-32 text-chalk sm:pb-24 sm:pt-40">
+        <Ambient tone="dark" variant={1} />
         <div aria-hidden className="grid-dots pointer-events-none" />
         <Inner className="relative">
           <Kicker tone="dark">Insights</Kicker>

@@ -6,6 +6,7 @@ import { STUDIO_PAGES, STUDIO_ID, studioAlternates, studioGraph, studioUrl, brea
 import { POSTS, getPost, clusterOf, postPath, type Block } from "@/lib/insights";
 import { Inner, Kicker } from "@/components/marketing/learning-studio/Scene";
 import { StudioEnquire } from "@/components/marketing/learning-studio/StudioParts";
+import { Ambient } from "@/components/ui/ambient";
 
 /*
  * One insights post. Static: every slug in POSTS is built at deploy time and
@@ -118,7 +119,8 @@ export default function InsightPost({ params }: Params) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      <section className="relative overflow-hidden bg-board pb-16 pt-32 text-chalk sm:pb-20 sm:pt-40">
+      <section className="relative isolate overflow-hidden bg-board pb-16 pt-32 text-chalk sm:pb-20 sm:pt-40">
+        <Ambient tone="dark" variant={1} />
         <div aria-hidden className="grid-dots pointer-events-none" />
         <Inner className="relative max-w-4xl">
           <nav aria-label="Breadcrumb" className="text-sm text-chalk/70">

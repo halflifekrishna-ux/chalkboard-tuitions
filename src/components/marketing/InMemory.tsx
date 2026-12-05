@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Ambient } from "@/components/ui/ambient";
 
 /**
  * InMemory — Uma Maheshwari, who founded Home Tuitions Bangalore and taught
@@ -17,8 +18,9 @@ export function InMemory() {
   return (
     <section
       aria-labelledby="in-memory-heading"
-      className="relative overflow-hidden bg-board-deep py-24 text-chalk sm:py-32"
+      className="relative isolate overflow-hidden bg-board-deep py-24 text-chalk sm:py-32"
     >
+      <Ambient tone="dark" variant={1} />
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.35]"
         style={{

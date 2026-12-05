@@ -1,15 +1,13 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { ArrowRight, MapPin, MessageCircle, Star } from "lucide-react";
 import { AcernitySpotlight, Spotlight } from "@/components/ui/spotlight";
+// SplineScene renders its still poster on the server; the 3D runtime inside
+// it is lazy and starts only on the client, once the page is idle.
+import { SplineScene } from "@/components/ui/spline-scene";
+import { Ambient } from "@/components/ui/ambient";
 
-// Spline loads client-side only — no SSR
-const SplineScene = dynamic(
-  () => import("@/components/ui/spline-scene").then((m) => ({ default: m.SplineScene })),
-  { ssr: false }
-);
 
 const WHATSAPP = "917411446381";
 
@@ -37,7 +35,7 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-svh overflow-hidden bg-board-deep flex items-center"
+      className="relative isolate min-h-svh overflow-hidden bg-board-deep flex items-center"
       style={{
         backgroundImage: `
           radial-gradient(ellipse 80% 60% at 60% 40%, color-mix(in srgb, var(--gold) 7%, transparent) 0%, transparent 70%),
@@ -46,6 +44,7 @@ export function Hero() {
         `,
       }}
     >
+      <Ambient tone="dark" variant={1} />
       {/* Aceternity SVG spotlight — top-left glow */}
       <AcernitySpotlight
         className="-top-40 -left-20 md:left-60 md:-top-20"
@@ -125,9 +124,7 @@ export function Hero() {
             variants={fadeUp}
             className="text-chalk/60 text-lg leading-relaxed mb-4 max-w-lg"
           >
-            Daily tuitions for Grades 1 to 10 on Kammanahalli Main Road, for families across Kalyan Nagar, HRBR Layout and Banaswadi.
-            We cap every batch at <strong className="text-chalk/90">8 students</strong> so
-            no child ever blends into the background.
+            Grades 1 to 10 on Kammanahalli Main Road, near Kalyan Nagar, HRBR Layout and Banaswadi.
           </motion.p>
 
           {/* Social proof micro-line */}
@@ -187,9 +184,9 @@ export function Hero() {
 
         {/* ── RIGHT: SPLINE 3D ───────────────────────────────────────────── */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ scale: 0.97 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           className="relative flex items-center justify-center h-[320px] sm:h-[380px] lg:h-[600px] mt-6 lg:mt-0"
         >
           {/* Glow behind the 3D scene */}
@@ -205,6 +202,7 @@ export function Hero() {
           <div className="relative w-full h-full rounded-3xl overflow-hidden border border-chalk-yellow/10">
             <SplineScene
               scene={SPLINE_SCENE}
+              poster="/tuitions/robot-poster.webp"
               className="w-full h-full"
             />
 
