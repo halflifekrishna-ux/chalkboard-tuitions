@@ -265,3 +265,40 @@ section { @apply scroll-mt-20; }
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ── Homepage flow: the robot stands on the page, the page moves with the scroll ──
+   The robot's still and its 3D scene both carry a dark green backdrop; the
+   mask dissolves its edges into the page so there is no box. The motion is
+   CSS scroll-driven: no script, so every word stays in the server HTML, and
+   browsers without scroll timelines (or visitors asking for less motion)
+   simply see the page at rest. Transform and opacity only. */
+.robot-fade {
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, var(--black) 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, var(--black) 58%, transparent 100%);
+}
+.robot-halo {
+  background: radial-gradient(ellipse 50% 50% at 50% 48%, var(--board-stage) 0%, color-mix(in srgb, var(--board-stage) 55%, transparent) 45%, transparent 100%);
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Hero layers part at different speeds as the page leaves the first screen. */
+    .hx-copy  { animation: hxCopy  linear both; animation-timeline: scroll(root); animation-range: 0px 640px; }
+    .hx-robot { animation: hxRobot linear both; animation-timeline: scroll(root); animation-range: 0px 900px; }
+    .hx-door-1 { animation: hxDoor1 linear both; animation-timeline: scroll(root); animation-range: 0px 900px; }
+    .hx-door-2 { animation: hxDoor2 linear both; animation-timeline: scroll(root); animation-range: 0px 900px; }
+    .hx-door-3 { animation: hxDoor3 linear both; animation-timeline: scroll(root); animation-range: 0px 900px; }
+
+    /* Sections pan in as they enter: each element finishes by the time it is a third into view. */
+    .pan-in      { animation: panUp   linear both; animation-timeline: view(); animation-range: entry 0% cover 32%; }
+    .pan-in-left { animation: panLeft linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    .pan-in-slow { animation: panUp   linear both; animation-timeline: view(); animation-range: entry 10% cover 42%; }
+  }
+}
+@keyframes hxCopy  { to { transform: translateY(-90px); opacity: 0.15; } }
+@keyframes hxRobot { to { transform: translateY(160px) scale(0.9); opacity: 0.35; } }
+@keyframes hxDoor1 { to { transform: translateY(-70px); opacity: 0; } }
+@keyframes hxDoor2 { to { transform: translateY(-130px); opacity: 0; } }
+@keyframes hxDoor3 { to { transform: translateY(-40px); opacity: 0; } }
+@keyframes panUp   { from { transform: translateY(72px) scale(0.96); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes panLeft { from { transform: translateX(-48px); opacity: 0; } to { transform: none; opacity: 1; } }

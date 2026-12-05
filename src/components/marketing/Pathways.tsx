@@ -43,17 +43,18 @@ const PATHS: Path[] = [
   },
 ];
 
-function PathwayCard({ path, delay }: { path: Path; delay: number }) {
+function PathwayCard({ path, index }: { path: Path; index: number }) {
   const Icon = path.icon;
   return (
+    // The wrapper pans in on scroll (each card a beat after the last); the link keeps its own hover lift.
+    <div className="pan-in flex min-w-0" style={{ animationRange: `entry ${index * 10}% cover ${32 + index * 10}%` }}>
     <Link
       href={path.href}
       style={{
-        animationDelay: `${delay}ms`,
         border: "1px solid color-mix(in srgb, var(--chalk) 12%, transparent)",
         background: "linear-gradient(160deg, color-mix(in srgb, var(--chalk) 5%, transparent) 0%, color-mix(in srgb, var(--board-black) 60%, transparent) 100%)",
       }}
-      className={`group flex min-w-0 flex-col rounded-3xl p-6 opacity-0 animate-fade-up transition duration-300 hover:-translate-y-1 hover:border-chalk-yellow/40 sm:p-8 ${focusRing}`}
+      className={`group flex w-full min-w-0 flex-col rounded-3xl p-6 transition duration-300 hover:-translate-y-1 hover:border-chalk-yellow/40 sm:p-8 ${focusRing}`}
     >
       <span className="flex h-11 w-11 items-center justify-center rounded-full bg-chalk-yellow/10" aria-hidden>
         <Icon size={20} className="text-chalk-yellow" />
@@ -66,6 +67,7 @@ function PathwayCard({ path, delay }: { path: Path; delay: number }) {
         <ArrowRight size={16} aria-hidden className="transition-transform duration-300 group-hover:translate-x-1.5" />
       </span>
     </Link>
+    </div>
   );
 }
 
@@ -74,15 +76,14 @@ export function Pathways() {
     <div>
       <div className="grid gap-4 md:grid-cols-3">
         {PATHS.map((p, i) => (
-          <PathwayCard key={p.href} path={p} delay={120 + i * 90} />
+          <PathwayCard key={p.href} path={p} index={i} />
         ))}
       </div>
 
       {/* Quiet OS utility strip, full width */}
       <Link
         href="/admin/login"
-        style={{ animationDelay: "420ms" }}
-        className={`group mt-4 flex items-center justify-between gap-4 rounded-2xl border border-chalk/10 bg-chalk/[0.02] px-5 py-4 opacity-0 animate-fade-up transition-colors hover:bg-chalk/5 ${focusRing}`}
+        className={`pan-in group mt-4 flex items-center justify-between gap-4 rounded-2xl border border-chalk/10 bg-chalk/[0.02] px-5 py-4 transition-colors hover:bg-chalk/5 ${focusRing}`}
       >
         <div className="flex min-w-0 items-center gap-3">
           <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-chalk/5" aria-hidden>

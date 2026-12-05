@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { HomeRobot } from "@/components/marketing/HomeRobot";
-import { Reveal } from "@/components/marketing/Reveal";
 import { Pathways } from "@/components/marketing/Pathways";
 import { CONTACT_EMAIL } from "@/lib/contact";
 import { SITE_URL, OG_IMAGES } from "@/lib/site";
@@ -86,9 +85,10 @@ const aboutLink =
 /** A labelled door pinned beside the robot: one tap to an audience's page. */
 function RobotDoor({ href, label, sub, className }: { href: string; label: string; sub: string; className: string }) {
   return (
+    <div className={`absolute z-10 ${className}`}>
     <Link
       href={href}
-      className={`absolute z-10 flex items-center gap-3 rounded-2xl border border-chalk/15 bg-[color:color-mix(in_srgb,var(--board-deep)_82%,transparent)] px-4 py-3 shadow-xl backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-chalk-yellow/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chalk-yellow ${className}`}
+      className={`flex items-center gap-3 rounded-2xl border border-chalk/15 bg-[color:color-mix(in_srgb,var(--board-deep)_82%,transparent)] px-4 py-3 shadow-xl backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-chalk-yellow/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chalk-yellow`}
     >
       <span className="min-w-0">
         <span className="block font-playfair text-base font-bold leading-tight text-chalk">{label}</span>
@@ -96,6 +96,7 @@ function RobotDoor({ href, label, sub, className }: { href: string; label: strin
       </span>
       <ArrowUpRight size={16} aria-hidden className="flex-shrink-0 text-chalk-yellow" />
     </Link>
+    </div>
   );
 }
 
@@ -103,10 +104,6 @@ export default function HomePage() {
   return (
     <div className="bg-[color:var(--board-black)] text-chalk">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
-      {/* If JS never runs, reveal everything rather than leaving it transparent. */}
-      <noscript>
-        <style>{`.reveal{opacity:1 !important;transform:none !important}`}</style>
-      </noscript>
 
       {/* ── Hero: headline and two actions on the left, the robot on the right ── */}
       <section
@@ -118,7 +115,7 @@ export default function HomePage() {
       >
         <Container className="relative z-10">
           <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
-            <div className="min-w-0">
+            <div className="hx-copy min-w-0">
               <h1 className="break-words font-playfair font-black leading-[1.02] tracking-tight text-[clamp(2.75rem,7.5vw,5.75rem)]">
                 Learning, <span className="text-chalk-yellow">differently.</span>
               </h1>
@@ -143,13 +140,17 @@ export default function HomePage() {
 
             {/* The robot, with the three doors around it */}
             <div className="relative mx-auto h-[360px] w-full max-w-[540px] sm:h-[460px] lg:h-[560px]">
-              <div className="absolute inset-0 overflow-hidden rounded-3xl border border-chalk-yellow/10 bg-[color:var(--board-stage)]">
-                <HomeRobot />
+              {/* No frame: a soft halo in the robot's own backdrop colour, and the picture's edges dissolve into it. */}
+              <div className="hx-robot absolute inset-0">
+                <div aria-hidden className="robot-halo pointer-events-none absolute -inset-[18%]" />
+                <div className="robot-fade absolute inset-0">
+                  <HomeRobot />
+                </div>
               </div>
               <nav aria-label="Choose where to go">
-                <RobotDoor href="/tuitions" className="left-3 top-[44%] sm:-left-6" label="Tuitions" sub="Grades 1 to 10" />
-                <RobotDoor href="/learning-studio/companies" className="right-3 top-[14%] sm:-right-6" label="Teams" sub="Corporate training" />
-                <RobotDoor href="/learning-studio/colleges" className="bottom-6 right-3 sm:-right-6" label="Colleges" sub="Placement programmes" />
+                <RobotDoor href="/tuitions" className="hx-door-1 left-3 top-[44%] sm:-left-6" label="Tuitions" sub="Grades 1 to 10" />
+                <RobotDoor href="/learning-studio/companies" className="hx-door-2 right-3 top-[14%] sm:-right-6" label="Teams" sub="Corporate training" />
+                <RobotDoor href="/learning-studio/colleges" className="hx-door-3 bottom-6 right-3 sm:-right-6" label="Colleges" sub="Placement programmes" />
               </nav>
             </div>
           </div>
@@ -157,25 +158,19 @@ export default function HomePage() {
       </section>
 
       {/* ── Pathways ── */}
-      <section className="relative py-20 sm:py-28">
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-64" style={{ background: "radial-gradient(ellipse 70% 100% at 50% 0%, color-mix(in srgb, var(--chalk-yellow) 7%, transparent), transparent 70%)" }} />
+      <section className="relative py-16 sm:py-24">
         <Container className="relative z-10">
-          <Reveal>
-            <h2 className="mb-8 font-playfair text-3xl font-bold tracking-tight sm:text-4xl">What brings you here?</h2>
-          </Reveal>
-          <Reveal delay={90}>
-            <Pathways />
-          </Reveal>
+          <h2 className="pan-in-left mb-8 font-playfair text-3xl font-bold tracking-tight sm:text-4xl">What brings you here?</h2>
+          <Pathways />
         </Container>
       </section>
 
       {/* ── About: one short, linked paragraph that names all three, for readers and search ── */}
       <section className="relative pb-24 pt-4" style={{ backgroundImage: "linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--board-deep) 55%, transparent) 100%)" }}>
         <Container>
-          <Reveal>
-            <div className="grid gap-6 border-t border-chalk/10 pt-12 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12">
-              <h2 className="font-playfair text-2xl font-bold tracking-tight sm:text-3xl">About Chalkboard</h2>
-              <div className="min-w-0">
+            <div className="grid gap-6 pt-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12">
+              <h2 className="pan-in-left font-playfair text-2xl font-bold tracking-tight sm:text-3xl">About Chalkboard</h2>
+              <div className="pan-in-slow min-w-0">
                 <p className="max-w-2xl text-base leading-relaxed text-chalk/70 sm:text-lg">
                   Chalkboard is a learning company in Bengaluru.{" "}
                   <Link href="/tuitions" className={aboutLink}>Chalkboard Tuitions</Link> teaches Grades 1 to 10 for
@@ -196,7 +191,6 @@ export default function HomePage() {
                 </Link>
               </div>
             </div>
-          </Reveal>
         </Container>
       </section>
     </div>
