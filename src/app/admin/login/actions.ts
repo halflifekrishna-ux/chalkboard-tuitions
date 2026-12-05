@@ -65,7 +65,7 @@ export async function logout() {
   const supabase = createServerSupabase();
   const { data: { user } } = await supabase.auth.getUser();
   if (user) {
-    const { data: admin } = await supabase.from("admins").select("id, full_name").or(`auth_user_id.eq.${user.id},email.eq.${user.email}`).maybeSingle();
+    const { data: admin } = await supabase.from("admins").select("id, full_name").or(`auth_user_id.eq.${user.id},email.eq.${(user.email ?? "").toLowerCase()}`).maybeSingle();
     if (admin) await supabase.from("activity_logs").insert({ actor_id: admin.id, entity_type: "auth", action: "logout", summary: `${admin.full_name} signed out` });
   }
   await supabase.auth.signOut();

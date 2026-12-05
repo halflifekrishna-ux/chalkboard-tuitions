@@ -36,7 +36,7 @@ export async function loadStaff(db: SupabaseClient, userId: string, email: strin
     .select("id, full_name, email, role, auth_user_id, must_change_password")
     .eq("is_active", true)
     .is("deleted_at", null)
-    .or(`auth_user_id.eq.${userId},email.eq.${email}`)
+    .or(`auth_user_id.eq.${userId},email.eq.${(email ?? "").toLowerCase()}`)
     .maybeSingle();
   if (!data) throw new ApiError(403, "not_staff", "This account isn't an active staff member.");
   if (!data.auth_user_id) await db.from("admins").update({ auth_user_id: userId }).eq("id", data.id);
