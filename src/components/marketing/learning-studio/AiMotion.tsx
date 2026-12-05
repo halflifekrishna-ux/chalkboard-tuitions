@@ -22,20 +22,20 @@ export function HeroDemo({ className }: { className?: string }) {
   return (
     <div aria-hidden className={cn("ai-demo relative", className)}>
       <div className="ai-demo-glow pointer-events-none absolute -inset-6 rounded-[2rem]" />
-      <div className="relative overflow-hidden rounded-2xl border border-chalk/15 bg-[#132a21]/90 shadow-[0_30px_80px_rgba(0,0,0,0.35)] backdrop-blur">
+      <div className="relative overflow-hidden rounded-2xl border border-chalk/15 bg-[color:color-mix(in_srgb,var(--board-ink)_90%,transparent)] shadow-[0_30px_80px_color-mix(in_srgb,var(--black)_35%,transparent)] backdrop-blur">
         <div className="flex items-center gap-2 border-b border-chalk/10 px-4 py-3">
           <span className="h-2.5 w-2.5 rounded-full bg-chalk/20" />
           <span className="h-2.5 w-2.5 rounded-full bg-chalk/20" />
           <span className="h-2.5 w-2.5 rounded-full bg-chalk/20" />
           <span className="ml-3 text-[11px] font-medium tracking-wide text-chalk/60">resume.docx</span>
-          <span className="ai-demo-status ml-auto rounded-full border border-chalk-yellow/40 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-chalk-yellow">
+          <span className="ai-demo-status ml-auto rounded-full border border-chalk-yellow/40 px-2.5 py-0.5 text-[10px] font-semibold text-chalk-yellow">
             AI pass
           </span>
         </div>
 
         <div className="space-y-5 p-5 sm:p-6">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-chalk/60">01 · You write</p>
+            <p className="text-[10px] font-semibold text-chalk/60">01 · You write</p>
             <p className="ai-demo-draft mt-2 text-[15px] leading-relaxed text-chalk sm:text-base">
               Made a Power BI dashboard for the college canteen that showed which items sold out by noon.
               <span className="ai-demo-caret ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[3px] bg-chalk-yellow" />
@@ -44,7 +44,7 @@ export function HeroDemo({ className }: { className?: string }) {
 
           <div className="relative">
             <span className="ai-demo-scan pointer-events-none absolute -inset-x-5 -top-2 h-px bg-gradient-to-r from-transparent via-chalk-yellow to-transparent sm:-inset-x-6" />
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-chalk-yellow">02 · AI refines</p>
+            <p className="text-[10px] font-semibold text-chalk-yellow">02 · AI refines</p>
             <p className="ai-demo-refined mt-2 text-[15px] leading-relaxed text-chalk sm:text-base">
               Built a Power BI dashboard of canteen sales by hour, showing which items sold out before noon and when to
               restock.
@@ -52,7 +52,7 @@ export function HeroDemo({ className }: { className?: string }) {
           </div>
 
           <div className="ai-demo-kept flex flex-wrap items-center gap-2 border-t border-chalk/10 pt-4">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-chalk/60">Kept</span>
+            <span className="text-[10px] font-semibold text-chalk/60">Kept</span>
             {["Power BI", "canteen", "before noon"].map((k) => (
               <span key={k} className="rounded-full border border-chalk/20 px-2.5 py-0.5 text-[11px] text-chalk/80">
                 {k}
@@ -141,7 +141,7 @@ export function RuleSequence({ cards, intro }: { cards: [RuleCard, RuleCard, Rul
           <span className="relative h-px flex-1 overflow-hidden bg-board/15">
             <span className="ai-rule-bar absolute inset-0 origin-left bg-gold-deep" />
           </span>
-          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-ink">Scroll</span>
+          <span className="text-[11px] font-semibold text-gold-ink">Scroll</span>
         </div>
         <ol className="ai-rule-cards grid grid-cols-1 gap-4 lg:grid-cols-3">
           {cards.map((d, i) => (
@@ -149,10 +149,10 @@ export function RuleSequence({ cards, intro }: { cards: [RuleCard, RuleCard, Rul
               key={d.tag}
               className={cn(
                 `ai-card ai-card-${i + 1} flex flex-col rounded-2xl border p-6 sm:p-7`,
-                d.bad ? "border-rust/30 bg-[#f3e6dd]" : "border-board/15 bg-white"
+                d.bad ? "border-rust/30 bg-[color:var(--rust-pale)]" : "border-board/15 bg-white"
               )}
             >
-              <span className={cn("text-[11px] font-semibold uppercase tracking-[0.2em]", d.bad ? "text-rust" : "text-gold-ink")}>
+              <span className={cn("text-[11px] font-semibold", d.bad ?"text-rust":"text-gold-ink")}>
                 {String(i + 1).padStart(2, "0")} · {d.tag}
               </span>
               <p className={cn("mt-4 font-playfair text-xl leading-snug sm:text-[1.4rem]", d.bad ? "ai-strike text-ink/75" : "text-ink")}>

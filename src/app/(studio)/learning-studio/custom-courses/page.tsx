@@ -199,13 +199,13 @@ export default function CustomCoursesPage() {
           </h2>
           <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-2">
             <div className="sx-rise">
-              <h3 className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-chalk-yellow">Authoring tools</h3>
+              <h3 className="font-sans text-sm font-semibold text-chalk-yellow">Authoring tools</h3>
               <div className="mt-5">
                 <Pills tone="dark" items={AUTHORING} />
               </div>
             </div>
             <div className="sx-rise">
-              <h3 className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-chalk-yellow">Packaged for your LMS</h3>
+              <h3 className="font-sans text-sm font-semibold text-chalk-yellow">Packaged for your LMS</h3>
               <div className="mt-5">
                 <Pills tone="dark" items={STANDARDS} />
               </div>

@@ -35,7 +35,7 @@ export function JourneyStrip({
             )}
             <div>
               {eyebrow && (
-                <span className={`block text-xs font-semibold uppercase tracking-[0.18em] mb-1.5 ${tone === "dark" ? "text-chalk-yellow" : "text-gold"}`}>
+                <span className={`block text-xs font-semibold mb-1.5 ${tone ==="dark"?"text-chalk-yellow":"text-gold"}`}>
                   {eyebrow}
                 </span>
               )}

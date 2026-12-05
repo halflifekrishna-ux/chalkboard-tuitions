@@ -67,7 +67,7 @@ export function LegacyProof({ quotes = DEFAULT_QUOTES }: { quotes?: ReviewQuote[
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="text-center"
         >
-          <span className="text-[12px] font-bold uppercase tracking-[0.18em] text-chalk-yellow sm:text-[13px]">
+          <span className="text-[12px] font-bold text-chalk-yellow sm:text-[13px]">
             Teaching here since 2018
           </span>
 
@@ -80,7 +80,7 @@ export function LegacyProof({ quotes = DEFAULT_QUOTES }: { quotes?: ReviewQuote[
 
           <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-chalk/60">
             These teachers have been taking these batches for years, as{" "}
-            <span className="text-chalk/85">Home Tuitions Bangalore</span> — rated{" "}
+            <span className="text-chalk/85">Home Tuitions Bangalore</span>, rated{" "}
             <span className="font-semibold text-chalk-yellow">{RATING.value}</span> by{" "}
             <span className="text-chalk/85">{RATING.count} parents</span> on Google, going back eight
             years.
@@ -90,7 +90,7 @@ export function LegacyProof({ quotes = DEFAULT_QUOTES }: { quotes?: ReviewQuote[
             href={REVIEWS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group mt-8 inline-flex items-center gap-2.5 rounded-xl border border-chalk-yellow/35 bg-chalk-yellow/10 px-6 py-3.5 text-sm font-semibold text-chalk-yellow transition-all hover:border-chalk-yellow/70 hover:bg-chalk-yellow/15"
+            className="group mt-8 inline-flex items-center gap-2.5 rounded-xl border border-chalk-yellow/35 bg-chalk-yellow/10 px-6 py-3.5 text-sm font-semibold text-chalk-yellow transition hover:border-chalk-yellow/70 hover:bg-chalk-yellow/15"
           >
             <span className="flex" aria-hidden>
               {[0, 1, 2, 3, 4].map((n) => (
@@ -116,7 +116,7 @@ export function LegacyProof({ quotes = DEFAULT_QUOTES }: { quotes?: ReviewQuote[
                 <blockquote className="text-sm leading-relaxed text-chalk/80">
                   &ldquo;{q.text}&rdquo;
                 </blockquote>
-                <figcaption className="mt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-chalk/60">
+                <figcaption className="mt-3 text-[11px] font-semibold text-chalk/60">
                   {q.name}
                 </figcaption>
               </motion.figure>

@@ -68,7 +68,7 @@ export function Testimonials() {
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
         <div className="text-center mb-14">
-          <span className="inline-block text-xs font-semibold tracking-[0.15em] uppercase text-chalk-yellow bg-chalk-yellow/10 px-3 py-1 rounded-full mb-4">
+          <span className="inline-block text-xs font-semibold text-chalk-yellow bg-chalk-yellow/10 px-3 py-1 rounded-full mb-4">
             Parent Stories
           </span>
           <h2 className="font-playfair text-4xl sm:text-5xl font-bold text-chalk mb-4">
@@ -109,7 +109,7 @@ export function Testimonials() {
             </div>
 
             <p className="text-chalk/60 text-sm">
-              ⭐ Results are real. We&apos;ll never fabricate a testimonial — we earn them.
+              Results are real. We&apos;ll never fabricate a testimonial; we earn them.
             </p>
           </div>
 

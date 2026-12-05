@@ -23,19 +23,19 @@ export function Contact() {
       className="py-24 relative overflow-hidden"
       style={{
         background:
-          "linear-gradient(180deg, rgba(22,45,36,1) 0%, rgba(30,58,47,0.98) 100%)",
-        backgroundImage: `linear-gradient(180deg, rgba(22,45,36,1) 0%, rgba(30,58,47,0.98) 100%), repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(255,255,255,0.025) 27px, rgba(255,255,255,0.025) 28px)`,
+          "linear-gradient(180deg, var(--board-deep) 0%, color-mix(in srgb, var(--board) 98%, transparent) 100%)",
+        backgroundImage: `linear-gradient(180deg, var(--board-deep) 0%, color-mix(in srgb, var(--board) 98%, transparent) 100%), repeating-linear-gradient(0deg, transparent, transparent 27px, color-mix(in srgb, var(--white) 2.5%, transparent) 27px, color-mix(in srgb, var(--white) 2.5%, transparent) 28px)`,
       }}
     >
       {/* Gold radial at top */}
       <div
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-32 opacity-15 pointer-events-none"
-        style={{ background: "radial-gradient(ellipse, #f4c430, transparent 70%)" }}
+        style={{ background: "radial-gradient(ellipse, var(--chalk-yellow), transparent 70%)" }}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         <div className="text-center mb-14">
-          <span className="inline-block text-xs font-semibold tracking-[0.18em] uppercase text-chalk-yellow bg-chalk-yellow/10 px-3 py-1 rounded-full mb-4">
+          <span className="inline-block text-xs font-semibold text-chalk-yellow bg-chalk-yellow/10 px-3 py-1 rounded-full mb-4">
             Chalkboard Tuitions
           </span>
           <h2 className="font-playfair text-4xl sm:text-5xl font-bold text-chalk mb-4">
@@ -51,7 +51,7 @@ export function Contact() {
               href="/learning-studio#enquire"
               className="whitespace-nowrap font-semibold text-chalk/75 underline decoration-chalk/30 underline-offset-4 hover:text-chalk-yellow"
             >
-              Chalkboard Learning Studio →
+              Chalkboard Learning Studio
             </Link>
           </p>
         </div>
@@ -69,8 +69,8 @@ export function Contact() {
               href={`https://wa.me/${WHATSAPP}?text=Hi! I'd like to book a free demo class at Chalkboard Tuitions.`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-start gap-4 p-5 border border-chalk/10 rounded-2xl hover:border-chalk-yellow/30 transition-all duration-200 group"
-              style={{ background: "rgba(255,255,255,0.03)" }}
+              className="flex items-start gap-4 p-5 border border-chalk/10 rounded-2xl hover:border-chalk-yellow/30 transition duration-200 group"
+              style={{ background: "color-mix(in srgb, var(--white) 3%, transparent)" }}
             >
               <div className="w-10 h-10 bg-green-500/15 rounded-xl flex items-center justify-center flex-shrink-0">
                 <MessageCircle size={20} className="text-green-400" />
@@ -87,8 +87,8 @@ export function Contact() {
             {/* Email */}
             <a
               href={`mailto:${EMAIL}`}
-              className="flex items-start gap-4 p-5 border border-chalk/10 rounded-2xl hover:border-chalk-yellow/30 transition-all duration-200 group"
-              style={{ background: "rgba(255,255,255,0.03)" }}
+              className="flex items-start gap-4 p-5 border border-chalk/10 rounded-2xl hover:border-chalk-yellow/30 transition duration-200 group"
+              style={{ background: "color-mix(in srgb, var(--white) 3%, transparent)" }}
             >
               <div className="w-10 h-10 bg-chalk-yellow/10 rounded-xl flex items-center justify-center flex-shrink-0">
                 <Mail size={20} className="text-chalk-yellow" />
@@ -115,14 +115,14 @@ export function Contact() {
                 rel="noopener noreferrer"
                 className="mt-2 inline-block text-sm font-semibold text-chalk-yellow hover:underline"
               >
-                Get directions on Google Maps →
+                Get directions on Google Maps
               </a>
             </div>
 
             {/* Timings */}
             <div
               className="flex items-start gap-4 p-5 border border-chalk/10 rounded-2xl"
-              style={{ background: "rgba(255,255,255,0.03)" }}
+              style={{ background: "color-mix(in srgb, var(--white) 3%, transparent)" }}
             >
               <div className="w-10 h-10 bg-chalk-blue/15 rounded-xl flex items-center justify-center flex-shrink-0">
                 <Clock size={20} className="text-chalk-blue" />
@@ -130,7 +130,7 @@ export function Contact() {
               <div>
                 <p className="font-semibold text-chalk text-sm mb-1">Batch Timings</p>
                 <div className="text-chalk/60 text-sm space-y-0.5">
-                  <p>🕓 4:00 PM – 8:00 PM · Monday to Friday</p>
+                  <p>4:00 PM to 8:00 PM, Monday to Friday</p>
                 </div>
               </div>
             </div>

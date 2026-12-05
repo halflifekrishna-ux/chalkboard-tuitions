@@ -109,7 +109,7 @@ function TiltCard({
         <div
           className="absolute inset-0"
           style={{
-            background: "linear-gradient(135deg, rgba(30,58,47,0.92) 0%, rgba(22,45,36,0.98) 100%)",
+            background: "linear-gradient(135deg, color-mix(in srgb, var(--board) 92%, transparent) 0%, color-mix(in srgb, var(--board-deep) 98%, transparent) 100%)",
           }}
         />
 
@@ -121,7 +121,7 @@ function TiltCard({
           className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse 60% 40% at 50% 0%, rgba(244,196,48,0.1) 0%, transparent 70%)",
+              "radial-gradient(ellipse 60% 40% at 50% 0%, color-mix(in srgb, var(--chalk-yellow) 10%, transparent) 0%, transparent 70%)",
           }}
         />
 
@@ -136,7 +136,7 @@ function TiltCard({
 
           {/* Bottom accent line */}
           <div className="mt-5 pt-4 border-t border-chalk/10">
-            <div className="h-0.5 w-8 rounded-full bg-chalk-yellow/60 transition-all duration-300 group-hover:w-16 group-hover:bg-chalk-yellow" />
+            <div className="h-0.5 w-16 origin-left scale-x-50 rounded-full bg-chalk-yellow/60 transition-[transform,background-color] duration-300 group-hover:scale-x-100 group-hover:bg-chalk-yellow" />
           </div>
         </div>
       </div>
@@ -153,14 +153,14 @@ export function Features() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-6">
-          <span className="inline-block text-[13px] font-bold tracking-[0.18em] uppercase text-gold-deep bg-board/[0.07] dark:bg-board/30 px-3 py-1 rounded-full mb-4">
+          <span className="inline-block text-[13px] font-bold text-gold-deep bg-board/[0.07] dark:bg-board/30 px-3 py-1 rounded-full mb-4">
             Why Chalkboard
           </span>
           <h2 className="font-playfair text-4xl sm:text-5xl font-bold text-board dark:text-chalk mb-4">
             Not just another tuition centre.
           </h2>
           <p className="text-gray-600 dark:text-chalk/60 text-lg">
-            Most centres pack 25–30 students in a room. Your child sits at the back, doubts go unasked, marks stay flat. We do the opposite.
+            Most centres pack 25 to 30 students in a room. Your child sits at the back, doubts go unasked, marks stay flat. We do the opposite.
           </p>
         </div>
 
@@ -189,16 +189,16 @@ export function Features() {
           className="mt-12 relative overflow-hidden rounded-2xl border border-chalk-yellow/20 p-8 text-center"
           style={{
             background:
-              "linear-gradient(135deg, rgba(30,58,47,0.97) 0%, rgba(22,45,36,1) 100%)",
-            backgroundImage: `linear-gradient(135deg, rgba(30,58,47,0.97) 0%, rgba(22,45,36,1) 100%), repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(255,255,255,0.025) 27px, rgba(255,255,255,0.025) 28px)`,
+              "linear-gradient(135deg, color-mix(in srgb, var(--board) 97%, transparent) 0%, var(--board-deep) 100%)",
+            backgroundImage: `linear-gradient(135deg, color-mix(in srgb, var(--board) 97%, transparent) 0%, var(--board-deep) 100%), repeating-linear-gradient(0deg, transparent, transparent 27px, color-mix(in srgb, var(--white) 2.5%, transparent) 27px, color-mix(in srgb, var(--white) 2.5%, transparent) 28px)`,
           }}
         >
           <div
             className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-16 opacity-30 pointer-events-none"
-            style={{ background: "radial-gradient(ellipse, #f4c430, transparent 70%)" }}
+            style={{ background: "radial-gradient(ellipse, var(--chalk-yellow), transparent 70%)" }}
           />
           <div className="relative z-10">
-            <p className="text-[13px] font-bold uppercase tracking-[0.18em] text-chalk-yellow mb-3">
+            <p className="text-[13px] font-bold text-chalk-yellow mb-3">
               Our promise to you
             </p>
             <h3 className="font-playfair text-2xl sm:text-3xl font-bold text-chalk">

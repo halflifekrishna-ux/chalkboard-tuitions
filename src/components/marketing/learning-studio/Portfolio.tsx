@@ -19,7 +19,7 @@ export function ProgramCard({ p, tone }: { p: Program; tone: Tone }) {
         dark ? "border-chalk/15 bg-white/[0.03]" : "border-board/15 bg-white"
       )}
     >
-      <p className={cn("flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.2em]", dark ? "text-chalk-yellow" : "text-gold-ink")}>
+      <p className={cn("flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold", dark ?"text-chalk-yellow":"text-gold-ink")}>
         <span>{p.period}</span>
         <span aria-hidden className={dark ? "text-chalk/30" : "text-board/30"}>/</span>
         <span>{p.audience === "college" ? "College program" : "Company program"}</span>
@@ -50,7 +50,7 @@ export function ProgramTile({ p, tone }: { p: Program; tone: Tone }) {
   const dark = tone === "dark";
   return (
     <article className={cn("sx-rise flex h-full flex-col rounded-2xl border p-6", dark ? "border-chalk/15 bg-white/[0.03]" : "border-board/15 bg-white")}>
-      <p className={cn("text-[11px] font-semibold uppercase tracking-[0.2em]", dark ? "text-chalk-yellow" : "text-gold-ink")}>{p.period}</p>
+      <p className={cn("text-[11px] font-semibold", dark ?"text-chalk-yellow":"text-gold-ink")}>{p.period}</p>
       <h3 className="mt-3 font-playfair text-xl font-bold leading-tight">{p.title}</h3>
       <p className={cn("mt-2 text-sm", dark ? "text-chalk/65" : "text-sage-deep")}>{p.topics.slice(0, 3).join(" · ")}</p>
       {p.result && (

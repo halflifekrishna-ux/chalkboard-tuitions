@@ -121,7 +121,7 @@ function Frame({
       {/* act 1 — a loose chalk note */}
       <motion.div
         style={{ opacity: noteOpacity }}
-        className="absolute inset-0 flex items-center justify-center rounded-lg px-3 text-center text-[11px] font-semibold uppercase tracking-[0.1em] leading-snug text-chalk/80"
+        className="absolute inset-0 flex items-center justify-center rounded-lg px-3 text-center text-[11px] font-semibold leading-snug text-chalk/80"
       >
         {FRAME_LABELS[i]}
       </motion.div>
@@ -133,13 +133,13 @@ function Frame({
       >
         <motion.span
           style={{ opacity: numberOpacity }}
-          className="absolute -top-5 left-0 text-[11px] font-bold tracking-[0.14em] text-chalk/55"
+          className="absolute -top-5 left-0 text-[12px] font-bold text-chalk/55"
         >
           {String(slot + 1).padStart(2, "0")}
         </motion.span>
 
         <motion.div style={{ opacity: fillOpacity }} className="flex h-full flex-col justify-between p-2.5">
-          <span className="text-[9px] font-bold uppercase leading-tight tracking-[0.06em] text-chalk-yellow sm:text-[10px] sm:tracking-[0.1em]">
+          <span className="text-[9px] font-bold leading-tight text-chalk-yellow sm:text-[10px] sm:">
             {FRAME_LABELS[i]}
           </span>
           <FrameContent i={i} />
@@ -227,7 +227,7 @@ function Caption({ act, i, progress }: { act: (typeof ACTS)[number]; i: number; 
 
   return (
     <motion.div style={{ opacity, y }} className="absolute inset-x-0 top-0 text-center">
-      <span className="text-[12px] font-bold uppercase tracking-[0.18em] text-chalk-yellow sm:text-[13px]">
+      <span className="text-[12px] font-bold text-chalk-yellow sm:text-[13px]">
         {act.kicker}
       </span>
       <p className="mx-auto mt-3.5 max-w-xl text-balance text-xl font-medium leading-snug text-chalk sm:text-3xl">{act.line}</p>
@@ -259,7 +259,7 @@ function Stacked() {
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="rounded-2xl border border-chalk/10 bg-chalk/[0.03] p-5"
         >
-          <span className="text-[12px] font-bold uppercase tracking-[0.16em] text-chalk-yellow">
+          <span className="text-[12px] font-bold text-chalk-yellow">
             {act.kicker}
           </span>
           <p className="mt-2.5 text-lg leading-snug text-chalk/90">{act.line}</p>
@@ -278,7 +278,7 @@ function Deliverables() {
       <dl className="grid gap-px overflow-hidden rounded-2xl border border-chalk/10 bg-chalk/25 sm:grid-cols-2">
         {DELIVERABLES.map((d) => (
           <div key={d.k} className="bg-board-deep p-5 sm:p-6">
-            <dt className="text-[11px] font-bold uppercase tracking-[0.16em] text-chalk-yellow">
+            <dt className="text-[11px] font-bold text-chalk-yellow">
               {d.k}
             </dt>
             <dd className="mt-2 text-[15px] leading-snug text-chalk/80">{d.v}</dd>
@@ -289,7 +289,7 @@ function Deliverables() {
       <div className="mt-8 flex flex-col items-center gap-3 text-center">
         <a
           href="#enquire"
-          className="inline-flex items-center gap-2 rounded-xl bg-[linear-gradient(135deg,#f4c430_0%,#c9a227_100%)] px-7 py-3.5 text-sm font-bold text-chalk-dark transition-transform active:scale-[0.98]"
+          className="inline-flex items-center gap-2 rounded-xl bg-[linear-gradient(135deg,var(--chalk-yellow)_0%,var(--gold)_100%)] px-7 py-3.5 text-sm font-bold text-chalk-dark transition-transform active:scale-[0.98]"
         >
           Talk about building one
         </a>
@@ -326,7 +326,7 @@ export function CourseBuild() {
 
   const header = (
     <div className="text-center">
-      <span className="text-[12px] font-bold uppercase tracking-[0.18em] text-chalk-yellow sm:text-[13px]">
+      <span className="text-[12px] font-bold text-chalk-yellow sm:text-[13px]">
         {HEADING.kicker}
       </span>
       <h2 className="mx-auto mt-5 max-w-3xl text-balance font-playfair text-[clamp(1.6rem,5.4vw,3.25rem)] font-bold leading-[1.1] tracking-tight text-chalk">

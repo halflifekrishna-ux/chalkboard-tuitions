@@ -27,7 +27,7 @@ const sizes = {
 
 const variants = {
   primary:
-    "text-chalk-dark shadow-md hover:shadow-lg hover:shadow-chalk-yellow/30 hover:scale-[1.02] bg-[linear-gradient(135deg,#f4c430_0%,#c9a227_100%)]",
+    "text-chalk-dark shadow-md hover:shadow-lg hover:shadow-chalk-yellow/30 hover:scale-[1.02] bg-[linear-gradient(135deg,var(--chalk-yellow)_0%,var(--gold)_100%)]",
   secondary:
     "border-2 border-board/25 text-board hover:border-board hover:bg-board hover:text-chalk dark:border-chalk/30 dark:text-chalk dark:hover:bg-chalk dark:hover:text-board-deep",
   // For bands that stay dark in both themes (hero, closing CTA). `secondary`

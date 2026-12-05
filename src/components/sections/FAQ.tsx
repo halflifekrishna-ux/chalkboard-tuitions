@@ -62,12 +62,11 @@ export function FAQ() {
     <section id="faq" className="py-24 bg-white dark:bg-board/10">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-14">
-          <span className="section-label">FAQ</span>
           <h2 className="font-playfair text-4xl sm:text-5xl font-bold text-board dark:text-chalk mb-4">
             Questions parents ask us most.
           </h2>
           <p className="text-gray-500 dark:text-chalk/60 text-lg">
-            Everything you need to know before booking your demo.
+            What parents ask before booking a demo.
           </p>
         </div>
 
@@ -91,7 +90,7 @@ export function FAQ() {
             rel="noopener noreferrer"
             className="text-board dark:text-chalk-yellow font-semibold hover:underline"
           >
-            Ask us on WhatsApp →
+            Ask us on WhatsApp
           </a>
         </p>
       </div>

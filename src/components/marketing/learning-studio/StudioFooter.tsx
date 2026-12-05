@@ -37,7 +37,7 @@ export function StudioFooter() {
               <Image src="/studio-emblem.png" alt="" width={44} height={44} />
               <span className="leading-tight">
                 <span className="block font-playfair text-lg font-black text-chalk">Chalkboard</span>
-                <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-chalk-yellow">Learning Studio</span>
+                <span className="block text-[11px] font-bold text-chalk-yellow">Learning Studio</span>
               </span>
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-chalk/70">

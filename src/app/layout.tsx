@@ -105,6 +105,8 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="antialiased">
+        {/* Marks scripting as on, so scroll-reveal content is only hidden when a script can show it. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <ThemeProvider>
           {children}
           <WhatsAppFab />

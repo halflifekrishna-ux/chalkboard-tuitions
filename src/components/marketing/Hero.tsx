@@ -48,7 +48,7 @@ export function Hero({
       <Container className="relative z-10">
         <div className="max-w-3xl">
           {eyebrow && (
-            <span className="inline-block mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-chalk-yellow">
+            <span className="inline-block mb-4 text-xs font-semibold text-chalk-yellow">
               {eyebrow}
             </span>
           )}

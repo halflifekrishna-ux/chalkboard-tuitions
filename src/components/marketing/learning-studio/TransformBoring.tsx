@@ -84,15 +84,15 @@ function StageShell({
         <span
           className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-[11px] font-bold transition-colors"
           style={{
-            background: done ? "#f4c430" : "rgba(245,240,232,0.08)",
-            color: done ? "#1a1a2e" : "rgba(245,240,232,0.5)",
+            background: done ? "var(--chalk-yellow)" : "color-mix(in srgb, var(--chalk) 8%, transparent)",
+            color: done ? "var(--chalk-dark)" : "color-mix(in srgb, var(--chalk) 50%, transparent)",
           }}
         >
           {done ? <Check size={14} strokeWidth={3} /> : i + 1}
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-[15px] font-bold text-chalk sm:text-base">{STAGES[i]}</span>
-          <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.12em] text-chalk/50">
+          <span className="mt-0.5 block text-[10px] font-semibold text-chalk/50">
             Mechanic · {MECHANICS[i]}
           </span>
         </span>
@@ -154,7 +154,7 @@ export function TransformBoring({
 
       <div className="relative mx-auto max-w-2xl px-5 sm:px-6">
         <div className="text-center">
-          <span className="text-[12px] font-bold uppercase tracking-[0.18em] text-chalk-yellow sm:text-[13px]">
+          <span className="text-[12px] font-bold text-chalk-yellow sm:text-[13px]">
             {eyebrow}
           </span>
           <h2 className="mx-auto mt-5 text-balance font-playfair text-[clamp(1.9rem,5.5vw,3.25rem)] font-bold leading-[1.1] tracking-tight">
@@ -170,14 +170,14 @@ export function TransformBoring({
               transition={{ duration: 0.4, ease: [0.4, 0, 1, 1] }}
               className="mt-12"
             >
-              <p className="mb-4 text-center text-[11px] font-semibold uppercase tracking-[0.14em] text-chalk/55">
+              <p className="mb-4 text-center text-[11px] font-semibold text-chalk/55">
                 Traditional training
               </p>
 
               {/* Deliberately dull: a slide nobody finished. */}
-              <div className="rounded-xl bg-[#f4f2ed] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.35)] sm:p-8">
+              <div className="rounded-xl bg-[color:var(--paper)] p-6 shadow-[0_20px_50px_color-mix(in_srgb,var(--black)_35%,transparent)] sm:p-8">
                 <div className="flex items-baseline justify-between gap-4 border-b border-black/10 pb-3">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-600">
+                  <span className="text-[11px] font-semibold text-gray-600">
                     Module 1 · Communication Skills
                   </span>
                   <span className="text-[11px] text-gray-600">Slide 14 / 62</span>
@@ -198,7 +198,7 @@ export function TransformBoring({
               <div className="mt-8 flex justify-center">
                 <button
                   onClick={() => setTransformed(true)}
-                  className="group inline-flex items-center gap-2.5 rounded-xl bg-[linear-gradient(135deg,#f4c430_0%,#c9a227_100%)] px-7 py-4 text-[15px] font-bold text-chalk-dark shadow-lg shadow-chalk-yellow/20 transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                  className="group inline-flex items-center gap-2.5 rounded-xl bg-[linear-gradient(135deg,var(--chalk-yellow)_0%,var(--gold)_100%)] px-7 py-4 text-[15px] font-bold text-chalk-dark shadow-lg shadow-chalk-yellow/20 transition-transform hover:scale-[1.02] active:scale-[0.98]"
                 >
                   <Sparkles size={17} />
                   Now watch us transform it
@@ -223,7 +223,7 @@ export function TransformBoring({
                   <span
                     key={s}
                     className="h-1 w-10 rounded-full transition-colors duration-500"
-                    style={{ background: done[i] ? "#f4c430" : "rgba(245,240,232,0.12)" }}
+                    style={{ background: done[i] ? "var(--chalk-yellow)" : "color-mix(in srgb, var(--chalk) 12%, transparent)" }}
                   />
                 ))}
               </div>
@@ -274,11 +274,11 @@ export function TransformBoring({
                             }
                           }}
                           disabled={pick !== null}
-                          className="w-full rounded-xl border px-4 py-3 text-left text-sm leading-snug transition-all disabled:cursor-default"
+                          className="w-full rounded-xl border px-4 py-3 text-left text-sm leading-snug transition disabled:cursor-default"
                           style={{
-                            borderColor: chosen ? "rgba(244,196,48,0.6)" : "rgba(245,240,232,0.12)",
-                            background: chosen ? "rgba(244,196,48,0.1)" : "rgba(245,240,232,0.03)",
-                            color: pick !== null && !chosen ? "rgba(245,240,232,0.32)" : "#f5f0e8",
+                            borderColor: chosen ? "color-mix(in srgb, var(--chalk-yellow) 60%, transparent)" : "color-mix(in srgb, var(--chalk) 12%, transparent)",
+                            background: chosen ? "color-mix(in srgb, var(--chalk-yellow) 10%, transparent)" : "color-mix(in srgb, var(--chalk) 3%, transparent)",
+                            color: pick !== null && !chosen ? "color-mix(in srgb, var(--chalk) 32%, transparent)" : "var(--chalk)",
                           }}
                         >
                           {d.label}
@@ -309,7 +309,7 @@ export function TransformBoring({
                         onClick={() => setOpen(3)}
                         className="mt-4 text-sm font-semibold text-chalk-yellow/90 hover:text-chalk-yellow"
                       >
-                        Now try it yourself →
+                        Now try it yourself
                       </button>
                     </>
                   )}
@@ -331,11 +331,11 @@ export function TransformBoring({
                           style={{
                             background: isTapped
                               ? chunk.bad
-                                ? "rgba(244,196,48,0.18)"
-                                : "rgba(245,240,232,0.07)"
+                                ? "color-mix(in srgb, var(--chalk-yellow) 18%, transparent)"
+                                : "color-mix(in srgb, var(--chalk) 7%, transparent)"
                               : "transparent",
-                            color: isTapped && chunk.bad ? "#f4c430" : "rgba(245,240,232,0.85)",
-                            boxShadow: isTapped ? "inset 0 -1px 0 rgba(244,196,48,0.5)" : "none",
+                            color: isTapped && chunk.bad ? "var(--chalk-yellow)" : "color-mix(in srgb, var(--chalk) 85%, transparent)",
+                            boxShadow: isTapped ? "inset 0 -1px 0 color-mix(in srgb, var(--chalk-yellow) 50%, transparent)" : "none",
                           }}
                         >
                           {chunk.text}
@@ -362,7 +362,7 @@ export function TransformBoring({
                               onClick={() => setOpen(4)}
                               className="mt-4 text-sm font-semibold text-chalk-yellow/90 hover:text-chalk-yellow"
                             >
-                              Last stage →
+                              Last stage
                             </button>
                           </>
                         ) : (
@@ -393,7 +393,7 @@ export function TransformBoring({
                     }}
                     className="mt-5 w-full accent-chalk-yellow"
                   />
-                  <div className="mt-1 flex justify-between text-[10px] font-semibold uppercase tracking-[0.12em] text-chalk/60">
+                  <div className="mt-1 flex justify-between text-[10px] font-semibold text-chalk/60">
                     <span>Not a chance</span>
                     <span>Every time</span>
                   </div>
@@ -419,7 +419,7 @@ export function TransformBoring({
                     </p>
                     <a
                       href="#enquire"
-                      className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[linear-gradient(135deg,#f4c430_0%,#c9a227_100%)] px-6 py-3 text-sm font-bold text-chalk-dark"
+                      className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[linear-gradient(135deg,var(--chalk-yellow)_0%,var(--gold)_100%)] px-6 py-3 text-sm font-bold text-chalk-dark"
                     >
                       Do this to our material
                     </a>

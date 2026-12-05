@@ -47,7 +47,7 @@ export function EcosystemFooter() {
               <span className="font-playfair font-black text-chalk text-lg">Chalkboard</span>
             </Link>
             <p className="text-chalk/50 text-sm leading-relaxed mb-5">
-              Personalised learning for every stage — tuitions, professional learning, and the
+              Personalised learning for every stage: tuitions, professional learning, and the
               technology that powers it. Built on Home Tuitions Bangalore since 2018.
             </p>
             <div className="space-y-2.5">
@@ -79,10 +79,10 @@ export function EcosystemFooter() {
               </a>
             </div>
             <div className="flex gap-2.5 mt-5">
-              <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="w-9 h-9 bg-white/5 hover:bg-chalk-yellow/20 border border-chalk/10 hover:border-chalk-yellow/40 rounded-lg flex items-center justify-center transition-all" aria-label="Instagram">
+              <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="w-9 h-9 bg-white/5 hover:bg-chalk-yellow/20 border border-chalk/10 hover:border-chalk-yellow/40 rounded-lg flex items-center justify-center transition" aria-label="Instagram">
                 <Instagram size={15} className="text-chalk/60" />
               </a>
-              <a href={CENTRE.facebook} target="_blank" rel="noopener noreferrer" className="w-9 h-9 bg-white/5 hover:bg-chalk-yellow/20 border border-chalk/10 hover:border-chalk-yellow/40 rounded-lg flex items-center justify-center transition-all" aria-label="Facebook">
+              <a href={CENTRE.facebook} target="_blank" rel="noopener noreferrer" className="w-9 h-9 bg-white/5 hover:bg-chalk-yellow/20 border border-chalk/10 hover:border-chalk-yellow/40 rounded-lg flex items-center justify-center transition" aria-label="Facebook">
                 <Facebook size={15} className="text-chalk/60" />
               </a>
             </div>
@@ -108,7 +108,7 @@ export function EcosystemFooter() {
         {/* Legal bar */}
         <div className="border-t border-chalk/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-chalk/60">
           <p>© {new Date().getFullYear()} Chalkboard Learning Services LLP. All rights reserved.</p>
-          <p className="text-chalk/55">Chalkboard · Chalkboard Tuitions · Chalkboard Learning Studio · Chalkboard OS</p>
+          <p className="text-chalk/55">Chalkboard: Chalkboard Tuitions, Chalkboard Learning Studio and Chalkboard OS</p>
         </div>
       </div>
     </footer>
