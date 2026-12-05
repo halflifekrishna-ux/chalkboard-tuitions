@@ -16,7 +16,7 @@ export interface UserActionState {
 
 const createSchema = z.object({
   full_name: z.string().min(2, "Name is required"),
-  email: z.string().email("Valid email required"),
+  email: z.string().trim().toLowerCase().email("Valid email required"),
   phone: z.string().optional(),
   role: z.enum(ROLES),
   branch_id: z.string().uuid().optional().or(z.literal("")),

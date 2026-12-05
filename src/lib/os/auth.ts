@@ -29,7 +29,7 @@ export async function requireAdmin(): Promise<AdminProfile> {
     .select("id, full_name, email, role, branch_id, auth_user_id, photo_path, must_change_password, last_seen_at")
     .eq("is_active", true)
     .is("deleted_at", null)
-    .or(`auth_user_id.eq.${user.id},email.eq.${user.email}`)
+    .or(`auth_user_id.eq.${user.id},email.eq.${(user.email ?? "").toLowerCase()}`)
     .maybeSingle();
 
   if (!admin) redirect("/admin/login?error=unauthorized");
