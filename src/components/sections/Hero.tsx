@@ -182,56 +182,63 @@ export function Hero() {
 
         </div>
 
-        {/* ── RIGHT: SPLINE 3D ───────────────────────────────────────────── */}
+        {/* ── ROBOT ──────────────────────────────────────────────────────────
+            Phones and tablets: a still of the robot stands behind the text,
+            large and low on the right, so it is the first thing seen and
+            nothing heavy loads. Laptops: its own column, where the live 3D
+            scene loads once the page is idle and fades in over the still.
+            No panel or border on either: the robot stands in the hero itself. */}
         <motion.div
           initial={{ scale: 0.97 }}
           animate={{ scale: 1 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="relative flex items-center justify-center h-[320px] sm:h-[380px] lg:h-[600px] mt-6 lg:mt-0"
+          className="pointer-events-none absolute -right-[38%] bottom-[2%] z-0 aspect-square w-[110%] max-w-[640px] opacity-70 sm:-right-[8%] sm:w-[75%] lg:pointer-events-auto lg:relative lg:right-auto lg:bottom-auto lg:z-auto lg:aspect-auto lg:h-[600px] lg:w-full lg:max-w-none lg:opacity-100"
         >
-          {/* Glow behind the 3D scene */}
+          {/* Soft gold light behind the robot */}
           <div
-            className="absolute inset-0 rounded-3xl opacity-20"
+            aria-hidden
+            className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 70% 60% at 50% 50%, color-mix(in srgb, var(--chalk-yellow) 40%, transparent) 0%, transparent 70%)",
+                "radial-gradient(closest-side, color-mix(in srgb, var(--chalk-yellow) 16%, transparent) 0%, transparent 100%)",
             }}
           />
 
-          {/* Spline scene */}
-          <div className="relative w-full h-full rounded-3xl overflow-hidden border border-chalk-yellow/10">
+          <div className="robot-float robot-fade relative h-full w-full">
             <SplineScene
               scene={SPLINE_SCENE}
               poster="/tuitions/robot-poster.webp"
+              liveMinWidth={1024}
               className="w-full h-full"
             />
-
-            {/* Floating info chip — top-right */}
-            <motion.div
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute top-6 right-6 backdrop-blur-md border border-chalk-yellow/30 rounded-2xl px-4 py-3 shadow-xl"
-              style={{ background: "color-mix(in srgb, var(--board) 85%, transparent)" }}
-            >
-              <p className="font-playfair font-bold text-chalk-yellow text-sm">Max 8</p>
-              <p className="text-chalk/60 text-xs font-sans">students per batch</p>
-            </motion.div>
-
-            {/* Floating chip — bottom-left */}
-            <motion.div
-              animate={{ y: [0, 6, 0] }}
-              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-              className="absolute bottom-6 left-6 backdrop-blur-md border border-chalk/10 rounded-2xl px-4 py-3 shadow-xl"
-              style={{ background: "color-mix(in srgb, var(--board-deep) 90%, transparent)" }}
-            >
-              <p className="flex items-center gap-1 text-xs font-semibold text-chalk/80 font-sans"><MapPin size={12} aria-hidden /> Kammanahalli</p>
-              <p className="text-xs text-chalk/60 font-sans">near Kalyan Nagar, Blr</p>
-            </motion.div>
           </div>
 
-          {/* The "drag to explore" hint now lives inside SplineScene, which only
-              shows it once the scene has actually loaded — this corner label
-              promised an interaction even when the scene had failed. */}
+          {/* Phones: shade the side of the robot that sits under the text */}
+          <div
+            aria-hidden
+            className="absolute inset-0 lg:hidden"
+            style={{ background: "linear-gradient(90deg, var(--board-deep) 0%, color-mix(in srgb, var(--board-deep) 55%, transparent) 35%, transparent 60%)" }}
+          />
+
+          {/* Floating info chips, laptops only (phones read the same facts in the text) */}
+          <motion.div
+            animate={{ y: [0, -8, 0] }}
+            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute top-6 right-6 hidden backdrop-blur-md border border-chalk-yellow/30 rounded-2xl px-4 py-3 shadow-xl lg:block"
+            style={{ background: "color-mix(in srgb, var(--board) 85%, transparent)" }}
+          >
+            <p className="font-playfair font-bold text-chalk-yellow text-sm">Max 8</p>
+            <p className="text-chalk/60 text-xs font-sans">students per batch</p>
+          </motion.div>
+          <motion.div
+            animate={{ y: [0, 6, 0] }}
+            transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+            className="absolute bottom-6 left-6 hidden backdrop-blur-md border border-chalk/10 rounded-2xl px-4 py-3 shadow-xl lg:block"
+            style={{ background: "color-mix(in srgb, var(--board-deep) 90%, transparent)" }}
+          >
+            <p className="flex items-center gap-1 text-xs font-semibold text-chalk/80 font-sans"><MapPin size={12} aria-hidden /> Kammanahalli</p>
+            <p className="text-xs text-chalk/60 font-sans">near Kalyan Nagar, Blr</p>
+          </motion.div>
         </motion.div>
       </div>
 

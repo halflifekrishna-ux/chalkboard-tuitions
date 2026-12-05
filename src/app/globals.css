@@ -448,3 +448,12 @@ section { @apply scroll-mt-20; }
 @keyframes ambDriftA { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(18vmax, 12vmax) scale(1.15); } 100% { transform: translate(6vmax, 22vmax) scale(0.95); } }
 @keyframes ambDriftB { 0% { transform: translate(0, 0) scale(1.05); } 50% { transform: translate(-20vmax, -10vmax) scale(0.9); } 100% { transform: translate(-8vmax, -20vmax) scale(1.12); } }
 @keyframes ambLines { to { transform: translateY(40px); } }
+
+/* /tuitions robot: on phones the still stands behind the hero text and breathes
+   slowly, so the hero is never static even without the 3D scene. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 1023px) {
+  .robot-float { animation: robotFloat 6s ease-in-out infinite alternate; }
+}
+@keyframes robotFloat { from { transform: translateY(0); } to { transform: translateY(-14px); } }
+/* The robot's legs run off the bottom of its canvas: fade them out instead of a cut. */
+.robot-fade { -webkit-mask-image: linear-gradient(to bottom, var(--black) 72%, transparent 98%); mask-image: linear-gradient(to bottom, var(--black) 72%, transparent 98%); }

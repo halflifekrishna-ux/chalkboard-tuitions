@@ -10,6 +10,9 @@ interface SplineSceneProps {
   className?: string;
   /** A still of the scene, shown until the live scene is ready. */
   poster?: string;
+  /** Load the live 3D scene only at or above this viewport width (px); below
+   *  it the poster is all there is, so phones never download the runtime. */
+  liveMinWidth?: number;
 }
 
 /**
@@ -26,7 +29,7 @@ function Poster({ src, hidden }: { src: string; hidden: boolean }) {
       aria-hidden
       fetchPriority="high"
       decoding="async"
-      className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${hidden ? "opacity-0" : "opacity-100"}`}
+      className={`pointer-events-none absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ${hidden ? "opacity-0" : "opacity-100"}`}
     />
   );
 }
@@ -71,13 +74,14 @@ function TapHint() {
  * appear once the scene has actually loaded — inviting someone to drag a blank
  * panel is worse than saying nothing. It fades out on first interaction.
  */
-export function SplineScene({ scene, className, poster }: SplineSceneProps) {
+export function SplineScene({ scene, className, poster, liveMinWidth = 0 }: SplineSceneProps) {
   const [loaded, setLoaded] = useState(false);
   const [touched, setTouched] = useState(false);
   // The 3D runtime is large. Start it only once the page has finished loading
   // and the browser is idle, so the text and buttons are usable first.
   const [start, setStart] = useState(false);
   useEffect(() => {
+    if (liveMinWidth && !window.matchMedia(`(min-width: ${liveMinWidth}px)`).matches) return;
     const go = () => {
       const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
       if (ric) ric(() => setStart(true), { timeout: 2500 });
@@ -86,7 +90,7 @@ export function SplineScene({ scene, className, poster }: SplineSceneProps) {
     if (document.readyState === "complete") go();
     else window.addEventListener("load", go, { once: true });
     return () => window.removeEventListener("load", go);
-  }, []);
+  }, [liveMinWidth]);
 
   return (
     <ErrorBoundary label="SplineScene" fallback={<SceneFallback />}>
