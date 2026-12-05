@@ -273,11 +273,17 @@ section { @apply scroll-mt-20; }
    browsers without scroll timelines (or visitors asking for less motion)
    simply see the page at rest. Transform and opacity only. */
 .robot-fade {
-  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, var(--black) 58%, transparent 100%);
-  mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, var(--black) 58%, transparent 100%);
+  -webkit-mask-image: radial-gradient(closest-side, var(--black) 86%, transparent 100%);
+  mask-image: radial-gradient(closest-side, var(--black) 86%, transparent 100%);
 }
+/* The same colour as the robot's backdrop, solid past the picture's edges, so the fade has nothing to show. */
 .robot-halo {
-  background: radial-gradient(ellipse 50% 50% at 50% 48%, var(--board-stage) 0%, color-mix(in srgb, var(--board-stage) 55%, transparent) 45%, transparent 100%);
+  background: radial-gradient(closest-side, var(--board-stage) 62%, transparent 100%);
+}
+/* The hero's background melts into the next section instead of ending on a line. */
+.hero-bg-fade {
+  -webkit-mask-image: linear-gradient(180deg, var(--black) 65%, transparent 100%);
+  mask-image: linear-gradient(180deg, var(--black) 65%, transparent 100%);
 }
 
 @supports (animation-timeline: scroll()) {

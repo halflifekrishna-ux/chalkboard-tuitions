@@ -108,11 +108,8 @@ export default function HomePage() {
       {/* ── Hero: headline and two actions on the left, the robot on the right ── */}
       <section
         className="relative overflow-hidden pt-28 pb-16 sm:pt-32 lg:flex lg:min-h-[100svh] lg:items-center lg:pb-12"
-        style={{
-          backgroundImage:
-            "radial-gradient(ellipse 45% 55% at 74% 50%, color-mix(in srgb, var(--chalk-yellow) 12%, transparent) 0%, transparent 70%), radial-gradient(ellipse 60% 60% at 10% 90%, color-mix(in srgb, var(--board) 70%, transparent) 0%, transparent 70%), repeating-linear-gradient(0deg, transparent, transparent 27px, color-mix(in srgb, var(--chalk) 2.2%, transparent) 27px, color-mix(in srgb, var(--chalk) 2.2%, transparent) 28px)",
-        }}
       >
+        <div aria-hidden className="hero-bg-fade pointer-events-none absolute inset-0" style={{ backgroundImage: "radial-gradient(ellipse 45% 55% at 74% 50%, color-mix(in srgb, var(--chalk-yellow) 12%, transparent) 0%, transparent 70%), radial-gradient(ellipse 60% 60% at 10% 90%, color-mix(in srgb, var(--board) 70%, transparent) 0%, transparent 70%), repeating-linear-gradient(0deg, transparent, transparent 27px, color-mix(in srgb, var(--chalk) 2.2%, transparent) 27px, color-mix(in srgb, var(--chalk) 2.2%, transparent) 28px)" }} />
         <Container className="relative z-10">
           <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
             <div className="hx-copy min-w-0">
@@ -142,8 +139,8 @@ export default function HomePage() {
             <div className="relative mx-auto h-[360px] w-full max-w-[540px] sm:h-[460px] lg:h-[560px]">
               {/* No frame: a soft halo in the robot's own backdrop colour, and the picture's edges dissolve into it. */}
               <div className="hx-robot absolute inset-0">
-                <div aria-hidden className="robot-halo pointer-events-none absolute -inset-[18%]" />
-                <div className="robot-fade absolute inset-0">
+                <div aria-hidden className="robot-halo pointer-events-none absolute -inset-[30%]" />
+                <div className="robot-fade absolute left-1/2 top-1/2 aspect-square w-[min(100%,360px)] -translate-x-1/2 -translate-y-1/2 sm:w-[min(100%,460px)] lg:w-[min(100%,560px)]">
                   <HomeRobot />
                 </div>
               </div>
