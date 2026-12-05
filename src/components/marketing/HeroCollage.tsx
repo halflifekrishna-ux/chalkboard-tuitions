@@ -68,7 +68,7 @@ export function HeroCollage() {
         style={{ background: "radial-gradient(closest-side, color-mix(in srgb, var(--chalk-yellow) 18%, transparent) 0%, color-mix(in srgb, var(--pop-pink) 10%, transparent) 45%, transparent 100%)" }}
       />
 
-      <Bubble icon={Calculator} className="hc-bubble-a left-[58%] top-[0%] z-40 h-12 w-12 sm:h-14 sm:w-14" bg="linear-gradient(135deg, var(--pop-lime), var(--chalk-yellow))" />
+      <Bubble icon={Calculator} className="hc-bubble-a left-[72%] top-[11%] z-40 h-12 w-12 sm:h-14 sm:w-14" bg="linear-gradient(135deg, var(--pop-lime), var(--chalk-yellow))" />
       <Bubble icon={BrainCircuit} className="hc-bubble-b -right-1 top-[22%] z-0 h-11 w-11 sm:h-14 sm:w-14" bg="linear-gradient(135deg, var(--pop-pink), var(--pop-orange))" />
       <Bubble icon={Code2} className="hc-bubble-c -left-2 top-[58%] z-0 h-11 w-11 sm:h-12 sm:w-12" bg="linear-gradient(135deg, var(--pop-blue), var(--pop-lime))" />
       <Bubble icon={Trophy} className="hc-bubble-d bottom-[4%] right-[8%] z-40 h-12 w-12 sm:h-14 sm:w-14" bg="linear-gradient(135deg, var(--chalk-yellow), var(--pop-orange))" />
