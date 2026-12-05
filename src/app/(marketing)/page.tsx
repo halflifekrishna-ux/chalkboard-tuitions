@@ -9,14 +9,22 @@ import { CONTACT_EMAIL } from "@/lib/contact";
 import { SITE_URL, OG_IMAGES } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Chalkboard — Learning, differently." },
+  title: { absolute: "Chalkboard Bengaluru | Tuitions, Corporate and College Training" },
   description:
-    "Chalkboard, Bengaluru: small-batch tuitions for Grades 1–10, interactive corporate training for teams, and placement programmes for colleges. Since 2018.",
-  keywords: ["Chalkboard", "Chalkboard Learning", "Chalkboard Tuitions", "Chalkboard Learning Studio", "Chalkboard OS"],
+    "Chalkboard, Bengaluru: tuitions for Grades 1 to 10 in Kammanahalli, corporate training and eLearning for teams, and placement training for colleges.",
+  keywords: [
+    "Chalkboard",
+    "Chalkboard Learning",
+    "Chalkboard Tuitions",
+    "Chalkboard Learning Studio",
+    "tuitions in Kammanahalli",
+    "corporate training Bengaluru",
+    "placement training for colleges Bengaluru",
+  ],
   alternates: { canonical: SITE_URL },
   openGraph: {
-    title: "Chalkboard — Learning, differently.",
-    description: "Tuitions for Grades 1–10, training for teams at work, and placement programmes for colleges — teaching in Bengaluru since 2018.",
+    title: "Chalkboard: tuitions, corporate training and college programmes in Bengaluru",
+    description: "Tuitions for Grades 1 to 10, corporate training and eLearning for teams, and placement training for colleges.",
     url: SITE_URL,
     type: "website",
     images: OG_IMAGES,
@@ -46,6 +54,19 @@ const orgSchema = {
         { "@id": `${SITE_URL}/tuitions#tuitions` },
         { "@id": `${SITE_URL}/learning-studio#studio` },
       ],
+      // The three businesses, each with its own landing page.
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Chalkboard programmes",
+        itemListElement: [
+          { name: "Tuitions for Grades 1 to 10", url: `${SITE_URL}/tuitions`, area: "Kammanahalli, Bengaluru" },
+          { name: "Corporate training for teams", url: `${SITE_URL}/learning-studio/companies`, area: "India and abroad" },
+          { name: "Placement training for colleges", url: `${SITE_URL}/learning-studio/colleges`, area: "Bengaluru" },
+        ].map((o) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: o.name, url: o.url, areaServed: o.area, provider: { "@id": `${SITE_URL}/#organization` } },
+        })),
+      },
       sameAs: ["https://www.instagram.com/chalkboard.tuitions/", "https://www.facebook.com/p/ChalkBoard-Tutions-61556611419426/"],
     },
     {
@@ -58,6 +79,9 @@ const orgSchema = {
     },
   ],
 };
+
+const aboutLink =
+  "font-semibold text-chalk underline decoration-chalk-yellow/40 underline-offset-4 transition-colors hover:decoration-chalk-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chalk-yellow";
 
 /** A labelled door pinned beside the robot: one tap to an audience's page. */
 function RobotDoor({ href, label, sub, className }: { href: string; label: string; sub: string; className: string }) {
@@ -145,24 +169,32 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* ── Trust — small, elegant, fades into the footer ── */}
+      {/* ── About: one short, linked paragraph that names all three, for readers and search ── */}
       <section className="relative pb-24 pt-4" style={{ backgroundImage: "linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--board-deep) 55%, transparent) 100%)" }}>
-        <Container size="narrow">
+        <Container>
           <Reveal>
-            <div className="border-t border-chalk/10 pt-10 text-center">
-              <p className="font-playfair text-xl font-bold sm:text-2xl">This started with a teacher.</p>
-              <p className="mx-auto mt-3 max-w-lg text-base leading-relaxed text-chalk/55">
-                <span className="font-semibold text-chalk/85">Home Tuitions Bangalore</span> has run since 2018.
-                Chalkboard is the same teachers and the same standard, and the reason we are strict about how a
-                thing gets taught.
-              </p>
-              <Link
-                href="/about"
-                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-chalk-yellow underline decoration-chalk-yellow/30 underline-offset-4 transition-colors hover:decoration-chalk-yellow"
-              >
-                Read how it started
-                <ArrowRight size={15} />
-              </Link>
+            <div className="grid gap-6 border-t border-chalk/10 pt-12 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12">
+              <h2 className="font-playfair text-2xl font-bold tracking-tight sm:text-3xl">About Chalkboard</h2>
+              <div className="min-w-0">
+                <p className="max-w-2xl text-base leading-relaxed text-chalk/70 sm:text-lg">
+                  Chalkboard is a learning company in Bengaluru.{" "}
+                  <Link href="/tuitions" className={aboutLink}>Chalkboard Tuitions</Link> teaches Grades 1 to 10 for
+                  CBSE, ICSE and Karnataka State Board in Kammanahalli, close to Kalyan Nagar, HRBR Layout and
+                  Hennur. It grew out of Home Tuitions Bangalore, which has taught since 2018.{" "}
+                  <Link href="/learning-studio" className={aboutLink}>Chalkboard Learning Studio</Link> builds{" "}
+                  <Link href="/learning-studio/companies" className={aboutLink}>corporate training and eLearning</Link> for
+                  companies in India and abroad, and runs{" "}
+                  <Link href="/learning-studio/colleges" className={aboutLink}>placement and industry programmes</Link> for
+                  colleges.
+                </p>
+                <Link
+                  href="/about"
+                  className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-chalk-yellow underline decoration-chalk-yellow/30 underline-offset-4 transition-colors hover:decoration-chalk-yellow"
+                >
+                  Read how it started
+                  <ArrowRight size={15} aria-hidden />
+                </Link>
+              </div>
             </div>
           </Reveal>
         </Container>
