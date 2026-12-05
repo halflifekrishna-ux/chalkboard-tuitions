@@ -112,17 +112,18 @@ export function SplineScene({ scene, className, poster, liveMinWidth = 0, reveal
             anyone touches the scene, so they nudge once and never nag. */}
         {loaded && !touched && (
           <>
-            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 sm:left-6" aria-hidden>
+            <span className="pointer-events-none absolute left-6 top-1/2 hidden -translate-y-1/2 lg:block" aria-hidden>
               <TapHint />
             </span>
-            <span className="pointer-events-none absolute right-3 top-[58%] -translate-y-1/2 sm:right-6" aria-hidden>
+            <span className="pointer-events-none absolute right-6 top-[58%] hidden -translate-y-1/2 lg:block" aria-hidden>
               <TapHint />
             </span>
             <span
-              className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-chalk/10 bg-board-deep/70 px-3 py-1.5 font-sans text-xs text-chalk/70 backdrop-blur-sm"
+              className="pointer-events-none absolute bottom-[17%] left-[37%] -translate-x-1/2 whitespace-nowrap rounded-full border border-chalk-yellow/30 bg-board-deep/80 px-3 py-1.5 font-sans text-xs text-chalk/80 backdrop-blur-sm lg:bottom-3 lg:left-1/2"
               aria-hidden
             >
-              Drag to explore
+              <span className="lg:hidden">Tap or drag the robot</span>
+              <span className="hidden lg:inline">Drag to explore</span>
             </span>
           </>
         )}

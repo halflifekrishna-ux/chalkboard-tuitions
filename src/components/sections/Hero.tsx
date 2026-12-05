@@ -73,7 +73,7 @@ export function Hero() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-12 w-full grid lg:grid-cols-2 gap-8 items-center min-h-screen">
 
         {/* ── LEFT: TEXT ─────────────────────────────────────────────────── */}
-        <div className="relative z-10 flex flex-col justify-center">
+        <div className="hero-copy relative z-10 flex flex-col justify-center">
           {/* Eyebrow badges */}
           <motion.div
             custom={0}
@@ -183,16 +183,17 @@ export function Hero() {
         </div>
 
         {/* ── ROBOT ──────────────────────────────────────────────────────────
-            Phones and tablets: a still of the robot stands behind the text,
-            large and low on the right, so it is the first thing seen and
-            nothing heavy loads. Laptops: its own column, where the live 3D
-            scene loads once the page is idle and fades in over the still.
+            Phones and tablets: the robot stands behind the text, large and
+            low on the right, and stays interactive: the text column lets
+            touches through to it except on its links. Laptops: its own
+            column. Everywhere a still shows first and the live 3D scene
+            loads once the page is idle, then fades in over it.
             No panel or border on either: the robot stands in the hero itself. */}
         <motion.div
           initial={{ scale: 0.97 }}
           animate={{ scale: 1 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none absolute -right-[38%] bottom-[2%] z-0 aspect-square w-[110%] max-w-[640px] opacity-70 sm:-right-[8%] sm:w-[75%] lg:pointer-events-auto lg:relative lg:right-auto lg:bottom-auto lg:z-auto lg:aspect-auto lg:h-[600px] lg:w-full lg:max-w-none lg:opacity-100"
+          className="spline-touch absolute -right-[38%] bottom-[2%] z-0 aspect-square w-[110%] max-w-[640px] sm:-right-[8%] sm:w-[75%] lg:relative lg:right-auto lg:bottom-auto lg:z-auto lg:aspect-auto lg:h-[600px] lg:w-full lg:max-w-none"
         >
           {/* Soft gold light behind the robot */}
           <div
@@ -208,18 +209,10 @@ export function Hero() {
             <SplineScene
               scene={SPLINE_SCENE}
               poster="/tuitions/robot-poster.webp"
-              liveMinWidth={1024}
               revealDelay={3000}
               className="w-full h-full"
             />
           </div>
-
-          {/* Phones: shade the side of the robot that sits under the text */}
-          <div
-            aria-hidden
-            className="absolute inset-0 lg:hidden"
-            style={{ background: "linear-gradient(90deg, var(--board-deep) 0%, color-mix(in srgb, var(--board-deep) 55%, transparent) 35%, transparent 60%)" }}
-          />
 
           {/* Floating info chips, laptops only (phones read the same facts in the text) */}
           <motion.div
