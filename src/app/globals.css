@@ -275,8 +275,8 @@ section { @apply scroll-mt-20; }
    Every effect is CSS: no script, so every word stays in the server HTML and
    shows with scripting off. Visitors who ask for less motion get the page at
    rest (the guard below each block, plus the site-wide reduced-motion rule).
-   Animations move transform and opacity; the one exception is the gradient
-   text, which slides its background across two words. Browsers without
+   Animations move transform and opacity; the gradient headline
+   word is still. Browsers without
    scroll timelines skip the scroll effects and show everything in place. */
 /* Fades are plain gradient overlays, never masks: a mask over moving layers repaints every frame. */
 .hero-bg-fade::after { content: ""; position: absolute; inset: auto 0 0 0; height: 30%;
@@ -306,7 +306,7 @@ section { @apply scroll-mt-20; }
 /* The headline's second word: a moving gold-orange-pink fill. */
 .hero-gradient-text {
   background-image: linear-gradient(100deg, var(--chalk-yellow) 0%, var(--pop-orange) 30%, var(--pop-pink) 55%, var(--chalk-yellow) 80%, var(--pop-orange) 100%);
-  background-size: 220% 100%; background-position: 0% 50%;
+  background-size: 100% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
 }
 .outline-text { color: transparent; -webkit-text-fill-color: transparent; -webkit-text-stroke: 2px var(--pop-pink); }
@@ -344,14 +344,11 @@ section { @apply scroll-mt-20; }
 @media (prefers-reduced-motion: no-preference) {
   .aurora-a { animation: auroraA 18s ease-in-out infinite alternate; }
   .aurora-b { animation: auroraB 22s ease-in-out infinite alternate; }
-  .aurora-c { animation: auroraA 26s ease-in-out -6s infinite alternate-reverse; }
-  .aurora-d { animation: auroraB 20s ease-in-out -3s infinite alternate-reverse; }
   .grid-floor-plane { animation: gridRoll 3.2s linear infinite; }
-  .hero-gradient-text { animation: gradientSlide 6s ease-in-out infinite alternate; }
 
   /* Headline words rise in on load, then the line, then the buttons. */
   .hero-word { animation: wordIn 0.9s cubic-bezier(0.2, 0.9, 0.2, 1.15) both; }
-  .hero-word-2 { animation: wordIn 0.9s cubic-bezier(0.2, 0.9, 0.2, 1.15) 0.15s both, gradientSlide 6s ease-in-out 1s infinite alternate; }
+  .hero-word-2 { animation-delay: 0.15s; }
   .hero-rise { animation: riseIn 0.8s ease-out 0.35s both; }
   .hero-rise-late { animation: riseIn 0.8s ease-out 0.5s both; }
 
@@ -364,11 +361,11 @@ section { @apply scroll-mt-20; }
   .hc-float-c { animation: hcFloat 6.5s ease-in-out 1.8s infinite alternate; }
   .hc-ring { animation: spin 26s linear infinite; }
   .hc-bubble { animation: popIn 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.6) 1s both; }
-  .hc-bubble-a { animation: popIn 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.6) 0.9s both, bob 4s ease-in-out 1.6s infinite alternate; }
-  .hc-bubble-b { animation: popIn 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.6) 1.05s both, bob 5s ease-in-out 1.8s infinite alternate; }
-  .hc-bubble-c { animation: popIn 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.6) 1.2s both, bob 4.5s ease-in-out 2s infinite alternate; }
-  .hc-bubble-d { animation: popIn 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.6) 1.35s both, bob 5.5s ease-in-out 2.1s infinite alternate; }
-  .hc-twinkle { animation: twinkle 2.4s ease-in-out infinite; }
+  .hc-bubble-a { animation-delay: 0.9s; }
+  .hc-bubble-b { animation-delay: 1.05s; }
+  .hc-bubble-c { animation-delay: 1.2s; }
+  .hc-bubble-d { animation-delay: 1.35s; }
+  .hc-twinkle { animation: popIn 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.6) 1.5s both; }
 
   .ribbon-left { animation: ribbonLeft 38s linear infinite; }
   .ribbon-right { animation: ribbonRight 42s linear infinite; }
@@ -400,7 +397,6 @@ section { @apply scroll-mt-20; }
 @keyframes auroraA { to { transform: translate(12%, 10%) scale(1.15); } }
 @keyframes auroraB { to { transform: translate(-14%, 12%) scale(0.9); } }
 @keyframes gridRoll { to { transform: rotateX(62deg) translateY(64px); } }
-@keyframes gradientSlide { to { background-position: 100% 50%; } }
 @keyframes wordIn { from { opacity: 0; transform: translateY(60%) rotate(4deg); } to { opacity: 1; transform: none; } }
 @keyframes riseIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @keyframes flyInA { from { opacity: 0; transform: translate(-60%, -30%) rotate(-25deg) scale(0.6); } to { opacity: 1; transform: none; } }
@@ -409,8 +405,6 @@ section { @apply scroll-mt-20; }
 @keyframes hcFloat { from { transform: translateY(0); } to { transform: translateY(-12px); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes popIn { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: none; } }
-@keyframes bob { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-14px) rotate(8deg); } }
-@keyframes twinkle { 0%, 100% { opacity: 0.3; transform: scale(0.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1.15) rotate(90deg); } }
 @keyframes ribbonLeft { to { transform: translateX(-50%); } }
 @keyframes ribbonRight { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 @keyframes hxCopy  { to { transform: translateY(-120px) scale(0.94); opacity: 0.1; } }
