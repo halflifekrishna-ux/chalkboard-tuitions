@@ -206,11 +206,11 @@ export default function HomePage() {
 
       {/* ── About: the story and three real facts, over a giant sliding wordmark ── */}
       <section className="relative overflow-hidden pb-28 pt-16 sm:pt-24" style={{ backgroundImage: "linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--board-deep) 70%, transparent) 100%)" }}>
-        <p aria-hidden className="wordmark-slide outline-text-big pointer-events-none absolute left-0 top-6 whitespace-nowrap font-display font-extrabold leading-none tracking-[-0.05em] text-[clamp(6rem,22vw,20rem)]">
+        <p aria-hidden className="wordmark-slide outline-text-big pointer-events-none absolute left-0 hidden md:block top-6 whitespace-nowrap font-display font-extrabold leading-none tracking-[-0.05em] text-[clamp(6rem,22vw,20rem)]">
           Chalkboard Chalkboard
         </p>
         <Container className="relative z-10">
-          <div className="grid gap-8 pt-24 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-14 sm:pt-36">
+          <div className="grid gap-8 pt-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-14 md:pt-36">
             <h2 className="pan-in-left font-display text-4xl font-extrabold leading-[1] tracking-[-0.03em] sm:text-6xl">
               About <span className="hero-gradient-text">Chalkboard</span>
             </h2>

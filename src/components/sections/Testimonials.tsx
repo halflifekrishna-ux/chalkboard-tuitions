@@ -2,6 +2,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { StaggerTestimonials } from "@/components/ui/stagger-testimonials";
+import { RATING } from "@/lib/reviews";
 
 const testimonials = [
   {
@@ -91,7 +92,7 @@ export function Testimonials() {
           <div className="space-y-8">
             <div className="grid grid-cols-2 gap-5">
               {[
-                { value: "5★", label: "Average rating from parents", sub: "Based on parent feedback" },
+                { value: `${RATING.value}★`, label: "Google rating from parents", sub: `${RATING.count} reviews, as Home Tuitions Bangalore` },
                 { value: "8", label: "Max students per batch", sub: "No child left behind" },
                 { value: "3 boards", label: "CBSE · ICSE · State Board", sub: "Every syllabus covered" },
                 { value: "5×/week", label: "Daily structured classes", sub: "Compound learning wins" },

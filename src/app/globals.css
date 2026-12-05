@@ -373,6 +373,14 @@ section { @apply scroll-mt-20; }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
+    /* Phones and tablets: every section rises in a short way, straight up, so nothing
+       is ever pushed past the screen edge, and the hero stays put while you scroll
+       (on a phone the hero leaves the screen at once, so parting it read as a blink). */
+    .pan-in, .pan-in-left, .pan-in-slow, .pan-from-left, .pan-from-below, .pan-from-right {
+      animation: panUpSoft linear both; animation-timeline: view(); animation-range: entry 0% cover 25%;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
     /* Hero layers part at different speeds as each one leaves the top of the screen.
        Each runs on its own view() timeline: measured as smooth as the old page, where one
        page-wide scroll timeline for all of them cost a frame in two. */
@@ -394,6 +402,7 @@ section { @apply scroll-mt-20; }
   }
 }
 
+@keyframes panUpSoft { from { transform: translateY(32px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes auroraA { to { transform: translate(12%, 10%) scale(1.15); } }
 @keyframes auroraB { to { transform: translate(-14%, 12%) scale(0.9); } }
 @keyframes gridRoll { to { transform: rotateX(62deg) translateY(64px); } }
