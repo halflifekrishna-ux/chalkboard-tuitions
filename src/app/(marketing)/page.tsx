@@ -107,7 +107,7 @@ export default function HomePage() {
 
       {/* ── Hero: headline and two actions on the left, the robot on the right ── */}
       <section
-        className="relative overflow-hidden pt-28 pb-16 sm:pt-32 lg:flex lg:min-h-[100svh] lg:items-center lg:pb-12"
+        className="relative overflow-x-clip pt-28 pb-16 sm:pt-32 lg:flex lg:min-h-[100svh] lg:items-center lg:pb-12"
       >
         <div aria-hidden className="hero-bg-fade pointer-events-none absolute inset-0" style={{ backgroundImage: "radial-gradient(ellipse 45% 55% at 74% 50%, color-mix(in srgb, var(--chalk-yellow) 12%, transparent) 0%, transparent 70%), radial-gradient(ellipse 60% 60% at 10% 90%, color-mix(in srgb, var(--board) 70%, transparent) 0%, transparent 70%), repeating-linear-gradient(0deg, transparent, transparent 27px, color-mix(in srgb, var(--chalk) 2.2%, transparent) 27px, color-mix(in srgb, var(--chalk) 2.2%, transparent) 28px)" }} />
         <Container className="relative z-10">
