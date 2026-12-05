@@ -88,7 +88,7 @@ function RobotDoor({ href, label, sub, className }: { href: string; label: strin
     <div className={`absolute z-10 ${className}`}>
     <Link
       href={href}
-      className={`flex items-center gap-3 rounded-2xl border border-chalk/15 bg-[color:color-mix(in_srgb,var(--board-deep)_82%,transparent)] px-4 py-3 shadow-xl backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-chalk-yellow/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chalk-yellow`}
+      className={`flex items-center gap-3 rounded-2xl border border-chalk/15 bg-[color:color-mix(in_srgb,var(--board-deep)_94%,transparent)] px-4 py-3 shadow-xl transition duration-200 hover:-translate-y-0.5 hover:border-chalk-yellow/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chalk-yellow`}
     >
       <span className="min-w-0">
         <span className="block font-playfair text-base font-bold leading-tight text-chalk">{label}</span>
