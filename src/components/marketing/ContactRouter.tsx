@@ -44,7 +44,7 @@ import { StudioEnquiryForm } from "@/components/marketing/learning-studio/Studio
 
 
 const OPTIONS: { id: ContactTopic; label: string; sub: string; icon: LucideIcon; group: "Tuitions" | "Learning Studio" | "Chalkboard" }[] = [
-  { id: "tuitions", label: "Tuitions for my child", sub: "Grades 1–10 · free demo class in Kammanahalli", icon: GraduationCap, group: "Tuitions" },
+  { id: "tuitions", label: "Tuitions for my child", sub: "Grades 1 to 10, free demo class in Kammanahalli", icon: GraduationCap, group: "Tuitions" },
   { id: "family", label: "I'm already a Chalkboard parent", sub: "Timings, fees, progress, or logging in", icon: UserRound, group: "Tuitions" },
   { id: "company", label: "Training for my team", sub: "AI, sales, support, leadership, custom courses", icon: Briefcase, group: "Learning Studio" },
   { id: "college", label: "A college or university programme", sub: "Placement readiness, industry tracks, faculty", icon: School, group: "Learning Studio" },
@@ -115,7 +115,7 @@ export function ContactRouter({ initial }: { initial: ContactTopic | null }) {
 
       <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
         <div className="text-center">
-          <span className="text-[12px] font-bold uppercase tracking-[0.18em] text-chalk-yellow sm:text-[13px]">
+          <span className="text-[12px] font-bold text-chalk-yellow sm:text-[13px]">
             Contact Chalkboard
           </span>
           <h1 className="mt-4 font-playfair text-[clamp(2.1rem,6vw,3.5rem)] font-black leading-[1.06] tracking-tight">
@@ -123,7 +123,7 @@ export function ContactRouter({ initial }: { initial: ContactTopic | null }) {
           </h1>
           {!choice && (
             <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-chalk/65">
-              Tuitions, training for teams, college programmes — pick one and we&rsquo;ll show you exactly how to
+              Tuitions, training for teams, college programmes. Pick one and we&rsquo;ll show you exactly how to
               reach the right team.
             </p>
           )}
@@ -191,7 +191,7 @@ export function ContactRouter({ initial }: { initial: ContactTopic | null }) {
                   >
                     <ArrowLeft size={13} aria-hidden /> Change
                   </a>
-                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-chalk-yellow/80">{choice.group}</span>
+                  <span className="text-[11px] font-bold text-chalk-yellow/80">{choice.group}</span>
                 </div>
                 <h2 ref={headingRef} tabIndex={-1} className="mt-5 font-playfair text-2xl font-bold outline-none sm:text-3xl">
                   {choice.label}
@@ -222,7 +222,7 @@ function Route({ topic }: { topic: ContactTopic }) {
         <div className="space-y-6">
           <p className="text-sm leading-relaxed text-chalk/65">
             Tell us your child&rsquo;s grade and board. We&rsquo;ll WhatsApp you within 30 minutes to fix a free demo
-            class — a real class, alongside the batch, with no obligation.
+            class: a real class, alongside the batch, with no obligation.
           </p>
           <TuitionsDemoForm />
           <div className="grid gap-3 sm:grid-cols-2">
@@ -256,7 +256,7 @@ function Route({ topic }: { topic: ContactTopic }) {
       return (
         <div className="space-y-4">
           <p className="text-sm leading-relaxed text-chalk/65">
-            For timings, fees, homework or how your child is doing, WhatsApp the centre — that line reaches the
+            For timings, fees, homework or how your child is doing, WhatsApp the centre; that line reaches the
             teachers directly.
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -285,7 +285,7 @@ function Route({ topic }: { topic: ContactTopic }) {
               href={topic === "college" ? "/learning-studio/colleges" : "/learning-studio"}
               className="whitespace-nowrap font-semibold text-chalk/80 underline decoration-chalk/25 underline-offset-4 hover:text-chalk-yellow"
             >
-              See what we run →
+              See what we run
             </Link>
           </p>
           <StudioEnquiryForm
@@ -316,7 +316,7 @@ function Route({ topic }: { topic: ContactTopic }) {
       return (
         <div className="space-y-4">
           <p className="text-sm leading-relaxed text-chalk/65">
-            Partnerships, press, or anything else — one inbox reaches the whole Chalkboard team.
+            Partnerships, press, or anything else: one inbox reaches the whole Chalkboard team.
           </p>
           <a href={`mailto:${CONTACT_EMAIL}`} className={goldButton} style={gold}>
             <Mail size={16} aria-hidden /> {CONTACT_EMAIL}

@@ -33,7 +33,7 @@ export function TrustBanner({
             {stats.map((s) => (
               <div key={s.label} className="text-center sm:text-left">
                 <dt className="font-playfair text-2xl font-bold text-board dark:text-chalk">{s.value}</dt>
-                <dd className="text-xs uppercase tracking-wide text-gray-500 dark:text-chalk/50 mt-0.5">{s.label}</dd>
+                <dd className="text-xs text-gray-500 dark:text-chalk/50 mt-0.5">{s.label}</dd>
               </div>
             ))}
           </dl>

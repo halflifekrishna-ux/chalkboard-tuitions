@@ -56,7 +56,7 @@ export function EcosystemNavbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition duration-500 ${
           scrolled
             ? "bg-board-deep/90 backdrop-blur-lg border-b border-chalk-yellow/10 shadow-lg shadow-black/20"
             : "bg-board-deep/80 backdrop-blur-md md:bg-transparent"
@@ -70,7 +70,7 @@ export function EcosystemNavbar() {
               <Image src="/studio-emblem.png" alt="" width={36} height={36} className="transition-transform duration-300 group-hover:scale-105" priority />
               <span className="leading-none">
                 <span className="block font-playfair font-black text-chalk text-lg tracking-tight">Chalkboard</span>
-                <span className="mt-0.5 block text-[10px] font-bold uppercase tracking-[0.2em] text-chalk-yellow">Learning Studio</span>
+                <span className="mt-0.5 block text-[10px] font-bold text-chalk-yellow">Learning Studio</span>
               </span>
             </Link>
           ) : (
@@ -101,7 +101,7 @@ export function EcosystemNavbar() {
             {!isStudio && (
             <Link
               href="/admin/login"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-chalk/55 hover:text-chalk hover:bg-chalk/10 transition-all"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-chalk/55 hover:text-chalk hover:bg-chalk/10 transition"
             >
               <LogIn size={15} /> Login
             </Link>
@@ -110,8 +110,8 @@ export function EcosystemNavbar() {
             {isStudio && (
               <Link
                 href={studioEnquire}
-                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-chalk-dark transition-all duration-200 hover:scale-[1.02] hover:shadow-lg hover:shadow-chalk-yellow/30 active:scale-[0.98]"
-                style={{ background: "linear-gradient(135deg, #f4c430 0%, #c9a227 100%)" }}
+                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-chalk-dark transition duration-200 hover:scale-[1.02] hover:shadow-lg hover:shadow-chalk-yellow/30 active:scale-[0.98]"
+                style={{ background: "linear-gradient(135deg, var(--chalk-yellow) 0%, var(--gold) 100%)" }}
               >
                 Enquire
               </Link>
@@ -121,8 +121,8 @@ export function EcosystemNavbar() {
                 href={`https://wa.me/${WHATSAPP}?text=Hi! I'd like to book a free demo class at Chalkboard Tuitions.`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-chalk-dark transition-all duration-200 hover:scale-[1.02] hover:shadow-lg hover:shadow-chalk-yellow/30 active:scale-[0.98]"
-                style={{ background: "linear-gradient(135deg, #f4c430 0%, #c9a227 100%)" }}
+                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-chalk-dark transition duration-200 hover:scale-[1.02] hover:shadow-lg hover:shadow-chalk-yellow/30 active:scale-[0.98]"
+                style={{ background: "linear-gradient(135deg, var(--chalk-yellow) 0%, var(--gold) 100%)" }}
               >
                 Book Free Demo
               </a>
@@ -150,7 +150,7 @@ export function EcosystemNavbar() {
                 <Link
                   key={l.href}
                   href={l.href}
-                  className={`px-4 py-3 rounded-xl font-medium transition-all ${
+                  className={`px-4 py-3 rounded-xl font-medium transition ${
                     isActive(l.href, l.exact) ? "text-chalk-yellow bg-chalk/5" : "text-chalk/80 hover:text-chalk hover:bg-chalk/10"
                   }`}
                 >
@@ -167,7 +167,7 @@ export function EcosystemNavbar() {
                   href={studioEnquire}
                   onClick={() => setOpen(false)}
                   className="mt-2 flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-chalk-dark text-sm"
-                  style={{ background: "linear-gradient(135deg, #f4c430 0%, #c9a227 100%)" }}
+                  style={{ background: "linear-gradient(135deg, var(--chalk-yellow) 0%, var(--gold) 100%)" }}
                 >
                   Enquire with Learning Studio
                 </Link>
@@ -178,7 +178,7 @@ export function EcosystemNavbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-2 flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-chalk-dark text-sm"
-                  style={{ background: "linear-gradient(135deg, #f4c430 0%, #c9a227 100%)" }}
+                  style={{ background: "linear-gradient(135deg, var(--chalk-yellow) 0%, var(--gold) 100%)" }}
                 >
                   Book Free Demo Class
                 </a>

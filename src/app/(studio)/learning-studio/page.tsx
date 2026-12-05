@@ -130,7 +130,7 @@ export default function LearningStudioHub() {
                 href={d.href}
                 className="group flex flex-col rounded-2xl border border-chalk/15 bg-white/[0.04] p-6 transition-colors hover:border-chalk-yellow/60 hover:bg-white/[0.06] sm:p-8"
               >
-                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-chalk-yellow">{d.kicker}</span>
+                <span className="text-[11px] font-semibold text-chalk-yellow">{d.kicker}</span>
                 <span className="mt-4 font-playfair text-[clamp(1.6rem,4vw,2.25rem)] font-bold leading-tight">{d.title}</span>
                 <span className="mt-3 text-base leading-relaxed text-chalk/75">{d.body}</span>
                 <span className="mt-5">

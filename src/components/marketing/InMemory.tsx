@@ -23,12 +23,12 @@ export function InMemory() {
         className="pointer-events-none absolute inset-0 opacity-[0.35]"
         style={{
           backgroundImage:
-            "repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(255,255,255,0.02) 27px, rgba(255,255,255,0.02) 28px)",
+            "repeating-linear-gradient(0deg, transparent, transparent 27px, color-mix(in srgb, var(--white) 2%, transparent) 27px, color-mix(in srgb, var(--white) 2%, transparent) 28px)",
         }}
       />
       <div
         className="pointer-events-none absolute left-1/2 top-0 h-56 w-[680px] max-w-full -translate-x-1/2 opacity-20"
-        style={{ background: "radial-gradient(ellipse at center top, #f4c430, transparent 70%)" }}
+        style={{ background: "radial-gradient(ellipse at center top, var(--chalk-yellow), transparent 70%)" }}
       />
 
       <div className="relative mx-auto max-w-2xl px-5 sm:px-6">
@@ -38,7 +38,7 @@ export function InMemory() {
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span className="text-[12px] font-bold uppercase tracking-[0.18em] text-chalk-yellow sm:text-[13px]">
+          <span className="text-[12px] font-bold text-chalk-yellow sm:text-[13px]">
             In memory
           </span>
 
@@ -48,7 +48,7 @@ export function InMemory() {
           >
             Uma Maheshwari
           </h2>
-          <p className="mt-3 text-xs font-semibold uppercase tracking-[0.14em] text-chalk/60">
+          <p className="mt-3 text-xs font-semibold text-chalk/60">
             Founder · Home Tuitions Bangalore
           </p>
 

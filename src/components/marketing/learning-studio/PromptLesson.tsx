@@ -94,10 +94,10 @@ const OPTIONS = [
 function StepTag({ n, label, mechanic }: { n: number; label: string; mechanic: string }) {
   return (
     <div className="flex items-baseline justify-between gap-4">
-      <span className="text-[12px] font-bold uppercase tracking-[0.18em] text-chalk-yellow sm:text-[13px]">
+      <span className="text-[12px] font-bold text-chalk-yellow sm:text-[13px]">
         Step {n} · {label}
       </span>
-      <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-chalk/60">
+      <span className="text-[10px] font-semibold text-chalk/60">
         Mechanic · {mechanic}
       </span>
     </div>
@@ -139,14 +139,14 @@ export function PromptLessonCard({ className = "" }: { className?: string }) {
   return (
     <div
       ref={cardRef}
-      className={`scroll-mt-24 overflow-hidden rounded-2xl bg-board-deep text-chalk shadow-[0_24px_60px_rgba(0,0,0,0.22)] ${className}`}
+      className={`scroll-mt-24 overflow-hidden rounded-2xl bg-board-deep text-chalk shadow-[0_24px_60px_color-mix(in_srgb,var(--black)_22%,transparent)] ${className}`}
     >
       <div className="flex items-center gap-1.5 border-b border-chalk/10 px-5 py-3.5" aria-hidden>
         {[0, 1, 2, 3].map((n) => (
           <span
             key={n}
             className="h-1 flex-1 rounded-full transition-colors duration-500"
-            style={{ background: n <= step ? "#f4c430" : "rgba(245,240,232,0.12)" }}
+            style={{ background: n <= step ? "var(--chalk-yellow)" : "color-mix(in srgb, var(--chalk) 12%, transparent)" }}
           />
         ))}
       </div>
@@ -167,7 +167,7 @@ export function PromptLessonCard({ className = "" }: { className?: string }) {
               </p>
               <button
                 onClick={() => setStep(1)}
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[linear-gradient(135deg,#f4c430_0%,#c9a227_100%)] py-3.5 text-sm font-bold text-chalk-dark sm:w-auto sm:px-7"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[linear-gradient(135deg,var(--chalk-yellow)_0%,var(--gold)_100%)] py-3.5 text-sm font-bold text-chalk-dark sm:w-auto sm:px-7"
               >
                 Got it <ArrowRight size={15} />
               </button>
@@ -190,15 +190,15 @@ export function PromptLessonCard({ className = "" }: { className?: string }) {
                       key={o.id}
                       onClick={() => !choice && setChoice(o.id)}
                       disabled={!!choice}
-                      className="flex w-full gap-3 rounded-xl border px-4 py-3.5 text-left text-[15px] leading-snug transition-all disabled:cursor-default"
+                      className="flex w-full gap-3 rounded-xl border px-4 py-3.5 text-left text-[15px] leading-snug transition disabled:cursor-default"
                       style={{
                         borderColor: picked
                           ? o.good
-                            ? "rgba(244,196,48,0.65)"
-                            : "rgba(245,240,232,0.3)"
-                          : "rgba(245,240,232,0.12)",
-                        background: picked ? "rgba(244,196,48,0.09)" : "rgba(245,240,232,0.03)",
-                        color: choice && !picked ? "rgba(245,240,232,0.32)" : "#f5f0e8",
+                            ? "color-mix(in srgb, var(--chalk-yellow) 65%, transparent)"
+                            : "color-mix(in srgb, var(--chalk) 30%, transparent)"
+                          : "color-mix(in srgb, var(--chalk) 12%, transparent)",
+                        background: picked ? "color-mix(in srgb, var(--chalk-yellow) 9%, transparent)" : "color-mix(in srgb, var(--chalk) 3%, transparent)",
+                        color: choice && !picked ? "color-mix(in srgb, var(--chalk) 32%, transparent)" : "var(--chalk)",
                       }}
                     >
                       <span className="text-xs font-bold text-chalk-yellow">
@@ -221,7 +221,7 @@ export function PromptLessonCard({ className = "" }: { className?: string }) {
                     </p>
                     <button
                       onClick={() => setStep(2)}
-                      className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[linear-gradient(135deg,#f4c430_0%,#c9a227_100%)] py-3.5 text-sm font-bold text-chalk-dark sm:w-auto sm:px-7"
+                      className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[linear-gradient(135deg,var(--chalk-yellow)_0%,var(--gold)_100%)] py-3.5 text-sm font-bold text-chalk-dark sm:w-auto sm:px-7"
                     >
                       Now write one <ArrowRight size={15} />
                     </button>
@@ -261,9 +261,9 @@ export function PromptLessonCard({ className = "" }: { className?: string }) {
                     transition={{ duration: 0.3 }}
                     className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors"
                     style={{
-                      borderColor: hits[i] ? "rgba(244,196,48,0.5)" : "rgba(245,240,232,0.12)",
-                      background: hits[i] ? "rgba(244,196,48,0.1)" : "transparent",
-                      color: hits[i] ? "#f4c430" : "rgba(245,240,232,0.35)",
+                      borderColor: hits[i] ? "color-mix(in srgb, var(--chalk-yellow) 50%, transparent)" : "color-mix(in srgb, var(--chalk) 12%, transparent)",
+                      background: hits[i] ? "color-mix(in srgb, var(--chalk-yellow) 10%, transparent)" : "transparent",
+                      color: hits[i] ? "var(--chalk-yellow)" : "color-mix(in srgb, var(--chalk) 35%, transparent)",
                     }}
                   >
                     {hits[i] ? <Check size={12} strokeWidth={3} /> : <span aria-hidden>+</span>}
@@ -276,7 +276,7 @@ export function PromptLessonCard({ className = "" }: { className?: string }) {
                 <button
                   onClick={() => setChecked(true)}
                   disabled={draft.trim().length < 8}
-                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[linear-gradient(135deg,#f4c430_0%,#c9a227_100%)] py-3.5 text-sm font-bold text-chalk-dark disabled:opacity-35 sm:w-auto sm:px-7"
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[linear-gradient(135deg,var(--chalk-yellow)_0%,var(--gold)_100%)] py-3.5 text-sm font-bold text-chalk-dark disabled:opacity-35 sm:w-auto sm:px-7"
                 >
                   Check mine
                 </button>
@@ -296,8 +296,8 @@ export function PromptLessonCard({ className = "" }: { className?: string }) {
                         <span
                           className="mt-0.5 flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full text-[10px]"
                           style={{
-                            background: hits[i] ? "#f4c430" : "rgba(245,240,232,0.1)",
-                            color: hits[i] ? "#1a1a2e" : "rgba(245,240,232,0.4)",
+                            background: hits[i] ? "var(--chalk-yellow)" : "color-mix(in srgb, var(--chalk) 10%, transparent)",
+                            color: hits[i] ? "var(--chalk-dark)" : "color-mix(in srgb, var(--chalk) 40%, transparent)",
                           }}
                         >
                           {hits[i] ? "✓" : "+"}
@@ -311,7 +311,7 @@ export function PromptLessonCard({ className = "" }: { className?: string }) {
                   </ul>
 
                   <div className="mt-5 rounded-xl border border-chalk/10 bg-chalk/[0.04] p-4">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-chalk/55">
+                    <p className="text-[11px] font-semibold text-chalk/55">
                       One version that has all four
                     </p>
                     <p className="mt-2.5 text-sm leading-relaxed text-chalk/75">{MODEL_ANSWER}</p>
@@ -320,7 +320,7 @@ export function PromptLessonCard({ className = "" }: { className?: string }) {
                   <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
                     <button
                       onClick={() => setStep(3)}
-                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[linear-gradient(135deg,#f4c430_0%,#c9a227_100%)] py-3.5 text-sm font-bold text-chalk-dark"
+                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[linear-gradient(135deg,var(--chalk-yellow)_0%,var(--gold)_100%)] py-3.5 text-sm font-bold text-chalk-dark"
                     >
                       Finish <ArrowRight size={15} />
                     </button>
@@ -339,7 +339,7 @@ export function PromptLessonCard({ className = "" }: { className?: string }) {
           {/* ── 4 · The punchline ── */}
           {step === 3 && (
             <motion.div key="r" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}>
-              <span className="text-[12px] font-bold uppercase tracking-[0.18em] text-chalk-yellow sm:text-[13px]">
+              <span className="text-[12px] font-bold text-chalk-yellow sm:text-[13px]">
                 That was the point
               </span>
               <p className="mt-4 font-playfair text-2xl leading-snug sm:text-[1.75rem]">
@@ -352,7 +352,7 @@ export function PromptLessonCard({ className = "" }: { className?: string }) {
               <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
                 <a
                   href="#enquire"
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[linear-gradient(135deg,#f4c430_0%,#c9a227_100%)] py-3.5 text-sm font-bold text-chalk-dark"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[linear-gradient(135deg,var(--chalk-yellow)_0%,var(--gold)_100%)] py-3.5 text-sm font-bold text-chalk-dark"
                 >
                   Bring this to your team
                 </a>

@@ -97,7 +97,7 @@ export default function InsightsIndex() {
                       {posts.map((p) => (
                         <li key={p.slug} className="sx-rise">
                           <Link href={postPath(p.slug)} className="group block py-7">
-                            <p className={"text-xs font-semibold uppercase tracking-[0.18em] " + (tone === "dark" ? "text-chalk-yellow" : "text-gold-ink")}>
+                            <p className={"text-sm font-semibold " + (tone === "dark" ? "text-chalk-yellow" : "text-gold-ink")}>
                               {date(p.published)} · {p.minutes} min read
                             </p>
                             <h3 className="mt-3 font-playfair text-2xl font-bold leading-snug sm:text-[1.75rem]">

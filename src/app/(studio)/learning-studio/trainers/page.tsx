@@ -118,7 +118,7 @@ export default function TrainersPage() {
               </p>
             </Reveal>
             <Reveal delay={100} className="min-w-0 lg:col-span-7">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-deep">Email us with</p>
+              <p className="text-[11px] font-semibold text-gold-deep">Email us with</p>
               <ul className="mt-4 divide-y divide-board/10 border-y border-board/10">
                 {TRAINER_ASKS.map((t) => (
                   <li key={t} className="py-3.5 text-base text-board">

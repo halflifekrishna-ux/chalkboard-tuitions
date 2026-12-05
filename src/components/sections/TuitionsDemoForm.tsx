@@ -48,14 +48,14 @@ export function TuitionsDemoForm() {
   }
 
   const inputClass =
-    "w-full bg-white/5 border border-chalk/15 rounded-xl px-4 py-3 text-chalk placeholder-chalk/30 text-sm focus:outline-none focus:border-chalk-yellow/50 focus:ring-1 focus:ring-chalk-yellow/20 transition-all";
+    "w-full bg-white/5 border border-chalk/15 rounded-xl px-4 py-3 text-chalk placeholder-chalk/30 text-sm focus:outline-none focus:border-chalk-yellow/50 focus:ring-1 focus:ring-chalk-yellow/20 transition";
 
   return (
     <>
       {state === "success" ? (
         <div
           className="border border-green-400/20 rounded-2xl p-10 text-center"
-          style={{ background: "rgba(255,255,255,0.03)" }}
+          style={{ background: "color-mix(in srgb, var(--white) 3%, transparent)" }}
         >
           <div className="w-14 h-14 bg-green-400/15 rounded-full flex items-center justify-center mx-auto mb-5">
             <CheckCircle size={28} className="text-green-400" />
@@ -71,27 +71,27 @@ export function TuitionsDemoForm() {
             onClick={() => setState("idle")}
             className="text-chalk-yellow text-sm font-semibold hover:underline"
           >
-            Submit another request →
+            Submit another request
           </button>
         </div>
       ) : (
         <form
           onSubmit={handleSubmit}
           className="relative border border-chalk/10 rounded-2xl p-6 sm:p-8 space-y-5"
-          style={{ background: "rgba(255,255,255,0.03)" }}
+          style={{ background: "color-mix(in srgb, var(--white) 3%, transparent)" }}
         >
           {/* Cursor spotlight inside form */}
           <Spotlight size={300} />
 
           <div className="grid sm:grid-cols-2 gap-5">
             <div>
-              <label className="block text-xs font-semibold text-chalk/50 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-chalk/50 mb-2">
                 Parent Name *
               </label>
               <input name="name" type="text" required placeholder="Your name" className={inputClass} />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-chalk/50 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-chalk/50 mb-2">
                 Phone / WhatsApp *
               </label>
               <input name="phone" type="tel" required placeholder="+91 XXXXX XXXXX" className={inputClass} />
@@ -99,7 +99,7 @@ export function TuitionsDemoForm() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-chalk/50 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-semibold text-chalk/50 mb-2">
               Email Address *
             </label>
             <input name="email" type="email" required placeholder="your@email.com" className={inputClass} />
@@ -107,7 +107,7 @@ export function TuitionsDemoForm() {
 
           <div className="grid sm:grid-cols-2 gap-5">
             <div>
-              <label className="block text-xs font-semibold text-chalk/50 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-chalk/50 mb-2">
                 Child&apos;s Grade *
               </label>
               <select name="child_grade" required defaultValue="" className={inputClass}>
@@ -118,7 +118,7 @@ export function TuitionsDemoForm() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-chalk/50 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-chalk/50 mb-2">
                 Board *
               </label>
               <select name="board" required defaultValue="" className={inputClass}>
@@ -131,7 +131,7 @@ export function TuitionsDemoForm() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-chalk/50 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-semibold text-chalk/50 mb-2">
               Anything to share? (optional)
             </label>
             <textarea
@@ -151,8 +151,8 @@ export function TuitionsDemoForm() {
           <button
             type="submit"
             disabled={state === "submitting"}
-            className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl font-semibold text-chalk-dark text-[15px] shadow-xl shadow-chalk-yellow/20 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
-            style={{ background: "linear-gradient(135deg, #f4c430 0%, #c9a227 100%)" }}
+            className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl font-semibold text-chalk-dark text-[15px] shadow-xl shadow-chalk-yellow/20 hover:scale-[1.02] active:scale-[0.98] transition duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+            style={{ background: "linear-gradient(135deg, var(--chalk-yellow) 0%, var(--gold) 100%)" }}
           >
             {state === "submitting" ? (
               <>
@@ -161,7 +161,7 @@ export function TuitionsDemoForm() {
                   transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
                   className="w-4 h-4 border-2 border-chalk-dark/30 border-t-chalk-dark rounded-full"
                 />
-                Sending...
+                Sending…
               </>
             ) : (
               <>

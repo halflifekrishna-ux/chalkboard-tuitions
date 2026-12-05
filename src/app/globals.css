@@ -1,16 +1,41 @@
+/* Hallmark · checked: 2026-12-05 · genre: editorial (inferred)
+ * floor: 0 FAIL · fixed: 225 (6a, 10a, 19, 30a, 48, 54, 62, 63, 67) · structural: 2 printed (6b/44, 58)
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · waive 2b · .ai-shine is a single-hue gold ramp on one phrase · the AI-training page's signature motion, kept at polish depth */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
+    /* Brand tokens. Every colour on the marketing site goes through these;
+       tailwind.config.js names the same values for utility classes. */
     --board: #1e3a2f;
+    --board-light: #2a5040;
+    --board-mid: #1c3728;
+    --board-deep: #162d24;
+    --board-ink: #132a21;
+    --board-shade: #101d18;
+    --board-night: #0f1914;
+    --board-black: #07110d;
+    --ink: #16241d;
     --forest: #2d6a4f;
+    --signal-green: #2d8f6a;
+    --signal-green-light: #4cb88c;
     --chalk: #f5f0e8;
-    --chalk-yellow: #f4c430;
-    --chalk-orange: #e8784d;
+    --paper: #f4f2ed;
     --cream: #fdf6e3;
+    --chalk-yellow: #f4c430;
+    --chalk-yellow-light: #ffe28a;
+    --chalk-yellow-pale: #fff3c4;
+    --gold: #c9a227;
+    --gold-deep: #8a6d14;
+    --chalk-orange: #e8784d;
+    --rust: #b0431e;
+    --rust-pale: #f3e6dd;
     --chalk-dark: #1a1a2e;
+    --black: #000000;
+    --white: #ffffff;
   }
 
   html {
@@ -24,6 +49,7 @@
 
   h1, h2, h3, h4, h5 {
     @apply font-playfair;
+    text-wrap: balance;
   }
 
   p, span, li, td, th, label, input, textarea {
@@ -36,14 +62,14 @@
     @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg
            bg-chalk-yellow text-chalk-dark font-semibold text-sm
            hover:bg-yellow-400 active:scale-95
-           transition-all duration-200 shadow-md hover:shadow-lg;
+           transition duration-200 shadow-md hover:shadow-lg;
   }
 
   .btn-secondary {
     @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg
            border-2 border-chalk/40 text-chalk font-semibold text-sm
            hover:border-chalk-yellow hover:text-chalk-yellow
-           transition-all duration-200;
+           transition duration-200;
   }
 
   .btn-ghost {
@@ -51,19 +77,19 @@
            border-2 border-board text-board font-semibold text-sm
            hover:bg-board hover:text-chalk
            dark:border-chalk/30 dark:text-chalk dark:hover:bg-board dark:hover:text-chalk
-           transition-all duration-200;
+           transition duration-200;
   }
 
   /* Only ever sits on cream/white sections, where chalk-yellow measured about
      1.9:1 against the pill. gold-deep clears 4.5:1 at this size. */
   .section-label {
-    @apply inline-block text-[13px] font-bold tracking-[0.15em] uppercase
+    @apply inline-block text-[14px] font-bold
            text-gold-deep bg-board/[0.07] dark:bg-chalk/10 px-3 py-1 rounded-full mb-4;
   }
 
   .chalk-card {
     @apply bg-white dark:bg-board/40 border border-gray-100 dark:border-chalk/10
-           rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300;
+           rounded-2xl p-6 shadow-sm hover:shadow-md transition duration-300;
   }
 
   .nav-link {
@@ -81,13 +107,13 @@
 
 /* Chalk texture overlay for dark backgrounds */
 .chalk-bg {
-  background-color: #1e3a2f;
+  background-color: var(--board);
   background-image: repeating-linear-gradient(
     0deg,
     transparent,
     transparent 27px,
-    rgba(255,255,255,0.04) 27px,
-    rgba(255,255,255,0.04) 28px
+    color-mix(in srgb, var(--white) 4%, transparent) 27px,
+    color-mix(in srgb, var(--white) 4%, transparent) 28px
   );
 }
 
@@ -112,8 +138,8 @@ section { @apply scroll-mt-20; }
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(58% 52% at 72% 34%, rgba(244, 196, 48, 0.20) 0%, rgba(244, 196, 48, 0) 70%),
-    radial-gradient(66% 58% at 16% 96%, rgba(45, 143, 106, 0.18) 0%, rgba(45, 143, 106, 0) 72%);
+    radial-gradient(58% 52% at 72% 34%, color-mix(in srgb, var(--chalk-yellow) 20%, transparent) 0%, color-mix(in srgb, var(--chalk-yellow) 0%, transparent) 70%),
+    radial-gradient(66% 58% at 16% 96%, color-mix(in srgb, var(--signal-green) 18%, transparent) 0%, color-mix(in srgb, var(--signal-green) 0%, transparent) 72%);
 }
 .portal-arc {
   position: absolute;
@@ -123,17 +149,17 @@ section { @apply scroll-mt-20; }
   transform: translate(-50%, -50%);
   mix-blend-mode: screen;
   will-change: transform;
-  -webkit-mask-image: radial-gradient(circle, transparent 54%, #000 59%, #000 67%, transparent 72%);
-  mask-image: radial-gradient(circle, transparent 54%, #000 59%, #000 67%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle, transparent 54%, var(--black) 59%, var(--black) 67%, transparent 72%);
+  mask-image: radial-gradient(circle, transparent 54%, var(--black) 59%, var(--black) 67%, transparent 72%);
 }
 .portal-arc--core {
   width: 116vmin;
   background: conic-gradient(from 190deg,
-    rgba(244, 196, 48, 0) 0deg,
-    rgba(244, 196, 48, 0.95) 62deg,
-    rgba(255, 226, 138, 1) 104deg,
-    rgba(244, 196, 48, 0.45) 156deg,
-    rgba(244, 196, 48, 0) 224deg);
+    color-mix(in srgb, var(--chalk-yellow) 0%, transparent) 0deg,
+    color-mix(in srgb, var(--chalk-yellow) 95%, transparent) 62deg,
+    var(--chalk-yellow-light) 104deg,
+    color-mix(in srgb, var(--chalk-yellow) 45%, transparent) 156deg,
+    color-mix(in srgb, var(--chalk-yellow) 0%, transparent) 224deg);
   filter: blur(10px);
   animation: portalSpin 46s linear infinite;
 }
@@ -141,11 +167,11 @@ section { @apply scroll-mt-20; }
   width: 152vmin;
   opacity: 0.8;
   background: conic-gradient(from 20deg,
-    rgba(45, 143, 106, 0) 0deg,
-    rgba(45, 143, 106, 0.85) 70deg,
-    rgba(76, 184, 140, 0.9) 120deg,
-    rgba(45, 143, 106, 0.35) 180deg,
-    rgba(45, 143, 106, 0) 250deg);
+    color-mix(in srgb, var(--signal-green) 0%, transparent) 0deg,
+    color-mix(in srgb, var(--signal-green) 85%, transparent) 70deg,
+    color-mix(in srgb, var(--signal-green-light) 90%, transparent) 120deg,
+    color-mix(in srgb, var(--signal-green) 35%, transparent) 180deg,
+    color-mix(in srgb, var(--signal-green) 0%, transparent) 250deg);
   filter: blur(26px);
   animation: portalSpinReverse 72s linear infinite;
 }
@@ -158,7 +184,7 @@ section { @apply scroll-mt-20; }
   aspect-ratio: 1 / 1;
   transform: translate(-50%, -50%);
   mix-blend-mode: screen;
-  background: radial-gradient(circle, rgba(244, 196, 48, 0.24) 0%, rgba(244, 196, 48, 0.07) 38%, rgba(244, 196, 48, 0) 68%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--chalk-yellow) 24%, transparent) 0%, color-mix(in srgb, var(--chalk-yellow) 7%, transparent) 38%, color-mix(in srgb, var(--chalk-yellow) 0%, transparent) 68%);
   filter: blur(24px);
   animation: portalBreathe 14s ease-in-out infinite alternate;
   will-change: transform, opacity;
@@ -178,6 +204,8 @@ section { @apply scroll-mt-20; }
    ticker. Frozen by the prefers-reduced-motion guard below. */
 .animate-marquee-left { animation: marqueeLeft linear infinite; }
 .animate-marquee-right { animation: marqueeRight linear infinite; }
+.animate-marquee-left:hover, .animate-marquee-right:hover,
+.animate-marquee-left:focus-within, .animate-marquee-right:focus-within { animation-play-state: paused; }
 .marquee-duration-slow { animation-duration: 64s; }
 .marquee-duration-medium { animation-duration: 46s; }
 @keyframes marqueeLeft { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -191,16 +219,16 @@ section { @apply scroll-mt-20; }
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(245, 240, 232, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(245, 240, 232, 0.07) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--chalk) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--chalk) 7%, transparent) 1px, transparent 1px);
   background-size: 44px 44px;
-  -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, #000 70%, transparent 100%);
-  mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, #000 70%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, var(--black) 70%, transparent 100%);
+  mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, var(--black) 70%, transparent 100%);
 }
 
 /* ── Scroll reveal (IntersectionObserver driven) ───────────────────────────── */
-.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
-.reveal--in { opacity: 1; transform: none; }
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+.js .reveal--in { opacity: 1; transform: none; }
 
 /* Site-wide reduced-motion guard (accessibility) — neutralises CSS motion for
    visitors who ask for it. Framer Motion honours the same preference itself. */
@@ -220,7 +248,7 @@ section { @apply scroll-mt-20; }
 /* ── Admin portal (RC): accessibility + dark form controls ─────────────────── */
 /* Visible focus ring for keyboard users across the admin portal. */
 .admin-scope :focus-visible {
-  outline: 2px solid #f4c430;
+  outline: 2px solid var(--chalk-yellow);
   outline-offset: 2px;
   border-radius: 6px;
 }

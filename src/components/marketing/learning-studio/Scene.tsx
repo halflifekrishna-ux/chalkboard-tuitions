@@ -48,14 +48,14 @@ export function Inner({ className, children }: { className?: string; children: R
   return <div className={cn("mx-auto w-full max-w-6xl px-5 sm:px-8", className)}>{children}</div>;
 }
 
-/** Small uppercase label with a gold hairline that draws in. */
+/** Small label with a gold hairline that draws in. */
 export function Kicker({ tone, children }: { tone: Tone; children: React.ReactNode }) {
   return (
     <p
       className={cn(
-        "flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.22em]",
-        tone === "dark" ? "text-chalk-yellow" : "text-gold-ink"
-      )}
+"flex items-center gap-3 text-[12px] font-semibold",
+ tone ==="dark"?"text-chalk-yellow":"text-gold-ink"
+ )}
     >
       <span aria-hidden className={cn("sx-draw block h-px w-8", tone === "dark" ? "bg-chalk-yellow/60" : "bg-gold-deep/50")} />
       {children}
@@ -206,7 +206,7 @@ export function TrackCard({
           : "border-board/15 bg-white/60 hover:border-gold-deep/60"
       )}
     >
-      <span className={cn("text-[11px] font-semibold uppercase tracking-[0.2em]", tone === "dark" ? "text-chalk-yellow" : "text-gold-ink")}>
+      <span className={cn("text-[11px] font-semibold", tone ==="dark"?"text-chalk-yellow":"text-gold-ink")}>
         {kicker}
       </span>
       <h3 className="mt-4 font-playfair text-2xl font-bold leading-tight sm:text-[1.75rem]">{title}</h3>

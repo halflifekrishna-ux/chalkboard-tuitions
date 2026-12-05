@@ -46,14 +46,14 @@ export function Stats() {
         className="absolute inset-0 opacity-100"
         style={{
           backgroundImage:
-            "repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(255,255,255,0.03) 27px, rgba(255,255,255,0.03) 28px)",
+            "repeating-linear-gradient(0deg, transparent, transparent 27px, color-mix(in srgb, var(--white) 3%, transparent) 27px, color-mix(in srgb, var(--white) 3%, transparent) 28px)",
         }}
       />
 
       {/* Gold glow */}
       <div
         className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-32 opacity-20 pointer-events-none"
-        style={{ background: "radial-gradient(ellipse, #f4c430, transparent 70%)" }}
+        style={{ background: "radial-gradient(ellipse, var(--chalk-yellow), transparent 70%)" }}
       />
 
       <div ref={ref} className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
@@ -68,7 +68,7 @@ export function Stats() {
             >
               {/* Hover glow */}
               <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                style={{ background: "radial-gradient(ellipse at center, rgba(244,196,48,0.06), transparent 70%)" }} />
+                style={{ background: "radial-gradient(ellipse at center, color-mix(in srgb, var(--chalk-yellow) 6%, transparent), transparent 70%)" }} />
 
               <div className="font-playfair text-5xl font-black text-chalk-yellow mb-2">
                 <AnimatedNumber value={value} suffix={suffix} inView={inView} />

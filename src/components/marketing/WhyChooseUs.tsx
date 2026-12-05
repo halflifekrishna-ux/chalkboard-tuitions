@@ -40,7 +40,7 @@ export function WhyChooseUs({
           {items.map((item, i) => (
             <div
               key={item.title}
-              className="group rounded-2xl border border-gray-100 dark:border-chalk/10 bg-cream-bg/60 dark:bg-board/20 p-6 transition-all duration-300 hover:shadow-md hover:-translate-y-0.5"
+              className="group rounded-2xl border border-gray-100 dark:border-chalk/10 bg-cream-bg/60 dark:bg-board/20 p-6 transition duration-300 hover:shadow-md hover:-translate-y-0.5"
             >
               <span className="font-playfair text-3xl font-black text-gold/55 group-hover:text-gold-deep transition-colors">
                 {String(i + 1).padStart(2, "0")}

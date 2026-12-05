@@ -57,26 +57,26 @@ function PathwayCard({
         style={
           primary
             ? {
-                border: "1px solid rgba(244,196,48,0.45)",
-                background: "linear-gradient(140deg, rgba(244,196,48,0.13) 0%, rgba(45,106,79,0.20) 34%, rgba(7,17,13,0.92) 72%)",
-                boxShadow: "0 0 0 1px rgba(244,196,48,0.06), 0 24px 60px -20px rgba(0,0,0,0.8)",
+                border: "1px solid color-mix(in srgb, var(--chalk-yellow) 45%, transparent)",
+                background: "linear-gradient(140deg, color-mix(in srgb, var(--chalk-yellow) 13%, transparent) 0%, color-mix(in srgb, var(--forest) 20%, transparent) 34%, color-mix(in srgb, var(--board-black) 92%, transparent) 72%)",
+                boxShadow: "0 0 0 1px color-mix(in srgb, var(--chalk-yellow) 6%, transparent), 0 24px 60px -20px color-mix(in srgb, var(--black) 80%, transparent)",
                 backdropFilter: "blur(6px)",
               }
             : {
-                border: "1px solid rgba(245,240,232,0.11)",
-                background: "rgba(245,240,232,0.035)",
-                boxShadow: "0 20px 50px -24px rgba(0,0,0,0.7)",
+                border: "1px solid color-mix(in srgb, var(--chalk) 11%, transparent)",
+                background: "color-mix(in srgb, var(--chalk) 3.5%, transparent)",
+                boxShadow: "0 20px 50px -24px color-mix(in srgb, var(--black) 70%, transparent)",
                 backdropFilter: "blur(6px)",
               }
         }
       />
       {primary && (
-        <span aria-hidden className="pointer-events-none absolute -top-20 -right-14 h-56 w-56 rounded-full opacity-45 blur-3xl transition-opacity duration-500 group-hover:opacity-75" style={{ background: "radial-gradient(circle, #f4c430, transparent 70%)" }} />
+        <span aria-hidden className="pointer-events-none absolute -top-20 -right-14 h-56 w-56 rounded-full opacity-45 blur-3xl transition-opacity duration-500 group-hover:opacity-75" style={{ background: "radial-gradient(circle, var(--chalk-yellow), transparent 70%)" }} />
       )}
 
       <div className="relative z-10 flex items-start justify-between gap-3">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-chalk-yellow break-words">{eyebrow}</span>
-        <span className={`flex-shrink-0 flex items-center justify-center rounded-full ${primary ? "h-11 w-11" : "h-10 w-10"}`} style={{ background: primary ? "rgba(244,196,48,0.15)" : "rgba(245,240,232,0.08)" }} aria-hidden>
+        <span className="text-[11px] font-semibold text-chalk-yellow break-words">{eyebrow}</span>
+        <span className={`flex-shrink-0 flex items-center justify-center rounded-full ${primary ? "h-11 w-11" : "h-10 w-10"}`} style={{ background: primary ? "color-mix(in srgb, var(--chalk-yellow) 15%, transparent)" : "color-mix(in srgb, var(--chalk) 8%, transparent)" }} aria-hidden>
           <Icon size={primary ? 20 : 18} className="text-chalk-yellow" />
         </span>
       </div>
@@ -153,9 +153,9 @@ export function Pathways() {
             <LogIn size={16} className="text-chalk/60" />
           </span>
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-chalk/60">Already part of Chalkboard?</p>
+            <p className="text-[11px] font-semibold text-chalk/60">Already part of Chalkboard?</p>
             <p className="text-sm font-semibold text-chalk/85 truncate">
-              Chalkboard OS <span className="font-normal text-chalk/60">· Students · Parents · Teachers · Admin</span>
+              Chalkboard OS <span className="font-normal text-chalk/60">for students, parents, teachers and admin</span>
             </p>
           </div>
         </div>

@@ -7,7 +7,7 @@ const values = [
   {
     icon: Target,
     title: "Intentionally Small",
-    description: "We cap every batch at 8 students by design. Quality over volume — always.",
+    description: "We cap every batch at 8 students by design. Quality over volume, always.",
   },
   {
     icon: Heart,
@@ -17,7 +17,7 @@ const values = [
   {
     icon: TrendingUp,
     title: "Measurable Progress",
-    description: "Monthly tests for all students. Printed report cards for Grades 8–10, and parent calls — you always know exactly where your child stands.",
+    description: "Monthly tests for all students. Printed report cards for Grades 8–10, and parent calls, so you always know exactly where your child stands.",
   },
 ];
 
@@ -37,7 +37,6 @@ export function About() {
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, ease: "easeOut" }}
           >
-            <span className="section-label">Our Story</span>
             <h2 className="font-playfair text-4xl sm:text-5xl font-bold text-board dark:text-chalk mb-6">
               Built by educators who{" "}
               <span className="text-chalk-orange">saw the problem</span> first-hand.
@@ -45,17 +44,17 @@ export function About() {
             <div className="space-y-4 text-gray-600 dark:text-chalk/60 text-base leading-relaxed">
               <p>
                 Every year, thousands of Bangalore students attend tuition centres
-                that pack 25–30 children into a room and call it education. Doubts
+                that pack 25 to 30 children into a room and call it education. Doubts
                 go unasked. Concepts remain unclear. Marks don&apos;t improve.
               </p>
               <p>
-                Chalkboard Tuitions was founded to fix that — one small batch at a
+                Chalkboard Tuitions was founded to fix that: one small batch at a
                 time. We believe that when a teacher actually knows their students by
                 name, strength, and weakness, learning becomes transformational.
               </p>
               <p>
                 Located on Kammanahalli Main Road, close to Kalyan Nagar, we serve
-                Grades 1–10 across CBSE, ICSE, and Karnataka State Board. Our
+                Grades 1 to 10 across CBSE, ICSE, and Karnataka State Board. Our
                 structured daily classes, branded workbooks, and rigorous parent
                 communication set a new standard for what a neighbourhood tuition
                 centre can be.
@@ -102,8 +101,8 @@ export function About() {
               <p className="font-special-elite text-chalk text-base leading-relaxed mb-3">
                 &ldquo;Small batches. Real progress. Every child seen.&rdquo;
               </p>
-              <p className="text-chalk-yellow text-xs font-semibold tracking-widest uppercase font-sans">
-                — Chalkboard Tuitions Motto
+              <p className="text-chalk-yellow text-xs font-semibold font-sans">
+                Chalkboard Tuitions motto
               </p>
             </motion.div>
           </div>

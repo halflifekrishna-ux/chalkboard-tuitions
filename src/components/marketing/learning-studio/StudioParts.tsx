@@ -16,7 +16,7 @@ export function Eyebrow({ label, tone = "light" }: { label: string; tone?: "ligh
   return (
     <span
       className={
-        "inline-flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.18em] sm:text-[13px] " +
+        "inline-flex items-center gap-2.5 text-[13px] font-bold sm:text-[14px] " +
         (tone === "dark" ? "text-chalk-yellow" : "text-gold-deep")
       }
     >

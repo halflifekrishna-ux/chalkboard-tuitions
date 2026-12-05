@@ -45,7 +45,7 @@ export function LessonPlayer({ fallbackHref }: { fallbackHref: string }) {
   return (
     <div
       ref={box}
-      className="scroll-mt-24 overflow-hidden rounded-[28px] border border-chalk/20 bg-[#0F1914] shadow-[0_30px_80px_-40px_rgba(0,0,0,0.8)]"
+      className="scroll-mt-24 overflow-hidden rounded-[28px] border border-chalk/20 bg-[color:var(--board-night)] shadow-[0_30px_80px_-40px_color-mix(in_srgb,var(--black)_80%,transparent)]"
       style={{ height, transition: "height 0.45s cubic-bezier(0.22,1,0.36,1)" }}
     >
       {src ? (

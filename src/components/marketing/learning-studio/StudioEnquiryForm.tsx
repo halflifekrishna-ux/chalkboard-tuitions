@@ -30,7 +30,7 @@ const SIZES = ["Under 20 people", "20–50", "50–200", "200+", "Not sure yet"]
 
 type State = "idle" | "submitting" | "success" | "error";
 
-const label = "block text-[11px] font-semibold uppercase tracking-[0.16em] text-chalk/55";
+const label = "block text-[11px] font-semibold text-chalk/55";
 const field =
   "mt-2 block w-full rounded-md border border-chalk/15 bg-white/[0.04] px-3.5 py-3 text-[15px] text-chalk placeholder:text-chalk/55 focus:border-chalk-yellow/60 focus:outline-none focus:ring-1 focus:ring-chalk-yellow/40";
 
@@ -73,7 +73,7 @@ export function StudioEnquiryForm({ defaultAudience }: { defaultAudience?: (type
           .
         </p>
         <button type="button" onClick={() => setState("idle")} className="mt-6 text-sm font-semibold text-chalk-yellow hover:underline">
-          Send another enquiry →
+          Send another enquiry
         </button>
       </div>
     );
@@ -163,7 +163,7 @@ export function StudioEnquiryForm({ defaultAudience }: { defaultAudience?: (type
         <button
           type="submit"
           disabled={state === "submitting"}
-          className="inline-flex items-center justify-center gap-2 rounded-md bg-[linear-gradient(135deg,#f4c430_0%,#c9a227_100%)] px-6 py-3.5 text-[15px] font-semibold text-chalk-dark transition-transform active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chalk-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-board-deep"
+          className="inline-flex items-center justify-center gap-2 rounded-md bg-[linear-gradient(135deg,var(--chalk-yellow)_0%,var(--gold)_100%)] px-6 py-3.5 text-[15px] font-semibold text-chalk-dark transition-transform active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chalk-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-board-deep"
         >
           {state === "submitting" ? "Sending…" : "Send enquiry"}
           {state !== "submitting" && <ArrowRight size={16} aria-hidden />}

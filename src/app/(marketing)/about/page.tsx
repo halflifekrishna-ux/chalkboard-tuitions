@@ -34,9 +34,9 @@ export const metadata: Metadata = {
 };
 
 const pillars = [
-  { icon: GraduationCap, name: "Chalkboard Tuitions", body: "Small-batch, personalised academic learning for Grades 1–10 across CBSE, ICSE and State Board." },
+  { icon: GraduationCap, name: "Chalkboard Tuitions", body: "Small-batch, personalised academic learning for Grades 1 to 10 across CBSE, ICSE and State Board." },
   { icon: Briefcase, name: "Chalkboard Learning Studio", body: "Custom training for companies and colleges, built in Bengaluru and run on site or online." },
-  { icon: MonitorSmartphone, name: "Chalkboard OS", body: "The technology platform that runs admissions, attendance, fees and communication — and will power learning experiences over time." },
+  { icon: MonitorSmartphone, name: "Chalkboard OS", body: "The technology platform that runs admissions, attendance, fees and communication, and will power learning experiences over time." },
 ];
 
 export default function AboutPage() {
@@ -77,7 +77,7 @@ export default function AboutPage() {
           <div className="mt-8 max-w-2xl mx-auto space-y-4 text-gray-600 leading-relaxed">
             <p>
               Chalkboard began there. I brought together the teachers she worked with, kept the way she
-              taught, and built the structure she never had the time to build — proper records, honest
+              taught, and built the structure she never had the time to build: proper records, honest
               tracking, parents who actually hear from us.
             </p>
             <p>
@@ -91,7 +91,7 @@ export default function AboutPage() {
 
       <Section bg="cream">
         <Container>
-          <SectionHeading eyebrow="The Ecosystem" title="Three pillars, one belief" subtitle="Everything Chalkboard builds serves the same goal — learning that actually works." />
+          <SectionHeading eyebrow="The Ecosystem" title="Three pillars, one belief" subtitle="Everything Chalkboard builds serves the same goal: learning that actually works." />
           <div className="mt-10 grid gap-5 sm:grid-cols-3">
             {pillars.map((p) => (
               <div key={p.name} className="rounded-2xl border border-gray-100 dark:border-chalk/10 bg-white dark:bg-board/20 p-6">
@@ -108,7 +108,7 @@ export default function AboutPage() {
         <Container size="narrow">
           <SectionHeading align="left" eyebrow="Our Future" title="Learning for every stage of life" />
           <p className="mt-6 text-gray-600 dark:text-chalk/70 leading-relaxed">
-            Chalkboard is growing from school tuitions into a broader learning ecosystem — supporting
+            Chalkboard is growing from school tuitions into a broader learning ecosystem, supporting
             students, colleges and organisations alike. The mission stays the same at every stage:
             personal, measurable, trustworthy learning.
           </p>
