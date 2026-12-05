@@ -155,7 +155,7 @@ export function Hero() {
               href={`https://wa.me/${WHATSAPP}?text=Hi! I'd like to book a free demo class at Chalkboard Tuitions.`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2.5 px-7 py-4 rounded-xl font-semibold text-[15px] text-chalk-dark shadow-2xl shadow-chalk-yellow/30 transition duration-300 hover:scale-[1.03] hover:shadow-chalk-yellow/50 active:scale-[0.98]"
+              className="group inline-flex items-center gap-2.5 px-7 py-4 rounded-xl font-semibold text-[15px] text-chalk-dark shadow-2xl shadow-chalk-yellow/30 transition duration-300 motion-safe:hover:scale-[1.03] hover:shadow-chalk-yellow/50 motion-safe:active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chalk-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-board-deep"
               style={{
                 background: "linear-gradient(135deg, var(--chalk-yellow) 0%, var(--gold) 100%)",
               }}
@@ -164,7 +164,7 @@ export function Hero() {
               Book FREE Demo Class
               <ArrowRight
                 size={16}
-                className="transition-transform duration-200 group-hover:translate-x-0.5"
+                className="transition-transform duration-200 motion-safe:group-hover:translate-x-0.5"
               />
             </a>
 
@@ -174,7 +174,7 @@ export function Hero() {
                 e.preventDefault();
                 document.querySelector("#pricing")?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="inline-flex items-center gap-2 px-7 py-4 rounded-xl border border-chalk/20 text-chalk/80 font-semibold text-[15px] hover:border-chalk-yellow/40 hover:text-chalk transition duration-200 backdrop-blur-sm"
+              className="inline-flex items-center gap-2 px-7 py-4 rounded-xl border border-chalk/20 text-chalk/80 font-semibold text-[15px] hover:border-chalk-yellow/40 hover:text-chalk transition duration-200 backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chalk-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-board-deep"
             >
               View Packages
             </a>
