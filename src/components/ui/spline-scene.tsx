@@ -8,6 +8,11 @@ const Spline = lazy(() => import("@splinetool/react-spline"));
 interface SplineSceneProps {
   scene: string;
   className?: string;
+  /** Show the tap and drag prompts once loaded (default true). */
+  hints?: boolean;
+  /** Show the spinner while loading (default true). Off when a poster sits underneath. */
+  loader?: boolean;
+  onLoad?: () => void;
 }
 
 function Loader() {
@@ -66,21 +71,28 @@ function TapHint() {
  * appear once the scene has actually loaded — inviting someone to drag a blank
  * panel is worse than saying nothing. It fades out on first interaction.
  */
-export function SplineScene({ scene, className }: SplineSceneProps) {
+export function SplineScene({ scene, className, hints = true, loader = true, onLoad }: SplineSceneProps) {
   const [loaded, setLoaded] = useState(false);
   const [touched, setTouched] = useState(false);
 
   return (
     <ErrorBoundary label="SplineScene" fallback={<SceneFallback />}>
       <div className="relative h-full w-full" onPointerDown={() => setTouched(true)}>
-        <Suspense fallback={<Loader />}>
-          <Spline scene={scene} className={className} onLoad={() => setLoaded(true)} />
+        <Suspense fallback={loader ? <Loader /> : null}>
+          <Spline
+            scene={scene}
+            className={className}
+            onLoad={() => {
+              setLoaded(true);
+              onLoad?.();
+            }}
+          />
         </Suspense>
 
         {/* Two quiet prompts either side of the model, where a thumb already
             rests, plus the drag hint underneath. All three disappear the moment
             anyone touches the scene, so they nudge once and never nag. */}
-        {loaded && !touched && (
+        {hints && loaded && !touched && (
           <>
             <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 sm:left-6" aria-hidden>
               <TapHint />
