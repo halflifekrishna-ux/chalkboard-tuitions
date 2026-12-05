@@ -22,15 +22,15 @@ const PATHS: Path[] = [
     title: "Tuitions for Grades 1 to 10",
     description: "CBSE, ICSE and State Board tuitions in Kammanahalli, near Kalyan Nagar and HRBR Layout.",
     fact: "Small batches, 4 to 8 PM, Monday to Friday",
-    cta: "Explore tuitions",
+    cta: "See how classes run",
     icon: GraduationCap,
   },
   {
     href: "/learning-studio/companies",
     title: "Corporate training for teams",
     description: "AI at work, POSH, Excel and Power BI, communication and custom eLearning for companies.",
-    fact: "On site in Bengaluru or live online",
-    cta: "Explore corporate training",
+    fact: "On site in Bengaluru, or live online for international teams",
+    cta: "See training topics",
     icon: Briefcase,
   },
   {
@@ -38,7 +38,7 @@ const PATHS: Path[] = [
     title: "Placement training for colleges",
     description: "Placement readiness and industry tracks in SQL, Python, Excel, Power BI and FinTech.",
     fact: RECORD,
-    cta: "Explore college programmes",
+    cta: "See college programmes",
     icon: School,
   },
 ];

@@ -266,36 +266,31 @@ section { @apply scroll-mt-20; }
   }
 }
 
-/* ── Homepage flow: the robot stands on the page, the page moves with the scroll ──
-   The robot's still and its 3D scene both carry a dark green backdrop; the
-   mask dissolves its edges into the page so there is no box. The motion is
-   CSS scroll-driven: no script, so every word stays in the server HTML, and
-   browsers without scroll timelines (or visitors asking for less motion)
-   simply see the page at rest. Transform and opacity only. */
-.robot-fade {
-  -webkit-mask-image: radial-gradient(closest-side, var(--black) 86%, transparent 100%);
-  mask-image: radial-gradient(closest-side, var(--black) 86%, transparent 100%);
-}
-/* The same colour as the robot's backdrop, solid past the picture's edges, so the fade has nothing to show. */
-.robot-halo {
-  background: radial-gradient(closest-side, var(--board-stage) 62%, transparent 100%);
-}
-/* The hero's background melts into the next section instead of ending on a line. */
+/* ── Homepage flow: the hero collage, scroll depth and pan-in sections ──
+   All motion is CSS: no script, so every word stays in the server HTML.
+   Browsers without scroll timelines, and visitors asking for less motion,
+   see the page at rest. Transform and opacity only. */
 .hero-bg-fade {
   -webkit-mask-image: linear-gradient(180deg, var(--black) 65%, transparent 100%);
   mask-image: linear-gradient(180deg, var(--black) 65%, transparent 100%);
 }
 
-@supports (animation-timeline: scroll()) {
+@media (prefers-reduced-motion: no-preference) {
+  /* The three hero cards float slowly, out of step with each other. */
+  .hc-float-a { animation: hcFloat 7s ease-in-out infinite alternate; }
+  .hc-float-b { animation: hcFloat 8.5s ease-in-out -2s infinite alternate; }
+  .hc-float-c { animation: hcFloat 6.5s ease-in-out -4s infinite alternate; }
+}
+
+@supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     /* Hero layers part at different speeds as each one leaves the top of the screen.
        Each runs on its own view() timeline: measured as smooth as the old page, where one
        page-wide scroll timeline for all of them cost a frame in two. */
-    .hx-copy  { animation: hxCopy  linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
-    .hx-robot { animation: hxRobot linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
-    .hx-door-1 { animation: hxDoor1 linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
-    .hx-door-2 { animation: hxDoor2 linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
-    .hx-door-3 { animation: hxDoor3 linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    .hx-copy   { animation: hxCopy  linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    .hx-card-1 { animation: hxCard1 linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    .hx-card-2 { animation: hxCard2 linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    .hx-card-3 { animation: hxCard3 linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
 
     /* Sections pan in as they enter: each element finishes by the time it is a third into view. */
     .pan-in      { animation: panUp   linear both; animation-timeline: view(); animation-range: entry 0% cover 32%; }
@@ -303,10 +298,10 @@ section { @apply scroll-mt-20; }
     .pan-in-slow { animation: panUp   linear both; animation-timeline: view(); animation-range: entry 10% cover 42%; }
   }
 }
+@keyframes hcFloat { from { transform: translateY(0); } to { transform: translateY(-10px); } }
 @keyframes hxCopy  { to { transform: translateY(-90px); opacity: 0.15; } }
-@keyframes hxRobot { to { transform: translateY(160px) scale(0.9); opacity: 0.35; } }
-@keyframes hxDoor1 { to { transform: translateY(-70px); opacity: 0; } }
-@keyframes hxDoor2 { to { transform: translateY(-130px); opacity: 0; } }
-@keyframes hxDoor3 { to { transform: translateY(-40px); opacity: 0; } }
+@keyframes hxCard1 { to { transform: translate(-30px, -110px) rotate(-4deg); opacity: 0; } }
+@keyframes hxCard2 { to { transform: translate(40px, -60px) rotate(5deg); opacity: 0; } }
+@keyframes hxCard3 { to { transform: translateY(-150px); opacity: 0; } }
 @keyframes panUp   { from { transform: translateY(72px) scale(0.96); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes panLeft { from { transform: translateX(-48px); opacity: 0; } to { transform: none; opacity: 1; } }

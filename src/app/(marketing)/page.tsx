@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { HomeRobot } from "@/components/marketing/HomeRobot";
+import { HeroCollage } from "@/components/marketing/HeroCollage";
 import { Pathways } from "@/components/marketing/Pathways";
 import { CONTACT_EMAIL } from "@/lib/contact";
 import { SITE_URL, OG_IMAGES } from "@/lib/site";
@@ -59,7 +59,7 @@ const orgSchema = {
         name: "Chalkboard programmes",
         itemListElement: [
           { name: "Tuitions for Grades 1 to 10", url: `${SITE_URL}/tuitions`, area: "Kammanahalli, Bengaluru" },
-          { name: "Corporate training for teams", url: `${SITE_URL}/learning-studio/companies`, area: "India and abroad" },
+          { name: "Corporate training for teams", url: `${SITE_URL}/learning-studio/companies`, area: "India and international" },
           { name: "Placement training for colleges", url: `${SITE_URL}/learning-studio/colleges`, area: "Bengaluru" },
         ].map((o) => ({
           "@type": "Offer",
@@ -82,30 +82,12 @@ const orgSchema = {
 const aboutLink =
   "font-semibold text-chalk underline decoration-chalk-yellow/40 underline-offset-4 transition-colors hover:decoration-chalk-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chalk-yellow";
 
-/** A labelled door pinned beside the robot: one tap to an audience's page. */
-function RobotDoor({ href, label, sub, className }: { href: string; label: string; sub: string; className: string }) {
-  return (
-    <div className={`absolute z-10 ${className}`}>
-    <Link
-      href={href}
-      className={`flex items-center gap-3 rounded-2xl border border-chalk/15 bg-[color:color-mix(in_srgb,var(--board-deep)_94%,transparent)] px-4 py-3 shadow-xl transition duration-200 hover:-translate-y-0.5 hover:border-chalk-yellow/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chalk-yellow`}
-    >
-      <span className="min-w-0">
-        <span className="block font-playfair text-base font-bold leading-tight text-chalk">{label}</span>
-        <span className="block text-xs text-chalk/60">{sub}</span>
-      </span>
-      <ArrowUpRight size={16} aria-hidden className="flex-shrink-0 text-chalk-yellow" />
-    </Link>
-    </div>
-  );
-}
-
 export default function HomePage() {
   return (
     <div className="bg-[color:var(--board-black)] text-chalk">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
 
-      {/* ── Hero: headline and two actions on the left, the robot on the right ── */}
+      {/* ── Hero: headline and two actions on the left, the three-card collage on the right ── */}
       <section
         className="relative overflow-x-clip pt-28 pb-16 sm:pt-32 lg:flex lg:min-h-[100svh] lg:items-center lg:pb-12"
       >
@@ -117,7 +99,7 @@ export default function HomePage() {
                 Learning, <span className="text-chalk-yellow">differently.</span>
               </h1>
               <p className="mt-6 max-w-md text-lg leading-relaxed text-chalk/70 sm:text-xl">
-                Tuitions, corporate training and college programmes in Bengaluru.
+                Tuitions, corporate training and college programmes, from Bengaluru.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link
@@ -135,20 +117,9 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* The robot, with the three doors around it */}
-            <div className="relative mx-auto h-[360px] w-full max-w-[540px] sm:h-[460px] lg:h-[560px]">
-              {/* No frame: a soft halo in the robot's own backdrop colour, and the picture's edges dissolve into it. */}
-              <div className="hx-robot absolute inset-0">
-                <div aria-hidden className="robot-halo pointer-events-none absolute -inset-[30%]" />
-                <div className="robot-fade absolute left-1/2 top-1/2 aspect-square w-[min(100%,360px)] -translate-x-1/2 -translate-y-1/2 sm:w-[min(100%,460px)] lg:w-[min(100%,560px)]">
-                  <HomeRobot />
-                </div>
-              </div>
-              <nav aria-label="Choose where to go">
-                <RobotDoor href="/tuitions" className="hx-door-1 left-3 top-[44%] sm:-left-6" label="Tuitions" sub="Grades 1 to 10" />
-                <RobotDoor href="/learning-studio/companies" className="hx-door-2 right-3 top-[14%] sm:-right-6" label="Teams" sub="Corporate training" />
-                <RobotDoor href="/learning-studio/colleges" className="hx-door-3 bottom-6 right-3 sm:-right-6" label="Colleges" sub="Placement programmes" />
-              </nav>
+            {/* Three cards, one per business, each showing a piece of the real work */}
+            <div className="min-w-0">
+              <HeroCollage />
             </div>
           </div>
         </Container>
@@ -169,13 +140,13 @@ export default function HomePage() {
               <h2 className="pan-in-left font-playfair text-2xl font-bold tracking-tight sm:text-3xl">About Chalkboard</h2>
               <div className="pan-in-slow min-w-0">
                 <p className="max-w-2xl text-base leading-relaxed text-chalk/70 sm:text-lg">
-                  Chalkboard is a learning company in Bengaluru.{" "}
+                  Chalkboard is a learning company based in Bengaluru.{" "}
                   <Link href="/tuitions" className={aboutLink}>Chalkboard Tuitions</Link> teaches Grades 1 to 10 for
                   CBSE, ICSE and Karnataka State Board in Kammanahalli, close to Kalyan Nagar, HRBR Layout and
                   Hennur. It grew out of Home Tuitions Bangalore, which has taught since 2018.{" "}
                   <Link href="/learning-studio" className={aboutLink}>Chalkboard Learning Studio</Link> builds{" "}
                   <Link href="/learning-studio/companies" className={aboutLink}>corporate training and eLearning</Link> for
-                  companies in India and abroad, and runs{" "}
+                  companies in India and for international teams, and runs{" "}
                   <Link href="/learning-studio/colleges" className={aboutLink}>placement and industry programmes</Link> for
                   colleges.
                 </p>
