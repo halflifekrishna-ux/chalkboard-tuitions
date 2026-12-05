@@ -7,7 +7,7 @@ export const contentType = "image/png";
 export default function Image() {
   return studioOgImage({
     eyebrow: "For companies",
-    title: "Corporate training for teams in India and abroad.",
+    title: "Corporate training for teams in India and international teams.",
     line: "AI at work, POSH, data, communication and eLearning.",
   });
 }

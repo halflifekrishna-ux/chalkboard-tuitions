@@ -30,11 +30,17 @@ module.exports = {
         // Small gold text on cream. gold-deep measures 4.3:1 there; this is 5.6:1.
         "gold-ink": "#715A10",
         rust: "#B0431E",
+        // Homepage pop palette (the same values as --pop-* in globals.css).
+        "pop-pink": "#ff5c9d",
+        "pop-blue": "#3fc4f0",
+        "pop-orange": "#ff8a3d",
+        "pop-lime": "#b8f05a",
       },
       fontFamily: {
         playfair: ["var(--font-playfair)", "serif"],
         sans: ["var(--font-dm-sans)", "sans-serif"],
         "special-elite": ["var(--font-special-elite)", "cursive"],
+        display: ["var(--font-bricolage)", "var(--font-dm-sans)", "sans-serif"],
       },
       backgroundImage: {
         "chalk-lines":

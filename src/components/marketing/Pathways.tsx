@@ -1,167 +1,127 @@
 import Link from "next/link";
 import { type LucideIcon, ArrowRight, GraduationCap, Briefcase, School, LogIn } from "lucide-react";
+import { RECORD } from "@/lib/portfolio";
 
 /**
- * Pathways — the homepage "choose your path" area: one door per audience, so
- * each reader chooses their story before reading any of it. Composition
- * encodes the hierarchy: Tuitions (primary, tall) on the left, Learning
- * Studio's two audiences — teams and colleges — stacked beside it on desktop;
- * everything stacks on mobile. Chalkboard OS is a compact full-width utility
- * strip below. Each destination is one semantic link
- * (one-tap). All information is always visible (no hover-only); hover/focus
- * only adds emphasis. Server component — zero client JS. Entrance uses CSS
- * `animate-fade-up`, which the global reduced-motion guard neutralises.
- * Used in: (marketing)/page.tsx.
+ * Pathways: the homepage's three doors, one per business, set as equals.
+ * Same size and parts: a keyword title (h3, the anchor that links each
+ * landing page), one sentence, one fact and the link. Each business has its
+ * own colour (yellow, pink, blue), shown in the icon tile, the glowing edge
+ * and the link. They pan in from three directions as they scroll into view
+ * (CSS only). Chalkboard OS is a quiet full-width strip below.
+ * Server component, zero client JS. Used in: (marketing)/page.tsx.
  */
 
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chalk-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-board-deep";
 
-function Tag({ children }: { children: React.ReactNode }) {
-  return <li className="rounded-full border border-chalk/15 bg-chalk/5 px-3 py-1 text-xs font-medium text-chalk/80">{children}</li>;
-}
-
-function PathwayCard({
-  href,
-  eyebrow,
-  title,
-  description,
-  tags,
-  cta,
-  icon: Icon,
-  primary,
-  delay,
-  className,
-}: {
+type Path = {
   href: string;
-  eyebrow: string;
   title: string;
   description: string;
-  tags: string[];
+  fact: string;
   cta: string;
   icon: LucideIcon;
-  primary?: boolean;
-  delay: number;
-  className?: string;
-}) {
+  /** CSS colour (a token) that identifies this business. */
+  hue: string;
+  /** Second colour for the icon tile's gradient. */
+  hue2: string;
+  pan: string;
+};
+
+const PATHS: Path[] = [
+  {
+    href: "/tuitions",
+    title: "Tuitions for Grades 1 to 10",
+    description: "CBSE, ICSE and State Board tuitions in Kammanahalli, near Kalyan Nagar and HRBR Layout.",
+    fact: "Small batches, 4 to 8 PM, Monday to Friday",
+    cta: "See how classes run",
+    icon: GraduationCap,
+    hue: "var(--chalk-yellow)",
+    hue2: "var(--pop-orange)",
+    pan: "pan-from-left",
+  },
+  {
+    href: "/learning-studio/companies",
+    title: "Corporate training for teams",
+    description: "AI at work, POSH, Excel and Power BI, communication and custom eLearning for companies.",
+    fact: "On site in Bengaluru, or live online for international teams",
+    cta: "See training topics",
+    icon: Briefcase,
+    hue: "var(--pop-pink)",
+    hue2: "var(--pop-orange)",
+    pan: "pan-from-below",
+  },
+  {
+    href: "/learning-studio/colleges",
+    title: "Placement training for colleges",
+    description: "Placement readiness and industry tracks in SQL, Python, Excel, Power BI and FinTech.",
+    fact: RECORD,
+    cta: "See college programmes",
+    icon: School,
+    hue: "var(--pop-blue)",
+    hue2: "var(--pop-lime)",
+    pan: "pan-from-right",
+  },
+];
+
+function PathwayCard({ path }: { path: Path }) {
+  const Icon = path.icon;
   return (
-    <Link
-      href={href}
-      style={{ animationDelay: `${delay}ms` }}
-      className={`group relative flex min-w-0 flex-col overflow-hidden rounded-3xl opacity-0 animate-fade-up transition-transform duration-300 hover:-translate-y-1 ${focusRing} ${primary ? "p-6 sm:p-9" : "p-6 sm:p-8"} ${className ?? ""}`}
-    >
-      {/* background + border via inline style to keep exact brand tokens */}
-      <span
-        aria-hidden
-        className="absolute inset-0 -z-10 rounded-3xl"
-        style={
-          primary
-            ? {
-                border: "1px solid color-mix(in srgb, var(--chalk-yellow) 45%, transparent)",
-                background: "linear-gradient(140deg, color-mix(in srgb, var(--chalk-yellow) 13%, transparent) 0%, color-mix(in srgb, var(--forest) 20%, transparent) 34%, color-mix(in srgb, var(--board-black) 92%, transparent) 72%)",
-                boxShadow: "0 0 0 1px color-mix(in srgb, var(--chalk-yellow) 6%, transparent), 0 24px 60px -20px color-mix(in srgb, var(--black) 80%, transparent)",
-                backdropFilter: "blur(6px)",
-              }
-            : {
-                border: "1px solid color-mix(in srgb, var(--chalk) 11%, transparent)",
-                background: "color-mix(in srgb, var(--chalk) 3.5%, transparent)",
-                boxShadow: "0 20px 50px -24px color-mix(in srgb, var(--black) 70%, transparent)",
-                backdropFilter: "blur(6px)",
-              }
-        }
-      />
-      {primary && (
-        <span aria-hidden className="pointer-events-none absolute -top-20 -right-14 h-56 w-56 rounded-full opacity-45 blur-3xl transition-opacity duration-500 group-hover:opacity-75" style={{ background: "radial-gradient(circle, var(--chalk-yellow), transparent 70%)" }} />
-      )}
-
-      <div className="relative z-10 flex items-start justify-between gap-3">
-        <span className="text-[11px] font-semibold text-chalk-yellow break-words">{eyebrow}</span>
-        <span className={`flex-shrink-0 flex items-center justify-center rounded-full ${primary ? "h-11 w-11" : "h-10 w-10"}`} style={{ background: primary ? "color-mix(in srgb, var(--chalk-yellow) 15%, transparent)" : "color-mix(in srgb, var(--chalk) 8%, transparent)" }} aria-hidden>
-          <Icon size={primary ? 20 : 18} className="text-chalk-yellow" />
+    <div className={`${path.pan} flex min-w-0`}>
+      <Link
+        href={path.href}
+        style={{ ["--hue" as string]: path.hue, ["--hue2" as string]: path.hue2 }}
+        className={`pw-card group relative flex w-full min-w-0 flex-col overflow-hidden rounded-[28px] p-6 transition duration-300 hover:-translate-y-2 sm:p-8 ${focusRing}`}
+      >
+        {/* the business's colour, glowing from the top corner; brighter on hover */}
+        <span aria-hidden className="pw-glow pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-40 transition-opacity duration-500 group-hover:opacity-80" />
+        <span
+          aria-hidden
+          className="relative flex h-16 w-16 items-center justify-center rounded-2xl shadow-lg transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110"
+          style={{ background: "linear-gradient(135deg, var(--hue), var(--hue2))" }}
+        >
+          <Icon size={30} className="text-[color:var(--ink)]" strokeWidth={2.25} />
         </span>
-      </div>
-
-      <h2 className={`relative z-10 mt-3 font-playfair font-bold tracking-tight text-chalk break-words ${primary ? "text-[1.9rem] sm:text-4xl" : "text-2xl sm:text-[1.75rem]"}`}>
-        {title}
-      </h2>
-
-      <p className={`relative z-10 mt-2.5 text-chalk/65 leading-relaxed ${primary ? "text-base" : "text-sm"}`}>{description}</p>
-
-      <ul className="relative z-10 mt-4 flex flex-wrap gap-2">
-        {tags.map((t) => (
-          <Tag key={t}>{t}</Tag>
-        ))}
-      </ul>
-
-      <span className={`relative z-10 mt-auto pt-5 inline-flex items-center gap-2 font-semibold ${primary ? "text-chalk-yellow text-base" : "text-chalk/85 text-sm"}`}>
-        {cta}
-        <ArrowRight size={primary ? 18 : 16} className="transition-transform duration-300 group-hover:translate-x-1.5" />
-      </span>
-    </Link>
+        <h3 className="relative mt-7 break-words font-display text-[1.7rem] font-extrabold leading-[1.1] tracking-tight text-chalk sm:text-3xl">{path.title}</h3>
+        <p className="relative mt-3 text-base leading-relaxed text-chalk/70">{path.description}</p>
+        <p className="relative mt-5 inline-flex w-fit rounded-full border border-[color:color-mix(in_srgb,var(--hue)_45%,transparent)] bg-[color:color-mix(in_srgb,var(--hue)_12%,transparent)] px-3 py-1.5 text-sm font-medium text-chalk/90">
+          {path.fact}
+        </p>
+        <span className="relative mt-auto inline-flex items-center gap-2 pt-7 font-display text-base font-bold text-[color:var(--hue)]">
+          {path.cta}
+          <ArrowRight size={18} aria-hidden className="transition-transform duration-300 group-hover:translate-x-2" />
+        </span>
+      </Link>
+    </div>
   );
 }
 
 export function Pathways() {
   return (
     <div>
-      {/* Primary + the two Studio audiences — side by side on desktop, stacked on mobile */}
-      <div className="grid gap-4 lg:grid-cols-5 lg:grid-rows-2">
-        <PathwayCard
-          className="lg:col-span-3 lg:row-span-2"
-          href="/tuitions"
-          eyebrow="For parents & students"
-          title="Chalkboard Tuitions"
-          description="Small batches, taught by the same people, the same way, since 2018."
-          tags={["Grades 1–10", "CBSE · ICSE · State Board"]}
-          cta="Explore Tuitions"
-          icon={GraduationCap}
-          primary
-          delay={120}
-        />
-        <PathwayCard
-          className="lg:col-span-2"
-          href="/learning-studio"
-          eyebrow="Learning Studio · For teams"
-          title="Training for companies"
-          description="Interactive AI, sales, support and leadership training — and courses built from your own material."
-          tags={["AI at work", "Sales", "Support", "Course building"]}
-          cta="Explore training for teams"
-          icon={Briefcase}
-          delay={230}
-        />
-        <PathwayCard
-          className="lg:col-span-2"
-          href="/learning-studio/colleges"
-          eyebrow="Learning Studio · For colleges"
-          title="Colleges & universities"
-          description="Placement readiness, industry tracks and faculty development — practised, not lectured."
-          tags={["Placement", "Industry tracks", "Faculty"]}
-          cta="Explore college programmes"
-          icon={School}
-          delay={300}
-        />
+      <div className="grid gap-5 md:grid-cols-3">
+        {PATHS.map((p) => (
+          <PathwayCard key={p.href} path={p} />
+        ))}
       </div>
 
-      {/* Quiet OS utility strip — full width */}
+      {/* Quiet OS utility strip, full width */}
       <Link
         href="/admin/login"
-        style={{ animationDelay: "380ms" }}
-        className={`group mt-4 flex items-center justify-between gap-4 rounded-2xl border border-chalk/10 bg-chalk/[0.02] px-5 py-4 opacity-0 animate-fade-up transition-colors hover:bg-chalk/5 ${focusRing}`}
+        className={`pan-in group mt-5 flex items-center justify-between gap-4 rounded-2xl border border-chalk/10 bg-chalk/[0.03] px-5 py-4 transition-colors hover:bg-chalk/[0.07] ${focusRing}`}
       >
-        <div className="flex items-center gap-3 min-w-0">
+        <div className="flex min-w-0 items-center gap-3">
           <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-chalk/5" aria-hidden>
             <LogIn size={16} className="text-chalk/60" />
           </span>
-          <div className="min-w-0">
-            <p className="text-[11px] font-semibold text-chalk/60">Already part of Chalkboard?</p>
-            <p className="text-sm font-semibold text-chalk/85 truncate">
-              Chalkboard OS <span className="font-normal text-chalk/60">for students, parents, teachers and admin</span>
-            </p>
-          </div>
+          <p className="truncate text-sm font-semibold text-chalk/85">
+            Chalkboard OS <span className="font-normal text-chalk/60">for students, parents, teachers and admin</span>
+          </p>
         </div>
-        <span className="flex-shrink-0 inline-flex items-center gap-1.5 text-sm font-medium text-chalk/60 group-hover:text-chalk">
+        <span className="inline-flex flex-shrink-0 items-center gap-1.5 text-sm font-medium text-chalk/60 group-hover:text-chalk">
           Login
-          <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
+          <ArrowRight size={15} aria-hidden className="transition-transform duration-300 group-hover:translate-x-1" />
         </span>
       </Link>
     </div>

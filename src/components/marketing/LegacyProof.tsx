@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight, Star } from "lucide-react";
+import { RATING, REVIEWS_URL, REVIEW_QUOTES, type ReviewQuote } from "@/lib/reviews";
 
 /**
  * LegacyProof — the inherited-trust block on /tuitions.
@@ -22,34 +23,7 @@ import { ArrowUpRight, Star } from "lucide-react";
  * and none of the manual-action risk.
  */
 
-const REVIEWS_URL = "https://maps.app.goo.gl/hRzdE5WesLdoGDpg6";
-
-/** Live figures from the Home Tuitions Bangalore Google profile. */
-export const RATING = { value: 4.9, count: 43 };
-
-/* Verbatim from Google. Trimmed only where Google itself truncates, never
-   reworded — a parent can click through and find the same words. */
-const DEFAULT_QUOTES: ReviewQuote[] = [
-  {
-    text: "Great place to send your kids to get the best education coaching. Emphasising conceptual clarity over rote learning for in-depth knowledge.",
-    name: "Manikandan Kj",
-  },
-  {
-    text: "The personalised attention and tailored learning plan have greatly contributed to academic progress. Their expertise, teaching style, and commitment to student success make them an excellent choice.",
-    name: "Sarikonda Karthik Raju",
-  },
-  {
-    text: "Tutors' knowledge and way of making things easier for learners is praise worthy.",
-    name: "Imran Hassan",
-  },
-];
-
-export interface ReviewQuote {
-  text: string;
-  name: string;
-}
-
-export function LegacyProof({ quotes = DEFAULT_QUOTES }: { quotes?: ReviewQuote[] }) {
+export function LegacyProof({ quotes = REVIEW_QUOTES }: { quotes?: ReviewQuote[] }) {
   return (
     <section
       aria-labelledby="legacy-heading"

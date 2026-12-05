@@ -20,10 +20,10 @@ const PAGE = STUDIO_PAGES.companies;
 export const metadata: Metadata = {
   title: { absolute: "Corporate Training: AI, POSH, Data, Communication | Chalkboard" },
   description:
-    "Corporate training and eLearning for teams in Bengaluru, across India and abroad. AI at work, POSH, Excel and Power BI, communication and custom courses, on site or live online.",
+    "Corporate training and eLearning for teams in Bengaluru, across India and for international teams. AI at work, POSH, Excel and Power BI, communication and custom courses, on site or live online.",
   alternates: studioAlternates(PAGE.path),
   openGraph: {
-    title: "Corporate training for teams in India and abroad",
+    title: "Corporate training for teams in India and international teams",
     description: "AI at work, POSH, data, communication and eLearning, built around the work your team does.",
     url: studioAlternates(PAGE.path).canonical,
     type: "website",
@@ -143,7 +143,7 @@ export default function CompaniesPage() {
         <Inner className="relative">
           <Kicker tone="dark">For companies</Kicker>
           <h1 className="mt-7 max-w-5xl break-words font-playfair font-bold leading-[1.03] tracking-tight text-[clamp(2.5rem,8.6vw,6rem)]">
-            Corporate training for teams in India and abroad, built around <span className="font-playfair text-chalk-yellow">their actual work.</span>
+            Corporate training for Indian and international teams, built around <span className="font-playfair text-chalk-yellow">their actual work.</span>
           </h1>
           <span aria-hidden className="sx-hero-line mt-9 block h-px w-full max-w-md bg-gradient-to-r from-chalk-yellow/80 to-transparent" />
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-chalk/75 sm:text-xl">
@@ -209,7 +209,7 @@ export default function CompaniesPage() {
 
       <Scene tone="dark" labelledBy="reach">
         <Inner>
-          <Kicker tone="dark">India and abroad</Kicker>
+          <Kicker tone="dark">India and international</Kicker>
           <Statement id="reach" className="mt-8">
             Same program.
             <br />
