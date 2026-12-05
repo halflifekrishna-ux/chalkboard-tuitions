@@ -209,6 +209,7 @@ export function Hero() {
               scene={SPLINE_SCENE}
               poster="/tuitions/robot-poster.webp"
               liveMinWidth={1024}
+              revealDelay={2200}
               className="w-full h-full"
             />
           </div>

@@ -13,6 +13,9 @@ interface SplineSceneProps {
   /** Load the live 3D scene only at or above this viewport width (px); below
    *  it the poster is all there is, so phones never download the runtime. */
   liveMinWidth?: number;
+  /** Keep the poster up this long (ms) after the scene loads, so a scene that
+   *  opens with its own camera intro is revealed only once it has settled. */
+  revealDelay?: number;
 }
 
 /**
@@ -74,7 +77,7 @@ function TapHint() {
  * appear once the scene has actually loaded — inviting someone to drag a blank
  * panel is worse than saying nothing. It fades out on first interaction.
  */
-export function SplineScene({ scene, className, poster, liveMinWidth = 0 }: SplineSceneProps) {
+export function SplineScene({ scene, className, poster, liveMinWidth = 0, revealDelay = 0 }: SplineSceneProps) {
   const [loaded, setLoaded] = useState(false);
   const [touched, setTouched] = useState(false);
   // The 3D runtime is large. Start it only once the page has finished loading
@@ -99,7 +102,7 @@ export function SplineScene({ scene, className, poster, liveMinWidth = 0 }: Spli
         {start && (
           <div className={`h-full w-full transition-opacity duration-700 ${loaded ? "opacity-100" : "opacity-0"}`}>
             <Suspense fallback={null}>
-              <Spline scene={scene} className={className} onLoad={() => setLoaded(true)} />
+              <Spline scene={scene} className={className} onLoad={() => window.setTimeout(() => setLoaded(true), revealDelay)} />
             </Suspense>
           </div>
         )}
