@@ -35,7 +35,7 @@ function CardHead({ title, sub, tone }: { title: string; sub: string; tone: "lig
 
 export function HeroCollage() {
   return (
-    <nav aria-label="Choose where to go" className="relative mx-auto h-[430px] w-full max-w-[560px] sm:h-[480px] lg:h-[540px]">
+    <nav aria-label="Choose where to go" className="relative mx-auto h-[500px] w-full max-w-[560px] sm:h-[480px] lg:h-[540px]">
       {/* soft light behind the cards, no frame */}
       <div
         aria-hidden
@@ -64,13 +64,13 @@ export function HeroCollage() {
       </div>
 
       {/* Corporate training: the draft-first rule, on board green */}
-      <div className="hx-card-2 absolute right-0 top-[30%] z-20 w-[66%] sm:w-[58%]">
+      <div className="hx-card-2 absolute right-0 top-[34%] z-20 sm:top-[30%] w-[66%] sm:w-[58%]">
         <div className="hc-float-b">
           <Link
             href="/learning-studio/companies"
             className={`group block rotate-[4deg] rounded-2xl border border-chalk-yellow/40 bg-board-deep p-5 shadow-2xl transition duration-300 hover:rotate-[2deg] hover:scale-[1.02] sm:p-6 ${focusRing}`}
           >
-            <CardHead title="Corporate training" sub="For teams in India and international teams" tone="dark" />
+            <CardHead title="Corporate training" sub="For Indian and international teams" tone="dark" />
             <ul className="mt-4 flex flex-wrap gap-1.5">
               {["AI at work", "POSH", "Excel"].map((t) => (
                 <li key={t} className="rounded-full bg-chalk/10 px-2.5 py-1 text-xs font-medium text-chalk/85">
