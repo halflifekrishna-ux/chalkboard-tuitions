@@ -49,7 +49,18 @@ export function HeroCollage() {
     <nav aria-label="Choose where to go" className="relative mx-auto h-[520px] w-full max-w-[560px] sm:h-[500px] lg:h-[560px]">
       {/* A slow spinning ring of colour and a soft light behind the cards */}
       <div aria-hidden className="pointer-events-none absolute inset-[6%] flex items-center justify-center">
-        <div className="hc-ring aspect-square w-[92%] rounded-full opacity-70" />
+        {/* An SVG stroke, not a masked shape: it spins on the compositor without repainting. */}
+        <svg className="hc-ring aspect-square w-[92%] opacity-70" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="hc-ring-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" style={{ stopColor: "var(--chalk-yellow)" }} />
+              <stop offset="35%" style={{ stopColor: "var(--pop-pink)" }} />
+              <stop offset="70%" style={{ stopColor: "var(--pop-blue)" }} />
+              <stop offset="100%" style={{ stopColor: "var(--pop-lime)" }} />
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="47" fill="none" stroke="url(#hc-ring-grad)" strokeWidth="3" />
+        </svg>
       </div>
       <div
         aria-hidden
@@ -61,7 +72,7 @@ export function HeroCollage() {
       <Bubble icon={BrainCircuit} className="hc-bubble-b -right-1 top-[22%] z-0 h-11 w-11 sm:h-14 sm:w-14" bg="linear-gradient(135deg, var(--pop-pink), var(--pop-orange))" />
       <Bubble icon={Code2} className="hc-bubble-c -left-2 top-[58%] z-0 h-11 w-11 sm:h-12 sm:w-12" bg="linear-gradient(135deg, var(--pop-blue), var(--pop-lime))" />
       <Bubble icon={Trophy} className="hc-bubble-d bottom-[4%] right-[8%] z-40 h-12 w-12 sm:h-14 sm:w-14" bg="linear-gradient(135deg, var(--chalk-yellow), var(--pop-orange))" />
-      <Sparkles aria-hidden className="hc-twinkle pointer-events-none absolute left-[46%] top-[46%] z-40 h-7 w-7 text-chalk-yellow" />
+      <Sparkles aria-hidden className="hc-twinkle pointer-events-none absolute right-[4%] top-[3%] z-40 h-8 w-8 text-chalk-yellow" />
 
       {/* Tuitions: a page of chalk paper with a worked sum */}
       <div className="hx-card-1 absolute left-0 top-[2%] z-10 w-[68%] sm:w-[58%]">

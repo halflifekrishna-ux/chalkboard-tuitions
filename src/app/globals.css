@@ -278,10 +278,9 @@ section { @apply scroll-mt-20; }
    Animations move transform and opacity; the one exception is the gradient
    text, which slides its background across two words. Browsers without
    scroll timelines skip the scroll effects and show everything in place. */
-.hero-bg-fade {
-  -webkit-mask-image: linear-gradient(180deg, var(--black) 70%, transparent 100%);
-  mask-image: linear-gradient(180deg, var(--black) 70%, transparent 100%);
-}
+/* Fades are plain gradient overlays, never masks: a mask over moving layers repaints every frame. */
+.hero-bg-fade::after { content: ""; position: absolute; inset: auto 0 0 0; height: 30%;
+  background: linear-gradient(180deg, transparent, var(--board-black)); }
 
 /* Moving colour light: soft radial blobs (no blur filter, so they stay cheap). */
 .aurora { position: absolute; border-radius: 9999px; opacity: 0.55; }
@@ -292,8 +291,8 @@ section { @apply scroll-mt-20; }
 .aurora-e { width: 60vmax; height: 40vmax; left: 30%; top: 10%; opacity: 0.25; background: radial-gradient(closest-side, color-mix(in srgb, var(--pop-blue) 45%, transparent), transparent); }
 
 /* A perspective grid floor under the hero, rolling toward the viewer. */
-.grid-floor { position: absolute; left: -25%; right: -25%; bottom: 0; height: 46%; perspective: 520px; overflow: hidden;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, var(--black) 55%); mask-image: linear-gradient(180deg, transparent 0%, var(--black) 55%); }
+.grid-floor { position: absolute; left: -25%; right: -25%; bottom: 0; height: 46%; perspective: 520px; overflow: hidden; opacity: 0.8; }
+.grid-floor::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--board-black) 0%, color-mix(in srgb, var(--board-black) 40%, transparent) 45%, transparent 75%); }
 .grid-floor-plane { position: absolute; inset: -100% 0 0 0; transform-origin: 50% 100%; transform: rotateX(62deg);
   background-image:
     linear-gradient(color-mix(in srgb, var(--chalk-yellow) 30%, transparent) 1.5px, transparent 1.5px),
@@ -322,9 +321,6 @@ section { @apply scroll-mt-20; }
   box-shadow: 0 30px 60px -20px color-mix(in srgb, var(--black) 85%, transparent), inset 0 1px 0 color-mix(in srgb, var(--white) 12%, transparent);
 }
 .hc-progress { background: linear-gradient(90deg, var(--pop-pink), var(--chalk-yellow)); }
-.hc-ring { background: conic-gradient(from 0deg, var(--chalk-yellow), var(--pop-pink), var(--pop-blue), var(--pop-lime), var(--chalk-yellow));
-  -webkit-mask-image: radial-gradient(closest-side, transparent 88%, var(--black) 89%, var(--black) 100%, transparent 100%);
-  mask-image: radial-gradient(closest-side, transparent 88%, var(--black) 89%, var(--black) 100%, transparent 100%); }
 
 /* Pathway cards: dark glass with the business's colour on the edge. */
 .pw-card {
