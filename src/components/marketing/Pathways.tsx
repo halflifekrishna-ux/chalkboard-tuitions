@@ -5,10 +5,10 @@ import { RECORD } from "@/lib/portfolio";
 /**
  * Pathways: the homepage's three doors, one per business, set as equals.
  * Same size and parts: a keyword title (h3, the anchor that links each
- * landing page), one sentence, one fact and the link. Each business has its
- * own colour (yellow, pink, blue), shown in the icon tile, the glowing edge
- * and the link. They pan in from three directions as they scroll into view
- * (CSS only). Chalkboard OS is a quiet full-width strip below.
+ * landing page), one sentence, one fact and the link. One surface for all
+ * three; each carries a small accent of its own from the brand palette
+ * (chalk yellow, gold, brand green) on the icon and a thin top line. They
+ * settle in from three sides as they scroll into view (CSS only). Chalkboard OS is a quiet full-width strip below.
  * Server component, zero client JS. Used in: (marketing)/page.tsx.
  */
 
@@ -24,8 +24,6 @@ type Path = {
   icon: LucideIcon;
   /** CSS colour (a token) that identifies this business. */
   hue: string;
-  /** Second colour for the icon tile's gradient. */
-  hue2: string;
   pan: string;
 };
 
@@ -38,7 +36,6 @@ const PATHS: Path[] = [
     cta: "See how classes run",
     icon: GraduationCap,
     hue: "var(--chalk-yellow)",
-    hue2: "var(--pop-orange)",
     pan: "pan-from-left",
   },
   {
@@ -48,8 +45,7 @@ const PATHS: Path[] = [
     fact: "On site in Bengaluru, or live online for international teams",
     cta: "See training topics",
     icon: Briefcase,
-    hue: "var(--pop-pink)",
-    hue2: "var(--pop-orange)",
+    hue: "var(--gold)",
     pan: "pan-from-below",
   },
   {
@@ -59,8 +55,7 @@ const PATHS: Path[] = [
     fact: RECORD,
     cta: "See college programmes",
     icon: School,
-    hue: "var(--pop-blue)",
-    hue2: "var(--pop-lime)",
+    hue: "var(--signal-green-light)",
     pan: "pan-from-right",
   },
 ];
@@ -71,26 +66,22 @@ function PathwayCard({ path }: { path: Path }) {
     <div className={`${path.pan} flex min-w-0`}>
       <Link
         href={path.href}
-        style={{ ["--hue" as string]: path.hue, ["--hue2" as string]: path.hue2 }}
-        className={`pw-card group relative flex w-full min-w-0 flex-col overflow-hidden rounded-[28px] p-6 transition duration-300 hover:-translate-y-2 sm:p-8 ${focusRing}`}
+        style={{ ["--hue" as string]: path.hue }}
+        className={`pw-card group relative flex w-full min-w-0 flex-col overflow-hidden rounded-2xl p-7 transition duration-500 hover:-translate-y-1 sm:p-8 ${focusRing}`}
       >
-        {/* the business's colour, glowing from the top corner; brighter on hover */}
-        <span aria-hidden className="pw-glow pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-40 transition-opacity duration-500 group-hover:opacity-80" />
+        <span aria-hidden className="absolute inset-x-8 top-0 h-px bg-[color:var(--hue)] opacity-70" />
         <span
           aria-hidden
-          className="relative flex h-16 w-16 items-center justify-center rounded-2xl shadow-lg transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110"
-          style={{ background: "linear-gradient(135deg, var(--hue), var(--hue2))" }}
+          className="flex h-12 w-12 items-center justify-center rounded-full border border-[color:color-mix(in_srgb,var(--hue)_40%,transparent)] bg-[color:color-mix(in_srgb,var(--hue)_8%,transparent)]"
         >
-          <Icon size={30} className="text-[color:var(--ink)]" strokeWidth={2.25} />
+          <Icon size={22} className="text-[color:var(--hue)]" strokeWidth={1.75} />
         </span>
-        <h3 className="relative mt-7 break-words font-display text-[1.7rem] font-extrabold leading-[1.1] tracking-tight text-chalk sm:text-3xl">{path.title}</h3>
-        <p className="relative mt-3 text-base leading-relaxed text-chalk/70">{path.description}</p>
-        <p className="relative mt-5 inline-flex w-fit rounded-full border border-[color:color-mix(in_srgb,var(--hue)_45%,transparent)] bg-[color:color-mix(in_srgb,var(--hue)_12%,transparent)] px-3 py-1.5 text-sm font-medium text-chalk/90">
-          {path.fact}
-        </p>
-        <span className="relative mt-auto inline-flex items-center gap-2 pt-7 font-display text-base font-bold text-[color:var(--hue)]">
+        <h3 className="mt-7 break-words font-playfair text-[1.65rem] font-bold leading-[1.15] tracking-tight text-chalk sm:text-[1.85rem]">{path.title}</h3>
+        <p className="mt-3 text-base leading-relaxed text-chalk/65">{path.description}</p>
+        <p className="mt-5 border-t border-chalk/10 pt-4 text-sm text-chalk/80">{path.fact}</p>
+        <span className="mt-auto inline-flex items-center gap-2 pt-7 text-sm font-semibold text-[color:var(--hue)]">
           {path.cta}
-          <ArrowRight size={18} aria-hidden className="transition-transform duration-300 group-hover:translate-x-2" />
+          <ArrowRight size={16} aria-hidden className="transition-transform duration-300 group-hover:translate-x-1.5" />
         </span>
       </Link>
     </div>
