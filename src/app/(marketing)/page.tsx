@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronDown, ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { PortalShader } from "@/components/ui/portal-shader";
+import { HomeRobot } from "@/components/marketing/HomeRobot";
 import { Reveal } from "@/components/marketing/Reveal";
 import { Pathways } from "@/components/marketing/Pathways";
 import { CONTACT_EMAIL } from "@/lib/contact";
@@ -59,6 +59,22 @@ const orgSchema = {
   ],
 };
 
+/** A labelled door pinned beside the robot: one tap to an audience's page. */
+function RobotDoor({ href, label, sub, className }: { href: string; label: string; sub: string; className: string }) {
+  return (
+    <Link
+      href={href}
+      className={`absolute z-10 flex items-center gap-3 rounded-2xl border border-chalk/15 bg-[color:color-mix(in_srgb,var(--board-deep)_82%,transparent)] px-4 py-3 shadow-xl backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-chalk-yellow/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chalk-yellow ${className}`}
+    >
+      <span className="min-w-0">
+        <span className="block font-playfair text-base font-bold leading-tight text-chalk">{label}</span>
+        <span className="block text-xs text-chalk/60">{sub}</span>
+      </span>
+      <ArrowUpRight size={16} aria-hidden className="flex-shrink-0 text-chalk-yellow" />
+    </Link>
+  );
+}
+
 export default function HomePage() {
   return (
     <div className="bg-[color:var(--board-black)] text-chalk">
@@ -68,40 +84,52 @@ export default function HomePage() {
         <style>{`.reveal{opacity:1 !important;transform:none !important}`}</style>
       </noscript>
 
-      {/* ── Hero: portal field ── */}
-      <section className="relative flex min-h-[100svh] items-center overflow-hidden">
-        <PortalShader />
-
-        {/* legibility scrim + chalk-line texture (decorative) */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{
-            backgroundImage:
-              "linear-gradient(100deg, color-mix(in srgb, var(--board-black) 90%, transparent) 0%, color-mix(in srgb, var(--board-black) 68%, transparent) 30%, color-mix(in srgb, var(--board-black) 24%, transparent) 60%, color-mix(in srgb, var(--board-black) 0%, transparent) 100%), linear-gradient(180deg, color-mix(in srgb, var(--board-black) 45%, transparent) 0%, transparent 26%, transparent 76%, color-mix(in srgb, var(--board-black) 90%, transparent) 100%), repeating-linear-gradient(0deg, transparent, transparent 27px, color-mix(in srgb, var(--chalk) 2.2%, transparent) 27px, color-mix(in srgb, var(--chalk) 2.2%, transparent) 28px)",
-          }}
-        />
-
+      {/* ── Hero: headline and two actions on the left, the robot on the right ── */}
+      <section
+        className="relative overflow-hidden pt-28 pb-16 sm:pt-32 lg:flex lg:min-h-[100svh] lg:items-center lg:pb-12"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse 45% 55% at 74% 50%, color-mix(in srgb, var(--chalk-yellow) 12%, transparent) 0%, transparent 70%), radial-gradient(ellipse 60% 60% at 10% 90%, color-mix(in srgb, var(--board) 70%, transparent) 0%, transparent 70%), repeating-linear-gradient(0deg, transparent, transparent 27px, color-mix(in srgb, var(--chalk) 2.2%, transparent) 27px, color-mix(in srgb, var(--chalk) 2.2%, transparent) 28px)",
+        }}
+      >
         <Container className="relative z-10">
-          <div className="max-w-4xl">
-            <span className="block text-sm font-bold text-chalk-yellow sm:text-base">
-              Chalkboard
-            </span>
-            <h1 className="mt-5 break-words font-playfair font-black leading-[1.02] tracking-tight text-[clamp(2.75rem,9vw,6.5rem)]">
-              Learning,{" "}
-              <span className="italic font-bold text-chalk-yellow">differently.</span>
-            </h1>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-chalk/65 sm:text-xl">
-              School tuitions, corporate training and college programmes in Bengaluru. One team, one standard,
-              from the classroom to the workplace.
-            </p>
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
+            <div className="min-w-0">
+              <h1 className="break-words font-playfair font-black leading-[1.02] tracking-tight text-[clamp(2.75rem,7.5vw,5.75rem)]">
+                Learning, <span className="text-chalk-yellow">differently.</span>
+              </h1>
+              <p className="mt-6 max-w-md text-lg leading-relaxed text-chalk/70 sm:text-xl">
+                Tuitions, corporate training and college programmes in Bengaluru.
+              </p>
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Link
+                  href="/tuitions#contact"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[linear-gradient(135deg,var(--chalk-yellow)_0%,var(--gold)_100%)] px-7 py-4 text-[15px] font-bold text-board-deep shadow-lg transition duration-200 hover:brightness-105 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chalk-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-board-black"
+                >
+                  Book a free demo class
+                </Link>
+                <Link
+                  href="/learning-studio/companies"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-chalk/25 px-7 py-4 text-[15px] font-semibold text-chalk/90 transition duration-200 hover:border-chalk-yellow/50 hover:text-chalk focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chalk-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-board-black"
+                >
+                  Train my team
+                </Link>
+              </div>
+            </div>
+
+            {/* The robot, with the three doors around it */}
+            <div className="relative mx-auto h-[360px] w-full max-w-[540px] sm:h-[460px] lg:h-[560px]">
+              <div className="absolute inset-0 overflow-hidden rounded-3xl border border-chalk-yellow/10 bg-[color:var(--board-stage)]">
+                <HomeRobot />
+              </div>
+              <nav aria-label="Choose where to go">
+                <RobotDoor href="/tuitions" className="left-3 top-[44%] sm:-left-6" label="Tuitions" sub="Grades 1 to 10" />
+                <RobotDoor href="/learning-studio/companies" className="right-3 top-[14%] sm:-right-6" label="Teams" sub="Corporate training" />
+                <RobotDoor href="/learning-studio/colleges" className="bottom-6 right-3 sm:-right-6" label="Colleges" sub="Placement programmes" />
+              </nav>
+            </div>
           </div>
         </Container>
-
-        <div aria-hidden className="absolute bottom-7 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1.5 text-chalk/60">
-          <span className="text-[11px] font-semibold">What brings you here?</span>
-          <ChevronDown size={18} aria-hidden />
-        </div>
       </section>
 
       {/* ── Pathways ── */}

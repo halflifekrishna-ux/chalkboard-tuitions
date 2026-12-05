@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { type LucideIcon, ArrowRight, GraduationCap, Briefcase, School, LogIn } from "lucide-react";
+import { type LucideIcon, ArrowRight, GraduationCap, Briefcase, School, LogIn, Star } from "lucide-react";
+import { RATING, REVIEW_QUOTES } from "@/lib/reviews";
 
 /**
  * Pathways — the homepage "choose your path" area: one door per audience, so
@@ -32,6 +33,7 @@ function PathwayCard({
   primary,
   delay,
   className,
+  children,
 }: {
   href: string;
   eyebrow: string;
@@ -43,6 +45,8 @@ function PathwayCard({
   primary?: boolean;
   delay: number;
   className?: string;
+  /** Extra content between the description and the tags (the primary card's proof). */
+  children?: React.ReactNode;
 }) {
   return (
     <Link
@@ -87,6 +91,8 @@ function PathwayCard({
 
       <p className={`relative z-10 mt-2.5 text-chalk/65 leading-relaxed ${primary ? "text-base" : "text-sm"}`}>{description}</p>
 
+      {children}
+
       <ul className="relative z-10 mt-4 flex flex-wrap gap-2">
         {tags.map((t) => (
           <Tag key={t}>{t}</Tag>
@@ -101,6 +107,51 @@ function PathwayCard({
   );
 }
 
+/**
+ * The Tuitions card's proof: the public Google rating, one verbatim parent
+ * review and the batch facts. The reviews come from the Home Tuitions
+ * Bangalore profile (the tuition business Chalkboard absorbed), and the card
+ * says so. Plain text, no nested links: the whole card is one link.
+ */
+function TuitionsProof() {
+  const quote = REVIEW_QUOTES[0];
+  return (
+    <div className="relative z-10 mt-6 flex flex-col gap-6">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span className="flex gap-0.5 text-chalk-yellow" aria-hidden>
+          {[0, 1, 2, 3, 4].map((i) => (
+            <Star key={i} size={16} fill="currentColor" strokeWidth={0} />
+          ))}
+        </span>
+        <p className="text-sm text-chalk/75">
+          <span className="font-semibold text-chalk">{RATING.value}</span> from {RATING.count} parents on Google, as Home
+          Tuitions Bangalore
+        </p>
+      </div>
+
+      <figure className="border-l-2 border-chalk-yellow/50 pl-5">
+        <blockquote className="font-playfair text-lg leading-snug text-chalk/90 sm:text-xl">&ldquo;{quote.text}&rdquo;</blockquote>
+        <figcaption className="mt-3 text-sm text-chalk/55">{quote.name}, parent review on Google</figcaption>
+      </figure>
+
+      <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div>
+          <dt className="text-xs text-chalk/55">Batch size</dt>
+          <dd className="mt-1 font-playfair text-xl font-bold text-chalk">8 at most</dd>
+        </div>
+        <div>
+          <dt className="text-xs text-chalk/55">Timings</dt>
+          <dd className="mt-1 font-playfair text-xl font-bold text-chalk">4 to 8 PM, Mon to Fri</dd>
+        </div>
+        <div>
+          <dt className="text-xs text-chalk/55">Centre</dt>
+          <dd className="mt-1 font-playfair text-xl font-bold text-chalk">Kammanahalli Main Road</dd>
+        </div>
+      </dl>
+    </div>
+  );
+}
+
 export function Pathways() {
   return (
     <div>
@@ -112,12 +163,14 @@ export function Pathways() {
           eyebrow="For parents & students"
           title="Chalkboard Tuitions"
           description="Small batches, taught by the same people, the same way, since 2018."
-          tags={["Grades 1–10", "CBSE · ICSE · State Board"]}
+          tags={["Grades 1 to 10", "CBSE", "ICSE", "State Board"]}
           cta="Explore Tuitions"
           icon={GraduationCap}
           primary
           delay={120}
-        />
+        >
+          <TuitionsProof />
+        </PathwayCard>
         <PathwayCard
           className="lg:col-span-2"
           href="/learning-studio"
