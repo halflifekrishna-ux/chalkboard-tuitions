@@ -71,7 +71,7 @@ export function Hero() {
         />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-12 w-full grid lg:grid-cols-2 gap-8 items-center min-h-screen">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-12 w-full grid lg:grid-cols-2 gap-8 items-center min-h-screen">
 
         {/* ── LEFT: TEXT ─────────────────────────────────────────────────── */}
         <div className="hero-copy relative z-10 flex flex-col justify-center">

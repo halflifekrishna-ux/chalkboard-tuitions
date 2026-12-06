@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Bricolage_Grotesque } from "next/font/google";
 import { type LucideIcon, ArrowRight, Briefcase, Sparkles, MonitorPlay, GraduationCap } from "lucide-react";
 import { STUDIO_PAGES, studioAlternates, studioGraph, breadcrumbs } from "@/lib/studio";
 import { PROGRAMS, RECORD } from "@/lib/portfolio";
@@ -8,12 +7,10 @@ import { ProgramGrid, StatBand } from "@/components/marketing/learning-studio/Po
 import { StudioCollage } from "@/components/marketing/learning-studio/StudioCollage";
 import { Ribbon } from "@/components/marketing/Ribbon";
 import { Container } from "@/components/ui/container";
+import { PopCards, PopSteps, SwipeHint } from "@/components/marketing/learning-studio/Pop";
 import { StudioFaq, type Faq } from "@/components/marketing/learning-studio/StudioFaq";
 import { StudioEnquire } from "@/components/marketing/learning-studio/StudioParts";
 import { Ambient } from "@/components/ui/ambient";
-
-// The homepage's display face, so the Studio hub matches the homepage.
-const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
 
 /*
  * /learning-studio: the hub, in the homepage's loud style (dark board, colour
@@ -61,7 +58,7 @@ const STEPS = [
 ];
 
 /** The four things the Studio makes, one colour each (the homepage's pop palette). */
-type Service = { href: string; title: string; body: string; fact: string; cta: string; icon: LucideIcon; hue: string; hue2: string; pan: string };
+type Service = { href: string; title: string; body: string; fact: string; cta: string; icon: LucideIcon };
 const SERVICES: Service[] = [
   {
     href: STUDIO_PAGES.companies.path,
@@ -70,9 +67,6 @@ const SERVICES: Service[] = [
     fact: "On site in Bengaluru or live online",
     cta: "Training for companies",
     icon: Briefcase,
-    hue: "var(--pop-pink)",
-    hue2: "var(--pop-orange)",
-    pan: "pan-from-left",
   },
   {
     href: STUDIO_PAGES.aiTraining.path,
@@ -81,9 +75,6 @@ const SERVICES: Service[] = [
     fact: "For teams and for students",
     cta: "How we teach AI",
     icon: Sparkles,
-    hue: "var(--chalk-yellow)",
-    hue2: "var(--pop-orange)",
-    pan: "pan-from-below",
   },
   {
     href: STUDIO_PAGES.customCourses.path,
@@ -92,9 +83,6 @@ const SERVICES: Service[] = [
     fact: "SCORM or xAPI, with learner reporting",
     cta: "Custom courses",
     icon: MonitorPlay,
-    hue: "var(--pop-blue)",
-    hue2: "var(--pop-lime)",
-    pan: "pan-from-below",
   },
   {
     href: STUDIO_PAGES.colleges.path,
@@ -103,49 +91,8 @@ const SERVICES: Service[] = [
     fact: RECORD,
     cta: "Programmes for colleges",
     icon: GraduationCap,
-    hue: "var(--pop-lime)",
-    hue2: "var(--pop-blue)",
-    pan: "pan-from-right",
   },
 ];
-
-const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chalk-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-board-black";
-
-function ServiceCard({ s }: { s: Service }) {
-  const Icon = s.icon;
-  return (
-    <div className={`${s.pan} flex min-w-0`}>
-      <Link
-        href={s.href}
-        style={{ ["--hue" as string]: s.hue, ["--hue2" as string]: s.hue2 }}
-        className={`pw-card group relative flex w-full min-w-0 flex-col overflow-hidden rounded-[28px] p-6 transition duration-300 hover:-translate-y-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-7 ${focusRing}`}
-      >
-        <span aria-hidden className="pw-glow pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-40 transition-opacity duration-500 group-hover:opacity-80" />
-        <span
-          aria-hidden
-          className="relative flex h-14 w-14 items-center justify-center rounded-2xl shadow-lg transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110"
-          style={{ background: "linear-gradient(135deg, var(--hue), var(--hue2))" }}
-        >
-          <Icon size={26} className="text-[color:var(--ink)]" strokeWidth={2.25} />
-        </span>
-        <h3 className="relative mt-6 break-words font-display text-[1.6rem] font-extrabold leading-[1.1] tracking-tight text-chalk">{s.title}</h3>
-        <p className="relative mt-3 text-base leading-relaxed text-chalk/70">{s.body}</p>
-        <p className="relative mt-5 inline-flex w-fit rounded-full border border-[color:color-mix(in_srgb,var(--hue)_45%,transparent)] bg-[color:color-mix(in_srgb,var(--hue)_12%,transparent)] px-3 py-1.5 text-sm font-medium text-chalk/90">
-          {s.fact}
-        </p>
-        <span className="relative mt-auto inline-flex items-center gap-2 pt-7 font-display text-base font-bold text-[color:var(--hue)]">
-          {s.cta}
-          <ArrowRight size={18} aria-hidden className="transition-transform duration-300 group-hover:translate-x-2" />
-        </span>
-      </Link>
-    </div>
-  );
-}
-
-/** Step colours, in order. */
-const STEP_HUES = ["var(--chalk-yellow)", "var(--pop-pink)", "var(--pop-blue)", "var(--pop-lime)"];
-const STEP_PANS = ["pan-from-left", "pan-from-below", "pan-from-below", "pan-from-right"];
 
 const HUB_FAQS: Faq[] = [
   {
@@ -174,7 +121,7 @@ const hubSchema = studioGraph(breadcrumbs([PAGE]));
 
 export default function LearningStudioHub() {
   return (
-    <div className={`${bricolage.variable} overflow-x-clip bg-[color:var(--board-black)] text-chalk`}>
+    <div className={`overflow-x-clip bg-[color:var(--board-black)] text-chalk`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(hubSchema) }} />
 
       {/* ── Hero: what this is, two actions, and the three-card picture of the work ── */}
@@ -241,11 +188,7 @@ export default function LearningStudioHub() {
           <h2 className="pan-in-left mb-10 max-w-3xl font-display text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[1] tracking-[-0.03em]">
             What we <span className="outline-text">make</span>
           </h2>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {SERVICES.map((s) => (
-              <ServiceCard key={s.href} s={s} />
-            ))}
-          </div>
+          <PopCards cols={4} items={SERVICES.map((sv) => ({ ...sv, pills: [sv.fact] }))} />
         </Container>
       </section>
 
@@ -256,18 +199,7 @@ export default function LearningStudioHub() {
           <h2 id="how-heading" className="pan-in-left max-w-3xl font-display text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[1] tracking-[-0.03em]">
             Four steps. <span className="hero-gradient-text">No guesswork.</span>
           </h2>
-          <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((st, i) => (
-              <li key={st.title} className={`${STEP_PANS[i]} relative overflow-hidden rounded-3xl border border-chalk/10 bg-chalk/[0.04] p-6 sm:p-7`}>
-                <span aria-hidden className="pointer-events-none absolute -bottom-12 -right-12 h-40 w-40 rounded-full opacity-25" style={{ background: `radial-gradient(closest-side, ${STEP_HUES[i]}, transparent)` }} />
-                <p className="relative font-display text-6xl font-extrabold leading-none tracking-tight" style={{ color: STEP_HUES[i] }}>
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-                <h3 className="relative mt-5 font-display text-2xl font-extrabold tracking-tight">{st.title}</h3>
-                <p className="relative mt-2 text-base leading-relaxed text-chalk/75">{st.body}</p>
-              </li>
-            ))}
-          </ol>
+          <PopSteps steps={STEPS} />
         </Container>
       </section>
 
@@ -282,7 +214,8 @@ export default function LearningStudioHub() {
             <StatBand tone="dark" />
           </div>
           <div className="pan-in mt-16">
-            <ProgramGrid programs={PROGRAMS.slice(0, 3)} tone="dark" />
+            <ProgramGrid programs={PROGRAMS.slice(0, 3)} tone="dark" swipe />
+            <SwipeHint />
           </div>
           <blockquote className="pan-in-slow mt-16 max-w-4xl border-l-4 border-pop-pink pl-6">
             <p className="font-display text-[clamp(1.5rem,3.6vw,2.4rem)] font-bold leading-[1.2] tracking-tight">
