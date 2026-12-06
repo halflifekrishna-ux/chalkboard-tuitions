@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 /**
  * SectionHeading — eyebrow + title + subtitle, used to open every section.
  * Props:
- *   eyebrow?  small uppercase kicker
+ *   eyebrow?  small label above the title, sentence case
  *   title     the heading (renders as <h2> by default; pass as="h1" for hero)
  *   subtitle? supporting line
  *   align: "center" (default) | "left"
@@ -32,7 +32,7 @@ export function SectionHeading({
       {eyebrow && (
         <span
           className={cn(
-            "inline-block mb-3 text-[13px] font-bold uppercase tracking-[0.18em]",
+            "inline-block mb-3 text-sm font-semibold",
             tone === "dark" ? "text-chalk-yellow" : "text-gold-deep"
           )}
         >

@@ -10,6 +10,8 @@ import { STUDIO_PAGES, type StudioPage } from "@/lib/studio";
 
 /**
  * EcosystemNavbar — route-based top navigation for all marketing pages.
+ * A slim switcher row on top (Chalkboard / Tuitions / Learning Studio) keeps
+ * the three sites one tap apart; the main bar below changes with the site.
  * Marketing links (Tuitions, Learning Studio, About, Contact) are grouped;
  * the OS "Login" is a quiet, visually-separated utility; "Book Free Demo"
  * is the single primary CTA. Used in: (marketing)/layout.tsx.
@@ -20,6 +22,13 @@ const LINKS = [
   { label: "Tuitions", href: "/tuitions" },
   { label: "Learning Studio", href: "/learning-studio" },
   { label: "About", href: "/about" },
+];
+
+// The three sites, always one tap apart: a slim switcher above the main bar.
+const SITES = [
+  { label: "Chalkboard", href: "/" },
+  { label: "Tuitions", href: "/tuitions" },
+  { label: "Learning Studio", href: "/learning-studio" },
 ];
 
 // On Studio pages the nav belongs to the Studio: its own pages, its own name,
@@ -52,6 +61,8 @@ export function EcosystemNavbar() {
     ? "/learning-studio/colleges#enquire"
     : "/learning-studio#enquire";
   const links: { label: string; href: string; exact?: boolean }[] = isStudio ? STUDIO_LINKS : LINKS;
+  // Which site the visitor is on: Tuitions, the Studio, or Chalkboard itself (home, about, contact).
+  const site = isStudio ? "/learning-studio" : pathname === "/tuitions" || pathname.startsWith("/tuitions/") ? "/tuitions" : "/";
 
   return (
     <>
@@ -62,6 +73,27 @@ export function EcosystemNavbar() {
             : "bg-board-deep/80 backdrop-blur-md md:bg-transparent"
         }`}
       >
+        {/* Site switcher: Chalkboard / Tuitions / Learning Studio */}
+        <nav aria-label="Chalkboard sites" className="border-b border-chalk/10 bg-board-black/60">
+          <ul className="max-w-7xl mx-auto px-4 sm:px-6 h-8 flex items-center gap-1">
+            {SITES.map((st) => {
+              const on = site === st.href;
+              return (
+                <li key={st.href}>
+                  <Link
+                    href={st.href}
+                    aria-current={on ? "page" : undefined}
+                    className={`inline-flex h-6 items-center rounded-full px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chalk-yellow ${
+                      on ? "bg-chalk-yellow text-board-deep" : "text-chalk/65 hover:bg-chalk/10 hover:text-chalk"
+                    }`}
+                  >
+                    {st.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           {/* Wordmark → home. The Studio gets the emblem alone with its own name
               typeset: the logo file carries a "Chalkboard Tuitions" wordmark. */}
@@ -110,7 +142,7 @@ export function EcosystemNavbar() {
             {isStudio && (
               <Link
                 href={studioEnquire}
-                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-chalk-dark transition duration-200 hover:scale-[1.02] hover:shadow-lg hover:shadow-chalk-yellow/30 active:scale-[0.98]"
+                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-chalk-dark transition duration-200 hover:scale-[1.02] hover:shadow-lg hover:shadow-chalk-yellow/30 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:scale-100"
                 style={{ background: "linear-gradient(135deg, var(--chalk-yellow) 0%, var(--gold) 100%)" }}
               >
                 Enquire
@@ -121,7 +153,7 @@ export function EcosystemNavbar() {
                 href={`https://wa.me/${WHATSAPP}?text=Hi! I'd like to book a free demo class at Chalkboard Tuitions.`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-chalk-dark transition duration-200 hover:scale-[1.02] hover:shadow-lg hover:shadow-chalk-yellow/30 active:scale-[0.98]"
+                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-chalk-dark transition duration-200 hover:scale-[1.02] hover:shadow-lg hover:shadow-chalk-yellow/30 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:scale-100"
                 style={{ background: "linear-gradient(135deg, var(--chalk-yellow) 0%, var(--gold) 100%)" }}
               >
                 Book Free Demo
@@ -143,7 +175,7 @@ export function EcosystemNavbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className={`fixed top-16 left-0 right-0 z-40 bg-board-deep/95 backdrop-blur-lg border-b border-chalk-yellow/10 shadow-2xl ${isStudio ? "lg:hidden" : "md:hidden"}`}
+            className={`fixed top-24 left-0 right-0 z-40 bg-board-deep/95 backdrop-blur-lg border-b border-chalk-yellow/10 shadow-2xl ${isStudio ? "lg:hidden" : "md:hidden"}`}
           >
             <nav className="flex flex-col p-4 gap-1">
               {links.map((l) => (

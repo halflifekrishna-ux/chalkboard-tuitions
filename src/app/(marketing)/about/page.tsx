@@ -51,7 +51,7 @@ export default function AboutPage() {
 
       <Section bg="white">
         <Container size="narrow">
-          <SectionHeading align="left" eyebrow="Our Philosophy" title="Learning is personal. So is trust." />
+          <SectionHeading align="left" title="Learning is personal. So is trust." />
           <div className="mt-6 space-y-4 text-gray-600 leading-relaxed">
             <p>
               Keep the room small enough that a teacher knows every child&rsquo;s name, pace and blind
@@ -68,17 +68,17 @@ export default function AboutPage() {
 
       <Section bg="white">
         <Container>
-          <SectionHeading eyebrow="The Handover" title="From Home Tuitions Bangalore to Chalkboard" subtitle="The same teachers. The same standard. A structure built to carry it further." />
+          <SectionHeading title="From Home Tuitions Bangalore to Chalkboard" subtitle="The same teachers. The same standard. A structure built to carry it further." />
           <div className="mt-8 max-w-2xl mx-auto space-y-4 text-gray-600 leading-relaxed">
             <p>
-              Chalkboard began there. I brought together the teachers she worked with, kept the way she
+              Chalkboard began there. We brought together the teachers she worked with, kept the way she
               taught, and built the structure she never had the time to build: proper records, honest
               tracking, parents who actually hear from us.
             </p>
             <p>
-              I spend my working life in learning and development. She is the reason I care about it at
-              all. So Chalkboard is not only a tuition centre: it is meant to hold every kind of
-              learning, for school children, for graduates, and for teams at work.
+              The people behind Chalkboard work in learning and development, and she is the reason we care
+              about it at all. So Chalkboard is not only a tuition centre: it holds every kind of
+              learning, for school children, for college students and for teams at work.
             </p>
           </div>
         </Container>
@@ -86,7 +86,7 @@ export default function AboutPage() {
 
       <Section bg="cream">
         <Container>
-          <SectionHeading eyebrow="The Ecosystem" title="Three pillars, one belief" subtitle="Everything Chalkboard builds serves the same goal: learning that actually works." />
+          <SectionHeading title="One way of teaching, in three places" subtitle="School tuitions, training for companies and colleges, and the system that runs it all." />
           <div className="mt-10 grid gap-5 sm:grid-cols-3">
             {pillars.map((p) => (
               <div key={p.name} className="rounded-2xl border border-gray-100 dark:border-chalk/10 bg-white dark:bg-board/20 p-6">
@@ -99,19 +99,10 @@ export default function AboutPage() {
         </Container>
       </Section>
 
-      <Section bg="white" size="sm">
-        <Container size="narrow">
-          <SectionHeading align="left" eyebrow="Our Future" title="Learning for every stage of life" />
-          <p className="mt-6 text-gray-600 dark:text-chalk/70 leading-relaxed">
-            School tuitions, college programmes and training for teams at work, taught the same way.
-          </p>
-        </Container>
-      </Section>
-
       <CTASection
         title="Come see the difference for yourself"
-        subtitle="Book a free assessment and meet the teachers who will work with your child."
-        primary={{ label: "Book a Free Assessment", href: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi! I'd like to book a free assessment at Chalkboard.")}`, external: true }}
+        subtitle="Book a free demo class and meet the teachers who will work with your child."
+        primary={{ label: "Book a free demo class", href: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi! I'd like to book a free demo class at Chalkboard.")}`, external: true }}
         secondary={{ label: "Explore Tuitions", href: "/tuitions" }}
       />
     </>

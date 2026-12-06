@@ -46,6 +46,8 @@
 
   html {
     scroll-behavior: smooth;
+    /* the fixed header (site switcher + main bar) is 96px tall: anchors land below it */
+    scroll-padding-top: 6.5rem;
   }
 
   body {

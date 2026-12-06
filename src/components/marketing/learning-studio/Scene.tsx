@@ -38,7 +38,7 @@ export function Scene({
       id={id}
       aria-labelledby={labelledBy}
       className={cn(
-        "relative isolate scroll-mt-16 overflow-clip py-24 sm:py-32",
+        "relative isolate scroll-mt-28 overflow-clip py-24 sm:py-32",
         tone === "dark" ? "bg-board text-chalk" : "bg-chalk text-ink",
         className
       )}

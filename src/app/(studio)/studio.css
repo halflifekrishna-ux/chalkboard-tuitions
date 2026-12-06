@@ -223,63 +223,66 @@
       animation-range: entry 0% cover 32%;
     }
 
-    /* The rule: a tall track with a pinned stage inside it. */
-    .ai-rule-track {
-      view-timeline-name: --rule;
-      height: 320svh;
-    }
-    .ai-rule-stage {
-      position: sticky;
-      top: 0;
-      height: 100svh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding-top: 4rem;
-    }
-    .ai-rule-progress {
-      display: flex;
-    }
-    .ai-rule-bar {
-      animation: ai-bar linear both;
-      animation-timeline: --rule;
-      animation-range: contain 0% contain 100%;
-    }
-    .ai-strike,
-    .ai-sweep-text,
-    .ai-card {
-      animation-timeline: --rule;
-      animation-range: contain 0% contain 100%;
-      animation-fill-mode: both;
-      animation-timing-function: linear;
-    }
-    .ai-strike {
-      animation-name: ai-strike;
-    }
-    .ai-sweep-text {
-      animation-name: ai-sweep;
-    }
-
-    /* Phone and tablet: one card at a time, each replacing the last. */
+    /* The rule. Phones and tablets: the three cards simply stack and each
+       plays its own beat (strike, highlight) as it scrolls through the screen,
+       so there is no tall pinned track leaving empty space. */
     @media (max-width: 1023px) {
-      .ai-rule-cards > li {
-        grid-area: 1 / 1;
-        align-self: center;
+      .ai-card {
+        animation: ai-card-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
       }
-      .ai-card-1 {
-        animation-name: ai-m1;
+      .ai-strike,
+      .ai-sweep-text {
+        animation-timeline: view();
+        animation-range: cover 25% cover 50%;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
       }
-      .ai-card-2 {
-        animation-name: ai-m2;
+      .ai-strike {
+        animation-name: ai-strike;
       }
-      .ai-card-3 {
-        animation-name: ai-m3;
+      .ai-sweep-text {
+        animation-name: ai-sweep;
       }
     }
-    /* Wide screens: all three side by side, lighting up in turn. */
+    /* Wide screens: a tall track with a pinned stage; all three side by
+       side, lighting up in turn as the track scrolls. */
     @media (min-width: 1024px) {
       .ai-rule-track {
+        view-timeline-name: --rule;
         height: 260svh;
+      }
+      .ai-rule-stage {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-top: 4rem;
+      }
+      .ai-rule-progress {
+        display: flex;
+      }
+      .ai-rule-bar {
+        animation: ai-bar linear both;
+        animation-timeline: --rule;
+        animation-range: contain 0% contain 100%;
+      }
+      .ai-strike,
+      .ai-sweep-text,
+      .ai-card {
+        animation-timeline: --rule;
+        animation-range: contain 0% contain 100%;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+      }
+      .ai-strike {
+        animation-name: ai-strike;
+      }
+      .ai-sweep-text {
+        animation-name: ai-sweep;
       }
       .ai-card-1 {
         animation-name: ai-d1;
@@ -359,18 +362,9 @@
   0%, 72% { background-size: 0% 2px; }
   92%, 100% { background-size: 100% 2px; }
 }
-@keyframes ai-m1 {
-  0%, 28% { opacity: 1; transform: none; }
-  36%, 100% { opacity: 0; transform: translateY(-48px) scale(0.95); }
-}
-@keyframes ai-m2 {
-  0%, 30% { opacity: 0; transform: translateY(64px) scale(0.97); }
-  38%, 60% { opacity: 1; transform: none; }
-  68%, 100% { opacity: 0; transform: translateY(-48px) scale(0.95); }
-}
-@keyframes ai-m3 {
-  0%, 62% { opacity: 0; transform: translateY(64px) scale(0.97); }
-  70%, 100% { opacity: 1; transform: none; }
+@keyframes ai-card-in {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
 }
 @keyframes ai-d1 {
   0%, 4% { transform: none; box-shadow: none; }
