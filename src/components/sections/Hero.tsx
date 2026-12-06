@@ -4,7 +4,9 @@ import { motion } from "framer-motion";
 import { ArrowRight, MapPin, MessageCircle, Star } from "lucide-react";
 import { AcernitySpotlight, Spotlight } from "@/components/ui/spotlight";
 // SplineScene renders its still poster on the server; the 3D runtime inside
-// it is lazy and starts only on the client, once the page is idle.
+// it starts on the client as soon as the hero mounts (eager), and the page
+// preloads the scene file.
+import { SPLINE_SCENE } from "@/lib/robot";
 import { SplineScene } from "@/components/ui/spline-scene";
 import { Ambient } from "@/components/ui/ambient";
 
@@ -14,7 +16,6 @@ const WHATSAPP = "917411446381";
 // ── Replace this URL with your own Spline scene ────────────────────────────
 // Browse free scenes at: https://app.spline.design/community
 // This scene is a stylised interactive 3D robot — great as a "study buddy"
-const SPLINE_SCENE = "https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 36 },
@@ -209,7 +210,8 @@ export function Hero() {
             <SplineScene
               scene={SPLINE_SCENE}
               poster="/tuitions/robot-poster.webp"
-              revealDelay={3000}
+              revealDelay={4500}
+              eager
               className="w-full h-full"
             />
           </div>

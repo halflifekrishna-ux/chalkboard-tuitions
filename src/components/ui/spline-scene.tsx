@@ -13,9 +13,41 @@ interface SplineSceneProps {
   /** Load the live 3D scene only at or above this viewport width (px); below
    *  it the poster is all there is, so phones never download the runtime. */
   liveMinWidth?: number;
-  /** Keep the poster up this long (ms) after the scene loads, so a scene that
-   *  opens with its own camera intro is revealed only once it has settled. */
+  /** The longest the poster stays up (ms) after the scene loads while its
+   *  opening camera move plays; it is revealed sooner once the camera settles. */
   revealDelay?: number;
+  /** Start the 3D download as soon as the component mounts instead of waiting
+   *  for the page to finish loading and go idle. For a hero, where the scene
+   *  is the first thing people see and touch. */
+  eager?: boolean;
+}
+
+/**
+ * The robot scene opens with its camera close on the head and pulling back
+ * (about 3 s). Keep the still up until that move has finished: watch the
+ * camera each frame and reveal once it has moved and then held still for a
+ * few frames, or after `maxWait` ms, whichever comes first. The camera is a
+ * runtime internal, so if it is missing this is just the plain `maxWait` timer.
+ */
+function revealWhenSettled(app: unknown, maxWait: number, reveal: () => void) {
+  const camera = () => (app as { _camera?: { position?: { z: number } } })._camera?.position;
+  const t0 = performance.now();
+  let last: number | null = null;
+  let moved = false;
+  let still = 0;
+  const tick = () => {
+    const z = camera()?.z;
+    if (z !== undefined) {
+      if (last !== null && Math.abs(z - last) > 0.3) {
+        moved = true;
+        still = 0;
+      } else if (moved) still++;
+      last = z;
+    }
+    if ((moved && still >= 8) || performance.now() - t0 >= maxWait) reveal();
+    else requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
 }
 
 /**
@@ -23,7 +55,7 @@ interface SplineSceneProps {
  * paint, so there is never a loading screen: the live 3D scene loads behind it
  * and cross-fades in once it is ready.
  */
-function Poster({ src, hidden }: { src: string; hidden: boolean }) {
+function Poster({ src, hidden, nudge }: { src: string; hidden: boolean; nudge: number }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -32,7 +64,9 @@ function Poster({ src, hidden }: { src: string; hidden: boolean }) {
       aria-hidden
       fetchPriority="high"
       decoding="async"
-      className={`pointer-events-none absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ${hidden ? "opacity-0" : "opacity-100"}`}
+      // key restarts the bounce on every tap made before the 3D is ready
+      key={nudge}
+      className={`pointer-events-none absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ${nudge ? "robot-nudge" : ""} ${hidden ? "opacity-0" : "opacity-100"}`}
     />
   );
 }
@@ -77,14 +111,23 @@ function TapHint() {
  * appear once the scene has actually loaded — inviting someone to drag a blank
  * panel is worse than saying nothing. It fades out on first interaction.
  */
-export function SplineScene({ scene, className, poster, liveMinWidth = 0, revealDelay = 0 }: SplineSceneProps) {
+export function SplineScene({ scene, className, poster, liveMinWidth = 0, revealDelay = 0, eager = false }: SplineSceneProps) {
   const [loaded, setLoaded] = useState(false);
   const [touched, setTouched] = useState(false);
-  // The 3D runtime is large. Start it only once the page has finished loading
-  // and the browser is idle, so the text and buttons are usable first.
+  // Taps that land before the live scene is ready: the still bounces, so the
+  // robot still answers the touch, and the hint stays up for the live one.
+  const [nudge, setNudge] = useState(0);
+  // The 3D runtime is large. By default start it only once the page has
+  // finished loading and the browser is idle; `eager` starts it on mount.
   const [start, setStart] = useState(false);
   useEffect(() => {
     if (liveMinWidth && !window.matchMedia(`(min-width: ${liveMinWidth}px)`).matches) return;
+    if (eager) {
+      // Fetch the 3D runtime now, in parallel with the scene file the page preloads.
+      void import("@splinetool/react-spline");
+      setStart(true);
+      return;
+    }
     const go = () => {
       const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
       if (ric) ric(() => setStart(true), { timeout: 2500 });
@@ -93,16 +136,16 @@ export function SplineScene({ scene, className, poster, liveMinWidth = 0, reveal
     if (document.readyState === "complete") go();
     else window.addEventListener("load", go, { once: true });
     return () => window.removeEventListener("load", go);
-  }, [liveMinWidth]);
+  }, [liveMinWidth, eager]);
 
   return (
     <ErrorBoundary label="SplineScene" fallback={<SceneFallback />}>
-      <div className="relative h-full w-full" onPointerDown={() => setTouched(true)}>
-        {poster && <Poster src={poster} hidden={loaded} />}
+      <div className="relative h-full w-full" onPointerDown={() => (loaded ? setTouched(true) : setNudge((n) => n + 1))}>
+        {poster && <Poster src={poster} hidden={loaded} nudge={nudge} />}
         {start && (
           <div className={`h-full w-full transition-opacity duration-700 ${loaded ? "opacity-100" : "opacity-0"}`}>
             <Suspense fallback={null}>
-              <Spline scene={scene} className={className} onLoad={() => window.setTimeout(() => setLoaded(true), revealDelay)} />
+              <Spline scene={scene} className={className} onLoad={(app) => revealWhenSettled(app, revealDelay, () => setLoaded(true))} />
             </Suspense>
           </div>
         )}
@@ -110,18 +153,29 @@ export function SplineScene({ scene, className, poster, liveMinWidth = 0, reveal
         {/* Two quiet prompts either side of the model, where a thumb already
             rests, plus the drag hint underneath. All three disappear the moment
             anyone touches the scene, so they nudge once and never nag. */}
-        {loaded && !touched && (
+        {!touched && (
           <>
-            <span className="pointer-events-none absolute left-6 top-1/2 hidden -translate-y-1/2 lg:block" aria-hidden>
-              <TapHint />
-            </span>
-            <span className="pointer-events-none absolute right-6 top-[58%] hidden -translate-y-1/2 lg:block" aria-hidden>
-              <TapHint />
-            </span>
+            {/* Laptops: the two pulsing rings, once the live scene is up */}
+            {loaded && (
+              <>
+                <span className="pointer-events-none absolute left-6 top-1/2 hidden -translate-y-1/2 lg:block" aria-hidden>
+                  <TapHint />
+                </span>
+                <span className="pointer-events-none absolute right-6 top-[58%] hidden -translate-y-1/2 lg:block" aria-hidden>
+                  <TapHint />
+                </span>
+              </>
+            )}
+            {/* The pill: on phones from the first paint (people decide in a
+                second whether to stop), on laptops once the scene is live. */}
             <span
-              className="pointer-events-none absolute bottom-[17%] left-[37%] -translate-x-1/2 whitespace-nowrap rounded-full border border-chalk-yellow/30 bg-board-deep/80 px-3 py-1.5 font-sans text-xs text-chalk/80 backdrop-blur-sm lg:bottom-3 lg:left-1/2"
+              className={`pointer-events-none absolute bottom-[17%] left-[37%] -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-chalk-yellow/60 bg-board-deep/90 px-3.5 py-2 font-sans text-[13px] font-semibold text-chalk-yellow shadow-lg backdrop-blur-sm lg:bottom-3 lg:left-1/2 lg:text-xs lg:font-normal lg:text-chalk/80 ${loaded ? "flex" : "flex lg:hidden"}`}
               aria-hidden
             >
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inset-0 rounded-full bg-chalk-yellow motion-safe:animate-ping" />
+                <span className="relative h-2 w-2 rounded-full bg-chalk-yellow" />
+              </span>
               <span className="lg:hidden">Tap or drag the robot</span>
               <span className="hidden lg:inline">Drag to explore</span>
             </span>
