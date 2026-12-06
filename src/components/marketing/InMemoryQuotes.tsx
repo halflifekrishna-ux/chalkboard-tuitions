@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { Ambient } from "@/components/ui/ambient";
 
 /**
  * Two parents, years apart, describing the thing her section just described.
@@ -29,7 +30,8 @@ const QUOTES = [
 
 export function InMemoryQuotes() {
   return (
-    <section className="relative bg-board-deep pb-24 text-chalk sm:pb-28">
+    <section className="relative isolate bg-board-deep pb-24 text-chalk sm:pb-28 overflow-clip">
+      <Ambient tone="dark" variant={2} />
       <div className="mx-auto max-w-2xl px-5 sm:px-6">
         <div className="h-px w-full bg-chalk/10" />
 

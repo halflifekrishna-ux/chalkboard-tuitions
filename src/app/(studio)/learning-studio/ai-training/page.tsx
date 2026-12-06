@@ -7,6 +7,7 @@ import { PromptLessonLazy } from "@/components/marketing/learning-studio/PromptL
 import { HeroDemo, NeuralField, WordReveal, RuleSequence, type RuleCard } from "@/components/marketing/learning-studio/AiMotion";
 import { StudioFaq, type Faq } from "@/components/marketing/learning-studio/StudioFaq";
 import { StudioEnquire } from "@/components/marketing/learning-studio/StudioParts";
+import { Ambient } from "@/components/ui/ambient";
 
 /*
  * /learning-studio/ai-training: the Studio's flagship page.
@@ -141,7 +142,8 @@ export default function AiTrainingPage() {
       </noscript>
 
       {/* ── Hero ── */}
-      <section className="relative flex min-h-[88svh] items-center overflow-hidden bg-board pb-20 pt-28 text-chalk sm:pt-32">
+      <section className="relative isolate flex min-h-[88svh] items-center overflow-hidden bg-board pb-20 pt-28 text-chalk sm:pt-32">
+        <Ambient tone="dark" variant={1} />
         <div aria-hidden className="grid-dots pointer-events-none" />
         <div
           aria-hidden
@@ -221,7 +223,7 @@ export default function AiTrainingPage() {
       </Scene>
 
       {/* ── What we teach ── */}
-      <Scene tone="cream" labelledBy="curriculum">
+      <Scene ambient={1} tone="cream" labelledBy="curriculum">
         <Inner>
           <Kicker tone="cream">What we teach</Kicker>
           <h2 id="curriculum" className="sx-focus mt-8 max-w-3xl font-playfair text-[clamp(2.2rem,6vw,4rem)] font-bold leading-[1.06] tracking-tight">
@@ -238,7 +240,7 @@ export default function AiTrainingPage() {
       </Scene>
 
       {/* ── Try it ── */}
-      <Scene tone="dark" id="try" labelledBy="try-heading">
+      <Scene ambient={2} tone="dark" id="try" labelledBy="try-heading">
         <Inner className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
           <div className="lg:col-span-5">
             <Kicker tone="dark">Try it</Kicker>
@@ -275,7 +277,7 @@ export default function AiTrainingPage() {
       </Scene>
 
       {/* ── Already in a classroom ── */}
-      <Scene tone="dark" labelledBy="proof">
+      <Scene ambient={1} tone="dark" labelledBy="proof">
         <Inner>
           <Kicker tone="dark">Already in a classroom</Kicker>
           <h2 id="proof" className="sr-only">

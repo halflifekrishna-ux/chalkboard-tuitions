@@ -8,6 +8,7 @@ import { CourseBuildLazy } from "@/components/marketing/learning-studio/CourseBu
 import { CourseBuildStatic } from "@/components/marketing/learning-studio/CourseBuildStatic";
 import { StudioFaq, type Faq } from "@/components/marketing/learning-studio/StudioFaq";
 import { StudioEnquire } from "@/components/marketing/learning-studio/StudioParts";
+import { Ambient } from "@/components/ui/ambient";
 
 /*
  * /learning-studio/custom-courses: courses built from a client's own material.
@@ -126,7 +127,8 @@ export default function CustomCoursesPage() {
       </noscript>
 
       {/* ── Hero ── */}
-      <section className="relative flex min-h-[88svh] items-center overflow-hidden bg-board pb-20 pt-28 text-chalk sm:pt-32">
+      <section className="relative isolate flex min-h-[88svh] items-center overflow-hidden bg-board pb-20 pt-28 text-chalk sm:pt-32">
+        <Ambient tone="dark" variant={1} />
         <div aria-hidden className="grid-dots pointer-events-none" />
         <div
           aria-hidden
@@ -176,7 +178,7 @@ export default function CustomCoursesPage() {
       </CourseBuildLazy>
 
       {/* ── Formats ── */}
-      <Scene tone="cream" labelledBy="formats">
+      <Scene ambient={1} tone="cream" labelledBy="formats">
         <Inner>
           <Kicker tone="cream">What we build</Kicker>
           <h2 id="formats" className="sx-focus mt-8 max-w-3xl font-playfair text-[clamp(2.2rem,6vw,4rem)] font-bold leading-[1.06] tracking-tight">
@@ -191,7 +193,7 @@ export default function CustomCoursesPage() {
       </Scene>
 
       {/* ── Tools ── */}
-      <Scene tone="dark" labelledBy="tools">
+      <Scene ambient={2} tone="dark" labelledBy="tools">
         <Inner>
           <Kicker tone="dark">Tools and standards</Kicker>
           <h2 id="tools" className="sx-focus mt-8 max-w-4xl font-playfair text-[clamp(2.2rem,6vw,4rem)] font-bold leading-[1.06] tracking-tight">
@@ -230,7 +232,7 @@ export default function CustomCoursesPage() {
       </Scene>
 
       {/* ── Who builds it ── */}
-      <Scene tone="dark" labelledBy="team">
+      <Scene ambient={1} tone="dark" labelledBy="team">
         <Inner>
           <Kicker tone="dark">Who builds it</Kicker>
           <Statement id="team" className="mt-8">

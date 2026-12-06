@@ -9,6 +9,7 @@ import { CONTACT_EMAIL } from "@/lib/contact";
 import { SITE_URL, OG_IMAGES } from "@/lib/site";
 import { RATING } from "@/lib/reviews";
 import { ENROLMENTS, FIRST_YEAR } from "@/lib/portfolio";
+import { Ambient } from "@/components/ui/ambient";
 
 // The homepage's display face. Loaded here so only the homepage pays for it.
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
@@ -192,10 +193,8 @@ export default function HomePage() {
       </section>
 
       {/* ── Pathways ── */}
-      <section className="relative py-16 sm:py-24">
-        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-          <span className="aurora aurora-e" />
-        </div>
+      <section className="relative isolate overflow-clip py-16 sm:py-24">
+        <Ambient tone="dark" variant={1} />
         <Container className="relative z-10">
           <h2 className="pan-in-left mb-10 max-w-3xl font-display text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[1] tracking-[-0.03em]">
             What brings <span className="outline-text">you</span> here?
@@ -205,26 +204,25 @@ export default function HomePage() {
       </section>
 
       {/* ── About: the story and three real facts, over a giant sliding wordmark ── */}
-      <section className="relative overflow-hidden pb-28 pt-16 sm:pt-24" style={{ backgroundImage: "linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--board-deep) 70%, transparent) 100%)" }}>
-        <p aria-hidden className="wordmark-slide outline-text-big pointer-events-none absolute left-0 top-6 whitespace-nowrap font-display font-extrabold leading-none tracking-[-0.05em] text-[clamp(6rem,22vw,20rem)]">
+      <section className="relative isolate overflow-hidden pb-28 pt-16 sm:pt-24" style={{ backgroundImage: "linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--board-deep) 70%, transparent) 100%)" }}>
+        <Ambient tone="dark" variant={2} />
+        <p aria-hidden className="wordmark-slide outline-text-big pointer-events-none absolute left-0 hidden md:block top-6 whitespace-nowrap font-display font-extrabold leading-none tracking-[-0.05em] text-[clamp(6rem,22vw,20rem)]">
           Chalkboard Chalkboard
         </p>
         <Container className="relative z-10">
-          <div className="grid gap-8 pt-24 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-14 sm:pt-36">
+          <div className="grid gap-8 pt-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-14 md:pt-36">
             <h2 className="pan-in-left font-display text-4xl font-extrabold leading-[1] tracking-[-0.03em] sm:text-6xl">
               About <span className="hero-gradient-text">Chalkboard</span>
             </h2>
             <div className="pan-in-slow min-w-0">
               <p className="max-w-2xl text-lg leading-relaxed text-chalk/80 sm:text-xl">
-                Chalkboard is a learning company based in Bengaluru.{" "}
-                <Link href="/tuitions" className={aboutLink}>Chalkboard Tuitions</Link> teaches Grades 1 to 10 for
-                CBSE, ICSE and Karnataka State Board in Kammanahalli, close to Kalyan Nagar, HRBR Layout and
-                Hennur. It grew out of Home Tuitions Bangalore, which has taught since 2018.{" "}
+                Chalkboard is a Bengaluru learning company.{" "}
+                <Link href="/tuitions" className={aboutLink}>Chalkboard Tuitions</Link> teaches Grades 1 to 10 in
+                Kammanahalli, near Kalyan Nagar and HRBR Layout.{" "}
                 <Link href="/learning-studio" className={aboutLink}>Chalkboard Learning Studio</Link> builds{" "}
                 <Link href="/learning-studio/companies" className={aboutLink}>corporate training and eLearning</Link> for
-                companies in India and for international teams, and runs{" "}
-                <Link href="/learning-studio/colleges" className={aboutLink}>placement and industry programmes</Link> for
-                colleges.
+                Indian and international teams, and{" "}
+                <Link href="/learning-studio/colleges" className={aboutLink}>placement programmes</Link> for colleges.
               </p>
               <Link
                 href="/about"

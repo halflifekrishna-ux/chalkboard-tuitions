@@ -373,6 +373,14 @@ section { @apply scroll-mt-20; }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
+    /* Phones and tablets: every section rises in a short way, straight up, so nothing
+       is ever pushed past the screen edge, and the hero stays put while you scroll
+       (on a phone the hero leaves the screen at once, so parting it read as a blink). */
+    .pan-in, .pan-in-left, .pan-in-slow, .pan-from-left, .pan-from-below, .pan-from-right {
+      animation: panUpSoft linear both; animation-timeline: view(); animation-range: entry 0% cover 25%;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
     /* Hero layers part at different speeds as each one leaves the top of the screen.
        Each runs on its own view() timeline: measured as smooth as the old page, where one
        page-wide scroll timeline for all of them cost a frame in two. */
@@ -394,6 +402,7 @@ section { @apply scroll-mt-20; }
   }
 }
 
+@keyframes panUpSoft { from { transform: translateY(32px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes auroraA { to { transform: translate(12%, 10%) scale(1.15); } }
 @keyframes auroraB { to { transform: translate(-14%, 12%) scale(0.9); } }
 @keyframes gridRoll { to { transform: rotateX(62deg) translateY(64px); } }
@@ -417,3 +426,61 @@ section { @apply scroll-mt-20; }
 @keyframes fromBelow { from { transform: translateY(140px) scale(0.85); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes fromRight { from { transform: translate(120px, 40px) rotate(8deg); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes wordmarkSlide { from { transform: translateX(5%); } to { transform: translateX(-35%); } }
+
+/* ── Ambient: slow looping light behind sections (components/ui/ambient.tsx) ──
+   Two soft glows drift on 30 to 40 s loops over a faint chalk ruling. Plain
+   radial gradients moved by transform only, so they run on the compositor. */
+.amb-orb { position: absolute; width: 70vmax; height: 70vmax; border-radius: 9999px; }
+.amb-dark .amb-orb-1 { background: radial-gradient(closest-side, color-mix(in srgb, var(--chalk-yellow) 13%, transparent), transparent 70%); }
+.amb-dark .amb-orb-2 { background: radial-gradient(closest-side, color-mix(in srgb, var(--signal-green) 26%, transparent), transparent 70%); }
+.amb-light .amb-orb-1 { background: radial-gradient(closest-side, color-mix(in srgb, var(--gold) 16%, transparent), transparent 70%); }
+.amb-light .amb-orb-2 { background: radial-gradient(closest-side, color-mix(in srgb, var(--signal-green) 10%, transparent), transparent 70%); }
+.amb-v0 .amb-orb-1 { left: -25vmax; top: -30vmax; }  .amb-v0 .amb-orb-2 { right: -30vmax; bottom: -35vmax; }
+.amb-v1 .amb-orb-1 { right: -25vmax; top: -25vmax; } .amb-v1 .amb-orb-2 { left: -30vmax; bottom: -30vmax; }
+.amb-v2 .amb-orb-1 { left: 20%; top: -40vmax; }      .amb-v2 .amb-orb-2 { left: -20vmax; bottom: -40vmax; }
+.amb-lines { position: absolute; inset: -40px 0 0 0; background-image: repeating-linear-gradient(0deg, transparent 0 39px, color-mix(in srgb, var(--chalk) 3.5%, transparent) 39px 40px); }
+.amb-light .amb-lines { background-image: repeating-linear-gradient(0deg, transparent 0 39px, color-mix(in srgb, var(--ink) 4%, transparent) 39px 40px); }
+@media (prefers-reduced-motion: no-preference) {
+  .amb-orb-1 { animation: ambDriftA 34s ease-in-out infinite alternate; }
+  .amb-orb-2 { animation: ambDriftB 41s ease-in-out infinite alternate; }
+  .amb-lines { animation: ambLines 18s linear infinite; }
+}
+@keyframes ambDriftA { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(18vmax, 12vmax) scale(1.15); } 100% { transform: translate(6vmax, 22vmax) scale(0.95); } }
+@keyframes ambDriftB { 0% { transform: translate(0, 0) scale(1.05); } 50% { transform: translate(-20vmax, -10vmax) scale(0.9); } 100% { transform: translate(-8vmax, -20vmax) scale(1.12); } }
+@keyframes ambLines { to { transform: translateY(40px); } }
+
+/* /tuitions robot: on phones the still stands behind the hero text and breathes
+   slowly, so the hero is never static even without the 3D scene. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 1023px) {
+  .robot-float { animation: robotFloat 6s ease-in-out infinite alternate; }
+}
+@keyframes robotFloat { from { transform: translateY(0); } to { transform: translateY(-14px); } }
+/* The robot's legs run off the bottom of its canvas: fade them out instead of a cut. */
+.robot-fade img, .robot-fade canvas { -webkit-mask-image: linear-gradient(to bottom, var(--black) 72%, transparent 98%); mask-image: linear-gradient(to bottom, var(--black) 72%, transparent 98%); }
+
+/* /tuitions robot on phones: it sits behind the text, so the text column lets
+   touches through to it, except on links and buttons. */
+@media (max-width: 1023px) {
+  .hero-copy { pointer-events: none; }
+  .hero-copy a, .hero-copy button { pointer-events: auto; }
+}
+/* Let a vertical swipe on the robot scroll the page; sideways drags turn it. */
+.spline-touch canvas { touch-action: pan-y !important; }
+/* Phones: the robot stands at full strength, only softened on the edge that
+   sits under the words; a shadow behind the hero text keeps it readable. */
+@media (max-width: 1023px) {
+  .robot-fade img, .robot-fade canvas {
+    -webkit-mask-image: linear-gradient(to bottom, var(--black) 72%, transparent 98%), linear-gradient(to right, color-mix(in srgb, var(--black) 55%, transparent) 0%, var(--black) 40%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to bottom, var(--black) 72%, transparent 98%), linear-gradient(to right, color-mix(in srgb, var(--black) 55%, transparent) 0%, var(--black) 40%);
+    mask-composite: intersect;
+  }
+  /* drop-shadow, not text-shadow: the gold gradient line is clipped text and a
+     text-shadow would show through it */
+  .hero-copy h1, .hero-copy p { filter: drop-shadow(0 1px 1px var(--board-black)) drop-shadow(0 2px 10px var(--board-deep)); }
+}
+/* A tap on the still robot before the 3D is ready: a small bounce, so it answers. */
+@media (prefers-reduced-motion: no-preference) {
+  .robot-nudge { animation: robotNudge 0.55s cubic-bezier(.3,1.6,.5,1); }
+}
+@keyframes robotNudge { 0% { transform: scale(1) rotate(0); } 35% { transform: scale(1.06) rotate(-3deg); } 70% { transform: scale(0.98) rotate(2deg); } 100% { transform: scale(1) rotate(0); } }

@@ -6,6 +6,7 @@ import { Scene, Inner, Kicker, Statement, Steps, TrackCard } from "@/components/
 import { StatBand } from "@/components/marketing/learning-studio/Portfolio";
 import { StudioFaq, type Faq } from "@/components/marketing/learning-studio/StudioFaq";
 import { StudioEnquire } from "@/components/marketing/learning-studio/StudioParts";
+import { Ambient } from "@/components/ui/ambient";
 
 /*
  * /learning-studio/companies: the door for an L&D lead, a team manager or a
@@ -133,7 +134,8 @@ export default function CompaniesPage() {
         <style>{`.reveal{opacity:1 !important;transform:none !important}`}</style>
       </noscript>
 
-      <section className="relative flex min-h-[88svh] items-center overflow-hidden bg-board pb-20 pt-28 text-chalk sm:pt-32">
+      <section className="relative isolate flex min-h-[88svh] items-center overflow-hidden bg-board pb-20 pt-28 text-chalk sm:pt-32">
+        <Ambient tone="dark" variant={1} />
         <div aria-hidden className="grid-dots pointer-events-none" />
         <div
           aria-hidden
@@ -177,7 +179,7 @@ export default function CompaniesPage() {
         </Inner>
       </Scene>
 
-      <Scene tone="dark" labelledBy="how">
+      <Scene ambient={1} tone="dark" labelledBy="how">
         <Inner>
           <Kicker tone="dark">How we work</Kicker>
           <Statement id="how" className="mt-8">
@@ -189,7 +191,7 @@ export default function CompaniesPage() {
         </Inner>
       </Scene>
 
-      <Scene tone="cream" labelledBy="record">
+      <Scene ambient={2} tone="cream" labelledBy="record">
         <Inner>
           <Kicker tone="cream">Our record</Kicker>
           <h2 id="record" className="sx-focus mt-8 max-w-3xl font-playfair text-[clamp(2.2rem,6vw,4rem)] font-bold leading-[1.06] tracking-tight">

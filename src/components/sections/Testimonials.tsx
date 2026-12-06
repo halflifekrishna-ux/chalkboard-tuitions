@@ -2,52 +2,69 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { StaggerTestimonials } from "@/components/ui/stagger-testimonials";
+import { RATING, REVIEWS_URL } from "@/lib/reviews";
+import { Ambient } from "@/components/ui/ambient";
 
+/* Verbatim Google reviews of Home Tuitions Bangalore, the tuition business
+   Chalkboard grew out of (read 6 Dec 2026). Never reword a quote; "..." marks
+   where one was cut short. The highlight is the reviewer's own words. The
+   three quotes in LegacyProof (REVIEW_QUOTES) are not repeated here. */
 const testimonials = [
   {
     id: 1,
-    name: "Priya Krishnamurthy",
-    role: "Parent — Grade 9 CBSE",
-    quote:
-      "My daughter's marks went from 58% to 84% in one term. The small batch makes all the difference — her teacher actually knows her name and her weaknesses.",
+    name: "ranji jaan",
+    role: "Parent, Google review",
+    quote: "Best service given to my daughter happy to say she has scored well in her exams.. Thankyou for your service.. would like to continue",
     stars: 5,
-    highlight: "58% → 84%",
+    highlight: "Scored well in her exams",
   },
   {
     id: 2,
-    name: "Rajan Sharma",
-    role: "Parent — Grade 10 ICSE",
-    quote:
-      "My son was terrified of Maths before joining Chalkboard. Three months in and he's scoring consistently above 90. The daily classes and workbooks are unlike anything we've tried.",
+    name: "Radha Raj",
+    role: "Parent, Google review",
+    quote: "Good team of teachers are there . When i booked for my son 7th grade the tutor was good in understanding the student well and gave training on his weakness.",
     stars: 5,
-    highlight: "90+ in Maths",
+    highlight: "Worked on his weakness",
   },
   {
     id: 3,
-    name: "Anitha Reddy",
-    role: "Parent — Grade 6 State Board",
-    quote:
-      "The WhatsApp updates are genuinely useful — I know exactly what they covered, what homework was given, and when the next test is. It feels like a real partnership.",
+    name: "Bhav. Bbavani",
+    role: "Parent, Google review",
+    quote: "Good home tuition got very good result for my son would like to extend your services...",
     stars: 5,
-    highlight: "Always in the loop",
+    highlight: "Very good result",
   },
   {
     id: 4,
-    name: "Deepak Nair",
-    role: "Parent — Grade 8 CBSE",
-    quote:
-      "We switched from a big coaching centre where my son was just a face in the crowd. Here the teacher calls him out by name mid-class and pushes him. That attention is priceless.",
+    name: "Shalan Kingston",
+    role: "Google review",
+    quote: "The facility is really good and they give students proper classes and inspire them to study hard .Proper time is utilized and useful for students.",
     stars: 5,
-    highlight: "Real attention",
+    highlight: "Inspire them to study",
   },
   {
     id: 5,
-    name: "Suma Venkatesh",
-    role: "Parent — Grade 4 KSEEB",
-    quote:
-      "The branded workbooks alone are worth it — structured, clean, and the teacher follows them in class so my daughter's notes actually match what's taught. No chaos.",
+    name: "Chandana Raj",
+    role: "Google review",
+    quote: "Excellent Coaching well trained mentors highly recommend for children",
     stars: 5,
-    highlight: "Structured learning",
+    highlight: "Highly recommend",
+  },
+  {
+    id: 6,
+    name: "Pavan Kumar",
+    role: "Google review",
+    quote: "It's good tuition center for students, it's good nature surrounded by, staffs are very supportive and so humbled, All the best for the team",
+    stars: 5,
+    highlight: "Very supportive",
+  },
+  {
+    id: 7,
+    name: "HIMA BINDU K SAI",
+    role: "Google review",
+    quote: "Very happy with the tutor service, they give a extraordinary services, excellent coaching.",
+    stars: 5,
+    highlight: "Excellent coaching",
   },
 ];
 
@@ -56,7 +73,8 @@ export function Testimonials() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="testimonials" className="py-24 chalk-bg relative overflow-hidden">
+    <section id="testimonials" className="py-24 isolate chalk-bg relative overflow-hidden">
+      <Ambient tone="dark" variant={1} />
       {/* Background accent */}
       <div
         className="absolute inset-0 opacity-30 pointer-events-none"
@@ -69,14 +87,13 @@ export function Testimonials() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
         <div className="text-center mb-14">
           <span className="inline-block text-xs font-semibold text-chalk-yellow bg-chalk-yellow/10 px-3 py-1 rounded-full mb-4">
-            Parent Stories
+            From Google
           </span>
           <h2 className="font-playfair text-4xl sm:text-5xl font-bold text-chalk mb-4">
-            Results that speak for themselves.
+            What parents wrote on Google.
           </h2>
           <p className="text-chalk/60 text-lg max-w-xl mx-auto">
-            Don&apos;t take our word for it. Here&apos;s what Kammanahalli &amp; Kalyan Nagar
-            parents are saying.
+            {RATING.value} stars from {RATING.count} reviews, written over eight years of teaching.
           </p>
         </div>
 
@@ -91,7 +108,7 @@ export function Testimonials() {
           <div className="space-y-8">
             <div className="grid grid-cols-2 gap-5">
               {[
-                { value: "5★", label: "Average rating from parents", sub: "Based on parent feedback" },
+                { value: `${RATING.value}★`, label: "Google rating from parents", sub: `${RATING.count} reviews, as Home Tuitions Bangalore` },
                 { value: "8", label: "Max students per batch", sub: "No child left behind" },
                 { value: "3 boards", label: "CBSE · ICSE · State Board", sub: "Every syllabus covered" },
                 { value: "5×/week", label: "Daily structured classes", sub: "Compound learning wins" },
@@ -108,9 +125,14 @@ export function Testimonials() {
               ))}
             </div>
 
-            <p className="text-chalk/60 text-sm">
-              Results are real. We&apos;ll never fabricate a testimonial; we earn them.
-            </p>
+            <a
+              href={REVIEWS_URL}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex rounded-full border border-chalk-yellow/40 px-4 py-2 text-sm font-semibold text-chalk-yellow transition-colors hover:bg-chalk-yellow/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chalk-yellow"
+            >
+              Read all {RATING.count} reviews on Google
+            </a>
           </div>
 
           {/* Right: stagger carousel */}

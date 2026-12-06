@@ -23,6 +23,7 @@ import { CONTACT_EMAIL, CONTACT_TOPICS, type ContactTopic } from "@/lib/contact"
 import { CENTRE, CENTRE_ADDRESS } from "@/lib/tuitions-location";
 import { TuitionsDemoForm } from "@/components/sections/TuitionsDemoForm";
 import { StudioEnquiryForm } from "@/components/marketing/learning-studio/StudioEnquiryForm";
+import { Ambient } from "@/components/ui/ambient";
 
 /**
  * ContactRouter — the single front door for all of Chalkboard. A frosted
@@ -96,6 +97,7 @@ export function ContactRouter({ initial }: { initial: ContactTopic | null }) {
 
   return (
     <section className="relative isolate min-h-[100svh] overflow-hidden bg-board-deep pb-20 pt-28 text-chalk sm:pt-32">
+      <Ambient tone="dark" variant={0} />
       {/* The room behind the glass: slow gold and green light over chalk lines. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="grid-dots absolute inset-0" />

@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { Ambient } from "@/components/ui/ambient";
 
 /**
  * Hero — reusable, prop-driven hero band (server component, no client JS).
@@ -39,12 +40,13 @@ export function Hero({
 }) {
   return (
     <section
-      className="relative overflow-hidden bg-board-deep text-chalk pt-28 pb-16 sm:pt-36 sm:pb-24"
+      className="relative isolate overflow-hidden bg-board-deep text-chalk pt-28 pb-16 sm:pt-36 sm:pb-24"
       style={{
         backgroundImage:
           "radial-gradient(ellipse 80% 50% at 50% -10%, rgba(244,196,48,0.10), transparent 70%), repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(255,255,255,0.02) 27px, rgba(255,255,255,0.02) 28px)",
       }}
     >
+      <Ambient tone="dark" variant={0} />
       <Container className="relative z-10">
         <div className="max-w-3xl">
           {eyebrow && (

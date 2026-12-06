@@ -3,12 +3,13 @@ import { useRef, useState, MouseEvent } from "react";
 import { motion, useInView } from "framer-motion";
 import { Users, Calendar, BookOpen, BarChart2, MessageSquare, Award, CheckCircle } from "lucide-react";
 import { Spotlight } from "@/components/ui/spotlight";
+import { Ambient } from "@/components/ui/ambient";
 
 const features = [
   {
     icon: Users,
     title: "Max 8 Students Per Batch",
-    description: "Every child gets individual attention. No one sits at the back with unasked doubts. Small is our superpower.",
+    description: "Nobody sits at the back with an unasked doubt.",
     gradient: "from-board/80 to-board-deep/90",
     iconColor: "text-chalk-yellow",
     iconBg: "bg-chalk-yellow/10",
@@ -16,7 +17,7 @@ const features = [
   {
     icon: Calendar,
     title: "5 Days a Week",
-    description: "Daily structured classes build consistency. Compound learning beats once-a-week cramming every time.",
+    description: "Monday to Friday, 4 to 8 PM. Steady beats cramming.",
     gradient: "from-board/80 to-board-light/50",
     iconColor: "text-chalk-yellow",
     iconBg: "bg-chalk-yellow/10",
@@ -24,7 +25,7 @@ const features = [
   {
     icon: BookOpen,
     title: "CBSE · ICSE · State Board",
-    description: "All three major boards covered. Every lesson maps to your board's exam pattern — no guesswork.",
+    description: "Every lesson follows your board's exam pattern.",
     gradient: "from-board-deep/90 to-board/80",
     iconColor: "text-chalk-orange",
     iconBg: "bg-chalk-orange/10",
@@ -32,7 +33,7 @@ const features = [
   {
     icon: Award,
     title: "Branded Workbooks",
-    description: "Custom Chalkboard workbooks with curated exercises and solved examples. No loose photocopies.",
+    description: "Our own workbooks with solved examples.",
     gradient: "from-board/80 to-board-light/40",
     iconColor: "text-chalk-yellow",
     iconBg: "bg-chalk-yellow/10",
@@ -40,7 +41,7 @@ const features = [
   {
     icon: BarChart2,
     title: "Monthly Progress Cards (Grades 8–10)",
-    description: "Formal monthly tests for all students. Printed report cards for Grades 8–10. Parents always know exactly where their child stands.",
+    description: "Monthly tests, with printed report cards for Grades 8 to 10.",
     gradient: "from-board-deep/90 to-board/80",
     iconColor: "text-chalk-blue",
     iconBg: "bg-chalk-blue/10",
@@ -48,7 +49,7 @@ const features = [
   {
     icon: MessageSquare,
     title: "Weekly WhatsApp Updates",
-    description: "We send weekly summaries to parents — topics covered, homework assigned, upcoming tests. Zero guessing.",
+    description: "Topics, homework and upcoming tests, every week.",
     gradient: "from-board/80 to-board-deep/90",
     iconColor: "text-green-400",
     iconBg: "bg-green-400/10",
@@ -149,7 +150,8 @@ export function Features() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="features" className="py-24 bg-cream-bg dark:bg-chalk-dark">
+    <section id="features" className="relative isolate py-24 bg-cream-bg dark:bg-chalk-dark overflow-clip">
+      <Ambient tone="light" variant={0} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-6">
@@ -160,7 +162,7 @@ export function Features() {
             Not just another tuition centre.
           </h2>
           <p className="text-gray-600 dark:text-chalk/60 text-lg">
-            Most centres pack 25 to 30 students in a room. Your child sits at the back, doubts go unasked, marks stay flat. We do the opposite.
+            Big rooms hide quiet children. Ours never go past 8.
           </p>
         </div>
 

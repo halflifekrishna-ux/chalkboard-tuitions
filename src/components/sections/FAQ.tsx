@@ -3,6 +3,7 @@ import { useState, useRef } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { TUITIONS_FAQS as faqs } from "@/lib/tuitions-faq";
+import { Ambient } from "@/components/ui/ambient";
 
 
 function FAQItem({ q, a, i }: { q: string; a: string; i: number }) {
@@ -59,7 +60,8 @@ export function FAQ() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="faq" className="py-24 bg-white dark:bg-board/10">
+    <section id="faq" className="relative isolate py-24 bg-white dark:bg-board/10 overflow-clip">
+      <Ambient tone="light" variant={1} />
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-14">
           <h2 className="font-playfair text-4xl sm:text-5xl font-bold text-board dark:text-chalk mb-4">

@@ -8,6 +8,7 @@ import { Scene, Inner, Kicker, Statement, BigStat, Steps } from "@/components/ma
 import { TransformBoring } from "@/components/marketing/learning-studio/TransformBoring";
 import { StudioFaq, type Faq } from "@/components/marketing/learning-studio/StudioFaq";
 import { StudioEnquire } from "@/components/marketing/learning-studio/StudioParts";
+import { Ambient } from "@/components/ui/ambient";
 
 /*
  * /learning-studio/colleges: for a placement officer, a dean or a training
@@ -117,7 +118,8 @@ export default function CollegesPage() {
       </noscript>
 
       {/* ── Hero ── */}
-      <section className="relative flex min-h-[88svh] items-center overflow-hidden bg-board pb-20 pt-28 text-chalk sm:pt-32">
+      <section className="relative isolate flex min-h-[88svh] items-center overflow-hidden bg-board pb-20 pt-28 text-chalk sm:pt-32">
+        <Ambient tone="dark" variant={1} />
         <div aria-hidden className="grid-dots pointer-events-none" />
         <div
           aria-hidden
@@ -164,7 +166,7 @@ export default function CollegesPage() {
       <TransformBoring eyebrow="Try it as a student" title="The communication chapter, rebuilt as something you do." />
 
       {/* ── Programs running now ── */}
-      <Scene tone="cream" id="programs" labelledBy="programs-heading">
+      <Scene ambient={1} tone="cream" id="programs" labelledBy="programs-heading">
         <Inner>
           <Kicker tone="cream">Programs we&rsquo;ve run</Kicker>
           <h2 id="programs-heading" className="sx-focus mt-8 max-w-3xl font-playfair text-[clamp(2.2rem,6vw,4rem)] font-bold leading-[1.06] tracking-tight">
@@ -180,7 +182,7 @@ export default function CollegesPage() {
       </Scene>
 
       {/* ── Proof ── */}
-      <Scene tone="dark" labelledBy="proof">
+      <Scene ambient={2} tone="dark" labelledBy="proof">
         <Inner>
           <Kicker tone="dark">What happened</Kicker>
           <h2 id="proof" className="sr-only">
@@ -238,7 +240,7 @@ export default function CollegesPage() {
       </Scene>
 
       {/* ── How it runs ── */}
-      <Scene tone="dark" labelledBy="how">
+      <Scene ambient={1} tone="dark" labelledBy="how">
         <Inner>
           <Kicker tone="dark">How a college program runs</Kicker>
           <Statement id="how" className="mt-8">

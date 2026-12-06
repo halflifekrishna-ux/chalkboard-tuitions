@@ -60,13 +60,16 @@ export function StaggerTestimonials({
             const offset = (i - active + testimonials.length) % testimonials.length;
             const displayOffset = offset > testimonials.length / 2 ? offset - testimonials.length : offset;
 
-            if (Math.abs(displayOffset) > 2) return null;
+            // Cards further back stay in the page (hidden) so every quote is in
+            // the HTML for search engines and screen readers, not only the front three.
+            const far = Math.abs(displayOffset) > 2;
 
             return (
               <motion.div
                 key={t.id}
                 className={cn(
                   "absolute inset-0 rounded-2xl border p-6 flex flex-col cursor-pointer select-none",
+                  far && "pointer-events-none",
                   isActive
                     ? "border-chalk-yellow/30 shadow-xl shadow-board/30"
                     : "border-chalk/10"
@@ -81,7 +84,7 @@ export function StaggerTestimonials({
                   top: isActive ? 0 : displayOffset * CARD_OFFSET,
                   scale: isActive ? 1 : 1 - Math.abs(displayOffset) * SCALE_FACTOR,
                   zIndex: isActive ? 10 : 10 - Math.abs(displayOffset),
-                  opacity: isActive ? 1 : Math.max(0, 1 - Math.abs(displayOffset) * 0.35),
+                  opacity: far ? 0 : isActive ? 1 : Math.max(0, 1 - Math.abs(displayOffset) * 0.35),
                 }}
                 transition={{ type: "spring", stiffness: 260, damping: 28 }}
                 onClick={() => !isActive && setActive(i)}
@@ -89,7 +92,7 @@ export function StaggerTestimonials({
                 <Quote size={22} className="text-chalk-yellow/40 mb-3 flex-shrink-0" fill="currentColor" />
 
                 <p className={cn(
-                  "text-sm leading-relaxed flex-1 mb-4 italic",
+                  "text-sm leading-relaxed flex-1 mb-4",
                   isActive ? "text-chalk/85" : "text-chalk/50"
                 )}>
                   &ldquo;{t.quote}&rdquo;
@@ -131,7 +134,7 @@ export function StaggerTestimonials({
               key={i}
               onClick={() => setActive(i)}
               className={cn(
-                "rounded-full transition-all duration-300",
+                "rounded-full transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chalk-yellow",
                 i === active
                   ? "w-5 h-1.5 bg-chalk-yellow"
                   : "w-1.5 h-1.5 bg-chalk/20 hover:bg-chalk/40"
@@ -145,14 +148,14 @@ export function StaggerTestimonials({
         <div className="flex gap-2">
           <button
             onClick={prev}
-            className="w-9 h-9 rounded-xl border border-chalk/15 flex items-center justify-center text-chalk/50 hover:border-chalk-yellow/40 hover:text-chalk-yellow transition-all duration-200"
+            className="w-9 h-9 rounded-xl border border-chalk/15 flex items-center justify-center text-chalk/50 hover:border-chalk-yellow/40 hover:text-chalk-yellow active:scale-95 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chalk-yellow"
             aria-label="Previous testimonial"
           >
             <ChevronLeft size={16} />
           </button>
           <button
             onClick={next}
-            className="w-9 h-9 rounded-xl border border-chalk/15 flex items-center justify-center text-chalk/50 hover:border-chalk-yellow/40 hover:text-chalk-yellow transition-all duration-200"
+            className="w-9 h-9 rounded-xl border border-chalk/15 flex items-center justify-center text-chalk/50 hover:border-chalk-yellow/40 hover:text-chalk-yellow active:scale-95 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chalk-yellow"
             aria-label="Next testimonial"
           >
             <ChevronRight size={16} />

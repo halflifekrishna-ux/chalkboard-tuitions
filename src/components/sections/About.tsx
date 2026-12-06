@@ -2,6 +2,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { MapPin, Target, Heart, TrendingUp } from "lucide-react";
+import { Ambient } from "@/components/ui/ambient";
 
 const values = [
   {
@@ -28,7 +29,8 @@ export function About() {
   return (
     // overflow-hidden: the value cards enter from x:24, which otherwise widens
     // the page by 8px on phones until they scroll into view.
-    <section id="about" className="py-24 bg-cream dark:bg-chalk-dark overflow-hidden">
+    <section id="about" className="relative isolate py-24 bg-cream dark:bg-chalk-dark overflow-hidden">
+      <Ambient tone="light" variant={2} />
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div ref={ref} className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left: Story */}

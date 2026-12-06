@@ -7,6 +7,7 @@ import { CONTACT_EMAIL } from "@/lib/contact";
 import { LocationMap } from "@/components/ui/location-map";
 import { CENTRE, CENTRE_ADDRESS } from "@/lib/tuitions-location";
 import { TuitionsDemoForm } from "./TuitionsDemoForm";
+import { Ambient } from "@/components/ui/ambient";
 
 const WHATSAPP = "917411446381";
 const WHATSAPP_DISPLAY = "+91 74114 46381";
@@ -20,13 +21,14 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="py-24 relative overflow-hidden"
+      className="py-24 isolate relative overflow-hidden"
       style={{
         background:
           "linear-gradient(180deg, var(--board-deep) 0%, color-mix(in srgb, var(--board) 98%, transparent) 100%)",
         backgroundImage: `linear-gradient(180deg, var(--board-deep) 0%, color-mix(in srgb, var(--board) 98%, transparent) 100%), repeating-linear-gradient(0deg, transparent, transparent 27px, color-mix(in srgb, var(--white) 2.5%, transparent) 27px, color-mix(in srgb, var(--white) 2.5%, transparent) 28px)`,
       }}
     >
+      <Ambient tone="dark" variant={0} />
       {/* Gold radial at top */}
       <div
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-32 opacity-15 pointer-events-none"

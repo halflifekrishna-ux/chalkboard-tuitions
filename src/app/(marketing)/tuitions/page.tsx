@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import { Hero } from "@/components/sections/Hero";
+import { SPLINE_SCENE } from "@/lib/robot";
 import { Stats } from "@/components/sections/Stats";
 import { Features } from "@/components/sections/Features";
 import { Testimonials } from "@/components/sections/Testimonials";
@@ -41,6 +43,9 @@ export const metadata: Metadata = {
  * provided by the (marketing) layout.
  */
 export default function TuitionsPage() {
+  // The hero robot's scene file (about 1.3 MB): start it from the <head> so it
+  // downloads alongside the page instead of after the 3D runtime boots.
+  preload(SPLINE_SCENE, { as: "fetch", crossOrigin: "anonymous" });
   return (
     <>
       <JsonLd />

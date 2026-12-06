@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, Star } from "lucide-react";
 import { RATING, REVIEWS_URL, REVIEW_QUOTES, type ReviewQuote } from "@/lib/reviews";
+import { Ambient } from "@/components/ui/ambient";
 
 /**
  * LegacyProof — the inherited-trust block on /tuitions.
@@ -27,12 +28,13 @@ export function LegacyProof({ quotes = REVIEW_QUOTES }: { quotes?: ReviewQuote[]
   return (
     <section
       aria-labelledby="legacy-heading"
-      className="relative overflow-hidden bg-board py-20 text-chalk sm:py-24"
+      className="relative isolate overflow-hidden bg-board py-20 text-chalk sm:py-24"
       style={{
         backgroundImage:
           "repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(255,255,255,0.022) 27px, rgba(255,255,255,0.022) 28px)",
       }}
     >
+      <Ambient tone="dark" variant={2} />
       <div className="mx-auto max-w-4xl px-5 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 16 }}

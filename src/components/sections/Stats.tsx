@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useEffect, useState } from "react";
 import { motion, useInView } from "framer-motion";
+import { Ambient } from "@/components/ui/ambient";
 
 const stats = [
   { value: 8, suffix: "", label: "Max students per batch", description: "Every child gets personal attention" },
@@ -40,7 +41,8 @@ export function Stats() {
   const inView = useInView(ref, { once: true, margin: "-60px" });
 
   return (
-    <section className="relative py-20 bg-board overflow-hidden">
+    <section className="relative isolate py-20 bg-board overflow-hidden">
+      <Ambient tone="dark" variant={2} />
       {/* chalk lines texture */}
       <div
         className="absolute inset-0 opacity-100"
