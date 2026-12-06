@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Bricolage_Grotesque } from "next/font/google";
-import { ArrowRight, Sparkle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { Ribbon } from "@/components/marketing/Ribbon";
 import { Container } from "@/components/ui/container";
 import { HeroCollage } from "@/components/marketing/HeroCollage";
 import { Pathways } from "@/components/marketing/Pathways";
@@ -92,28 +93,6 @@ const aboutLink =
 /** Topics for the two ribbons. Real programmes only. */
 const RIBBON_A = ["Tuitions for Grades 1 to 10", "CBSE, ICSE and State Board", "Kammanahalli, Bengaluru", "Small batches", "Free demo class"];
 const RIBBON_B = ["AI at work", "POSH training", "Excel and Power BI", "Custom eLearning", "Placement programmes", "SQL and Python"];
-
-/** One scrolling ribbon. The list is drawn twice for a seamless loop; the copy is hidden from screen readers. */
-function Ribbon({ items, className, reverse }: { items: string[]; className: string; reverse?: boolean }) {
-  const row = (hidden: boolean) => (
-    <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center gap-6 pr-6">
-      {items.map((t) => (
-        <li key={t} className="flex items-center gap-6 whitespace-nowrap font-display text-2xl font-extrabold tracking-tight sm:text-4xl">
-          {t}
-          <Sparkle aria-hidden className="h-6 w-6 sm:h-8 sm:w-8" fill="currentColor" strokeWidth={0} />
-        </li>
-      ))}
-    </ul>
-  );
-  return (
-    <div className={`overflow-hidden py-4 sm:py-5 ${className}`}>
-      <div className={`flex w-max ${reverse ? "ribbon-right" : "ribbon-left"}`}>
-        {row(false)}
-        {row(true)}
-      </div>
-    </div>
-  );
-}
 
 /** A real fact, set big. */
 function FactTile({ figure, label, hue, pan }: { figure: string; label: string; hue: string; pan: string }) {
