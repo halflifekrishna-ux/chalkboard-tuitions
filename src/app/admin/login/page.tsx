@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useFormState, useFormStatus } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
@@ -23,6 +24,11 @@ function SubmitButton() {
 
 export default function AdminLoginPage() {
   const [state, formAction] = useFormState<LoginState, FormData>(login, {});
+  // Set by /admin/auth/callback when a reset link can't be used.
+  const [resetExpired, setResetExpired] = useState(false);
+  useEffect(() => {
+    setResetExpired(new URLSearchParams(window.location.search).get("reset") === "expired");
+  }, []);
 
   return (
     <main
@@ -77,6 +83,12 @@ export default function AdminLoginPage() {
               style={{ background: "rgba(245,240,232,0.08)", color: "#f5f0e8" }}
             />
           </div>
+
+          {resetExpired && !state.error && (
+            <p className="text-sm rounded-lg px-3 py-2" style={{ background: "rgba(220,80,60,0.15)", color: "#e8a090" }}>
+              That reset link has expired or was already used. Use &ldquo;Forgot password?&rdquo; below to get a new one.
+            </p>
+          )}
 
           {state.error && (
             <p className="text-sm rounded-lg px-3 py-2" style={{ background: "rgba(220,80,60,0.15)", color: "#e8a090" }}>
