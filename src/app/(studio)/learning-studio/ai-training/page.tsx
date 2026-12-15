@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, ArrowDown } from "lucide-react";
+import { Lightbulb, MessageSquareText, Wand2, SearchCheck, Presentation, CalendarRange, Brain, Target } from "lucide-react";
 import { STUDIO_PAGES, studioAlternates, studioGraph, studioService, breadcrumbs } from "@/lib/studio";
-import { Scene, Inner, Kicker, Statement, Pills, Steps } from "@/components/marketing/learning-studio/Scene";
+import { Inner } from "@/components/marketing/learning-studio/Scene";
+import { PopHero, PopSection, PopHeading, PopLead, PopCards, PopTags, PopLink, PopQuote, Pop } from "@/components/marketing/learning-studio/Pop";
 import { PromptLessonLazy } from "@/components/marketing/learning-studio/PromptLessonLazy";
-import { HeroDemo, NeuralField, WordReveal, RuleSequence, type RuleCard } from "@/components/marketing/learning-studio/AiMotion";
+import { HeroDemo, RuleSequence, type RuleCard } from "@/components/marketing/learning-studio/AiMotion";
 import { StudioFaq, type Faq } from "@/components/marketing/learning-studio/StudioFaq";
 import { StudioEnquire } from "@/components/marketing/learning-studio/StudioParts";
-import { Ambient } from "@/components/ui/ambient";
 
 /*
  * /learning-studio/ai-training: the Studio's flagship page.
@@ -30,7 +29,7 @@ import { Ambient } from "@/components/ui/ambient";
 const PAGE = STUDIO_PAGES.aiTraining;
 
 export const metadata: Metadata = {
-  title: { absolute: "AI Training for Non-Technical Teams | Chalkboard Learning Studio" },
+  title: { absolute: "AI Training for Teams: ChatGPT and Copilot | Chalkboard" },
   description:
     "Hands-on AI training where people write the first draft themselves, then use AI to refine it. Generative AI and prompt writing for teams, on site or live online.",
   alternates: studioAlternates(PAGE.path),
@@ -66,30 +65,36 @@ const DRAFTS: [RuleCard, RuleCard, RuleCard] = [
 const CURRICULUM = [
   {
     title: "Generative AI, plainly",
-    body: "What the tools are good at, where they make things up, and what not to paste into them.",
+    body: "What the tools do well, where they make things up, what not to paste.",
+    icon: Lightbulb,
   },
   {
     title: "Prompt writing",
-    body: "Giving AI the audience, the context and the goal, so the answer has something to aim at.",
+    body: "The audience, the context and the goal, so the answer has a target.",
+    icon: MessageSquareText,
   },
   {
     title: "AI-assisted work",
-    body: "Drafts, summaries, analysis and reviews in the tools your team already has access to.",
+    body: "Drafts, summaries, analysis and reviews in the tools you already have.",
+    icon: Wand2,
   },
   {
     title: "Checking the output",
-    body: "Catching the confident mistake before it reaches a customer or a manager.",
+    body: "Catching the confident mistake before a customer does.",
+    icon: SearchCheck,
   },
 ];
 
 const FORMATS = [
   {
     title: "A workshop",
-    body: "A focused session on one kind of work, such as client emails or weekly reports. On site in Bengaluru or live online.",
+    body: "One focused session on one kind of work, such as client emails. On site or online.",
+    icon: Presentation,
   },
   {
-    title: "A program",
-    body: "Sessions spread over several weeks, each built on the work your team did since the last one. Practice modules sit in between.",
+    title: "A programme",
+    body: "Several weeks of sessions, each built on the work done since the last.",
+    icon: CalendarRange,
   },
 ];
 
@@ -109,6 +114,14 @@ const AI_FAQS: Faq[] = [
   {
     q: "Which AI tools do you teach?",
     a: "The ones your team is allowed to use. ChatGPT, Microsoft Copilot, Gemini and Claude all work with the same method, so we teach in your approved tool and on your own kind of work.",
+  },
+  {
+    q: "Do you offer ChatGPT or Microsoft Copilot training for employees?",
+    a: "Yes. We teach in whichever tool your company approves, including ChatGPT, Microsoft Copilot, Gemini and Claude, on your team's own emails, reports and documents.",
+  },
+  {
+    q: "Is there AI training for non-technical staff?",
+    a: "That is who most of our AI training is for: sales, support, operations, HR, finance and managers. Nobody needs to code.",
   },
   {
     q: "Can it run online?",
@@ -135,172 +148,82 @@ const aiSchema = studioGraph(
 
 export default function AiTrainingPage() {
   return (
-    <>
+    <div className="overflow-x-clip bg-[color:var(--board-black)] text-chalk">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aiSchema) }} />
-      <noscript>
-        <style>{`.reveal{opacity:1 !important;transform:none !important}`}</style>
-      </noscript>
 
-      {/* ── Hero ── */}
-      <section className="relative isolate flex min-h-[88svh] items-center overflow-hidden bg-board pb-20 pt-28 text-chalk sm:pt-32">
-        <Ambient tone="dark" variant={1} />
-        <div aria-hidden className="grid-dots pointer-events-none" />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{ backgroundImage: "radial-gradient(ellipse 50% 45% at 80% 35%, rgba(244,196,48,0.10), transparent 70%)" }}
-        />
-        <NeuralField className="absolute -right-24 top-16 w-[620px] max-w-none opacity-60 sm:-right-10 lg:right-0 lg:top-1/2 lg:w-[700px] lg:-translate-y-1/2 lg:opacity-70" />
-        <Inner className="relative grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-12">
-          <div className="min-w-0 lg:col-span-7">
-          <Kicker tone="dark">AI training for teams</Kicker>
-          <h1 className="mt-7 max-w-5xl break-words font-playfair font-bold leading-[1.03] tracking-tight text-[clamp(2.5rem,8.6vw,5.25rem)]">
-            AI training where your team writes the <span className="ai-shine font-playfair text-chalk-yellow">first draft.</span>
-          </h1>
-          <span aria-hidden className="sx-hero-line mt-9 block h-px w-full max-w-md bg-gradient-to-r from-chalk-yellow/80 to-transparent" />
-          <p className="mt-8 max-w-xl text-lg leading-relaxed text-chalk/75 sm:text-xl">
-            Start with AI and you get a fast, average answer. Start with your own draft and AI has something worth
-            improving.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <Link
-              href="#enquire"
-              className="inline-flex items-center gap-2 rounded-full bg-chalk-yellow px-6 py-3.5 text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5"
-            >
-              Plan a session for your team <ArrowRight size={16} aria-hidden />
-            </Link>
-            <Link href="#try" className="inline-flex items-center gap-2 text-sm font-semibold text-chalk/80 hover:text-chalk-yellow">
-              Try a 60-second lesson <ArrowDown size={15} aria-hidden />
-            </Link>
-          </div>
-          </div>
-          <HeroDemo className="min-w-0 lg:col-span-5" />
-        </Inner>
-      </section>
+      <PopHero
+        label="AI training for teams"
+        line1="Write it first."
+        line2="Then add AI."
+        sub="Hands-on AI training for non-technical teams, on their own emails, reports and code."
+        primary={{ href: "#enquire", label: "Plan a session for your team" }}
+        secondary={{ href: "#try", label: "Try a 60-second lesson" }}
+      >
+        <HeroDemo className="min-w-0" />
+      </PopHero>
 
-      {/* ── The rule, played as you scroll ──
-          A plain section (no overflow clipping) so the stage can pin. */}
-      <section aria-labelledby="rule" className="relative bg-chalk pt-24 text-ink sm:pt-32">
+      {/* The rule, played as you scroll. A plain section (no overflow clipping) so the stage can pin on laptops. */}
+      <section aria-labelledby="rule" className="relative bg-chalk pt-20 text-ink sm:pt-28">
         <Inner>
-          <Kicker tone="cream">The rule</Kicker>
-          <Statement id="rule" className="mt-8">
-            The draft comes <span className="font-playfair text-gold-deep">before</span> the AI.
-          </Statement>
-          <RuleSequence
-            cards={DRAFTS}
-            intro="Here's the exercise with one line from a student's resume. Same skill, three ways to get there."
-          />
-          <p className="pb-24 pt-6 text-sm text-sage-deep sm:pb-32">An example of the exercise. Teams do it with their own emails, reports and code.</p>
-        </Inner>
-      </section>
-
-      {/* ── Why it works ── */}
-      <Scene tone="dark" labelledBy="why">
-        <Inner>
-          <Kicker tone="dark">Why draft first</Kicker>
-          <WordReveal
-            id="why"
-            text="The thinking stays with the person. The speed comes from the tool."
-            className="mt-8 max-w-4xl font-playfair text-[clamp(2.4rem,7vw,4.75rem)] font-bold leading-[1.06] tracking-tight"
-          />
-          <div className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-16">
-            <div className="sx-rise border-t border-chalk-yellow/40 pt-6">
-              <h3 className="font-playfair text-2xl font-bold">They can tell when AI is wrong</h3>
-              <p className="mt-3 text-lg leading-relaxed text-chalk/70">
-                Someone who wrote the first version knows what they meant. They notice when the polished version quietly
-                changes it.
-              </p>
-            </div>
-            <div className="sx-rise border-t border-chalk-yellow/40 pt-6">
-              <h3 className="font-playfair text-2xl font-bold">AI gets something real to work on</h3>
-              <p className="mt-3 text-lg leading-relaxed text-chalk/70">
-                A rough draft carries the facts, the customer and the point. Refining it takes one good prompt. Writing from
-                nothing takes ten.
-              </p>
-            </div>
-          </div>
-        </Inner>
-      </Scene>
-
-      {/* ── What we teach ── */}
-      <Scene ambient={1} tone="cream" labelledBy="curriculum">
-        <Inner>
-          <Kicker tone="cream">What we teach</Kicker>
-          <h2 id="curriculum" className="sx-focus mt-8 max-w-3xl font-playfair text-[clamp(2.2rem,6vw,4rem)] font-bold leading-[1.06] tracking-tight">
-            AI is the subject, taught on your team&rsquo;s own work.
+          <h2 id="rule" className="max-w-4xl break-words font-display text-[clamp(2.4rem,6vw,4.5rem)] font-extrabold leading-[1] tracking-[-0.03em]">
+            The draft comes <span className="text-gold-deep">before</span> the AI.
           </h2>
-          <Steps steps={CURRICULUM} tone="cream" />
-          <div className="sx-rise mt-14 max-w-2xl">
-            <p className="text-sm font-semibold text-ink">Built for the role in front of us</p>
-            <div className="mt-4">
-              <Pills tone="cream" items={["Sales", "Customer support", "Operations", "HR", "Finance", "Managers", "Engineering"]} />
-            </div>
-          </div>
+          <RuleSequence cards={DRAFTS} intro="One line from a student's resume, three ways." />
+          <p className="pb-20 pt-6 text-sm text-sage-deep sm:pb-28">An example. Teams do it with their own emails, reports and code.</p>
         </Inner>
-      </Scene>
+      </section>
 
-      {/* ── Try it ── */}
-      <Scene ambient={2} tone="dark" id="try" labelledBy="try-heading">
-        <Inner className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+      <PopSection labelledBy="why" variant={2}>
+        <PopHeading id="why">
+          The thinking stays with the person. <Pop>The speed comes from the tool.</Pop>
+        </PopHeading>
+        <PopCards
+          cols={2}
+          items={[
+            { title: "They can tell when AI is wrong", body: "Whoever wrote the draft notices when the polished version changes it.", icon: Brain },
+            { title: "AI gets something real to improve", body: "A rough draft holds the facts and the point. Refining it takes one prompt.", icon: Target },
+          ]}
+        />
+      </PopSection>
+
+      <PopSection labelledBy="curriculum">
+        <PopHeading id="curriculum">
+          What we <Pop>teach</Pop>
+        </PopHeading>
+        <PopCards items={CURRICULUM} cols={4} />
+        <p className="mt-12 text-base font-semibold text-chalk/80">Built for the role in front of us</p>
+        <PopTags className="mt-4" items={["Sales", "Customer support", "Operations", "HR", "Finance", "Managers", "Engineering"]} />
+      </PopSection>
+
+      <PopSection id="try" labelledBy="try-heading" variant={0}>
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
           <div className="lg:col-span-5">
-            <Kicker tone="dark">Try it</Kicker>
-            <h2 id="try-heading" className="sx-focus mt-8 font-playfair text-[clamp(2.2rem,6vw,4rem)] font-bold leading-[1.06] tracking-tight">
-              Sixty seconds. One better prompt.
-            </h2>
-            <p className="sx-rise mt-6 max-w-md text-lg leading-relaxed text-chalk/75">
-              A short explanation, a choice between two prompts, then you write one and see what it&rsquo;s missing. A
-              workshop works the same way.
-            </p>
+            <PopHeading id="try-heading">
+              Sixty seconds. <Pop>One better prompt.</Pop>
+            </PopHeading>
+            <PopLead>Pick the better prompt, write your own, see what it&rsquo;s missing. A workshop works the same way.</PopLead>
           </div>
           <div className="ai-frame min-w-0 lg:col-span-7">
             <PromptLessonLazy />
           </div>
-        </Inner>
-      </Scene>
+        </div>
+      </PopSection>
 
-      {/* ── Formats ── */}
-      <Scene tone="cream" labelledBy="formats">
-        <Inner>
-          <Kicker tone="cream">How it runs</Kicker>
-          <h2 id="formats" className="sx-focus mt-8 max-w-3xl font-playfair text-[clamp(2.2rem,6vw,4rem)] font-bold leading-[1.06] tracking-tight">
-            Sized to the gap, in Bengaluru or online.
-          </h2>
-          <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2">
-            {FORMATS.map((f) => (
-              <div key={f.title} className="ai-tilt rounded-2xl border border-board/15 bg-white/70 p-7 sm:p-9">
-                <h3 className="font-playfair text-2xl font-bold sm:text-3xl">{f.title}</h3>
-                <p className="mt-4 text-lg leading-relaxed text-ink/80">{f.body}</p>
-              </div>
-            ))}
-          </div>
-        </Inner>
-      </Scene>
+      <PopSection labelledBy="formats" variant={2}>
+        <PopHeading id="formats">
+          Sized to the gap. <Pop>On site or online.</Pop>
+        </PopHeading>
+        <PopCards items={FORMATS} cols={2} />
+      </PopSection>
 
-      {/* ── Already in a classroom ── */}
-      <Scene ambient={1} tone="dark" labelledBy="proof">
-        <Inner>
-          <Kicker tone="dark">Already in a classroom</Kicker>
-          <h2 id="proof" className="sr-only">
-            What educators say about how we teach AI
-          </h2>
-          <blockquote className="sx-focus mt-10 max-w-4xl">
-            <p className="font-playfair text-[clamp(1.9rem,5vw,3.4rem)] leading-[1.15]">
-              &ldquo;Nobody in Bangalore is doing interactive training like this, or going this deep on AI with students.&rdquo;
-            </p>
-            <footer className="mt-6 text-base text-chalk/70">Faculty, East Point College of Management</footer>
-          </blockquote>
-          <p className="sx-rise mt-10 max-w-xl text-lg leading-relaxed text-chalk/75">
-            Our students write first and use AI second, and our 2026 Advanced Excel program taught AI-assisted analysis through
-            real-world case studies. Your team gets the same rule, applied to its own work.
-          </p>
-          <Link
-            href={STUDIO_PAGES.work.path}
-            className="sx-rise mt-8 inline-flex items-center gap-2 text-sm font-semibold text-chalk-yellow underline decoration-chalk-yellow/40 underline-offset-4 hover:decoration-chalk-yellow"
-          >
-            See our programs and their results <ArrowRight size={15} aria-hidden />
-          </Link>
-        </Inner>
-      </Scene>
+      <PopSection labelledBy="proof">
+        <h2 id="proof" className="sr-only">
+          What educators say about how we teach AI
+        </h2>
+        <PopQuote />
+        <PopLead>Our 2026 Advanced Excel programme taught AI-assisted analysis on real case studies. Your team gets the same rule.</PopLead>
+        <PopLink href={STUDIO_PAGES.work.path}>See our programmes and their results</PopLink>
+      </PopSection>
 
       <StudioFaq faqs={AI_FAQS} />
 
@@ -310,6 +233,6 @@ export default function AiTrainingPage() {
         defaultAudience="Corporate team"
         elsewhere={["colleges", "trainers"]}
       />
-    </>
+    </div>
   );
 }

@@ -15,7 +15,7 @@ export function ProgramCard({ p, tone }: { p: Program; tone: Tone }) {
   return (
     <article
       className={cn(
-        "sx-rise flex h-full flex-col rounded-2xl border p-6 sm:p-7",
+        "sx-rise flex h-full w-full flex-col rounded-2xl border p-6 sm:p-7",
         dark ? "border-chalk/15 bg-white/[0.03]" : "border-board/15 bg-white"
       )}
     >
@@ -75,7 +75,19 @@ export function ProgramTiles({ programs, tone }: { programs: Program[]; tone: To
   );
 }
 
-export function ProgramGrid({ programs, tone }: { programs: Program[]; tone: Tone }) {
+export function ProgramGrid({ programs, tone, swipe = false }: { programs: Program[]; tone: Tone; swipe?: boolean }) {
+  // swipe: on phones the cards sit in one sideways row (snapping), so several
+  // programmes cost one card's height; from md up it is the usual grid.
+  if (swipe)
+    return (
+      <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:snap-none md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 xl:grid-cols-3">
+        {programs.map((p) => (
+          <div key={p.id} className="flex w-[85%] shrink-0 snap-start md:w-auto md:shrink">
+            <ProgramCard p={p} tone={tone} />
+          </div>
+        ))}
+      </div>
+    );
   return (
     <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
       {programs.map((p) => (
