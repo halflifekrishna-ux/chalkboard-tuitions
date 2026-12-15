@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { ACTS, DELIVERABLES, HEADING } from "./courseBuildContent";
+import { ACTS, DELIVERABLES } from "./courseBuildContent";
+import { ActCards, CourseBuildHeading } from "./ActCards";
 
 /**
  * CourseBuild — the Studio's signature section: a chalkboard that assembles a
@@ -15,12 +16,9 @@ import { ACTS, DELIVERABLES, HEADING } from "./courseBuildContent";
  * paying for another megabyte of runtime would cost more in ranking than the
  * visual earns.
  *
- * Pinned and scrubbed on every viewport, phones included — HeroPin already
- * pins on mobile in this codebase, and 100svh keeps iOS browser chrome from
- * shifting the track. The phone gets tighter geometry (a fanned strip rather
- * than a wide spine) instead of a smaller copy of the desktop spacing, which
- * would push frames off-screen. Only reduced-motion visitors get the plain
- * stacked list.
+ * Pinned and scrubbed on laptops and tablets (768px and up). Phones and
+ * reduced-motion visitors get the four acts as cards instead (ActCards): the
+ * pinned track left a screen-high gap on a phone each time a caption changed.
  *
  * Scroll progress is measured by hand from window.scrollY against this
  * element's own box — same reasoning as HeroPin.tsx, whose comment explains
@@ -246,32 +244,6 @@ function Captions({ progress }: { progress: MotionValue<number> }) {
   );
 }
 
-/** Phones and reduced-motion visitors: the same four acts, told plainly. */
-function Stacked() {
-  return (
-    <ol className="mt-10 space-y-3">
-      {ACTS.map((act) => (
-        <motion.li
-          key={act.kicker}
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-2xl border border-chalk/10 bg-chalk/[0.03] p-5"
-        >
-          <span className="text-[12px] font-bold text-chalk-yellow">
-            {act.kicker}
-          </span>
-          <p className="mt-2.5 text-lg leading-snug text-chalk/90">{act.line}</p>
-        </motion.li>
-      ))}
-    </ol>
-  );
-}
-
-
-
-
 function Deliverables() {
   return (
     <div className="mx-auto max-w-4xl px-5 pb-20 sm:px-6 sm:pb-24">
@@ -289,7 +261,7 @@ function Deliverables() {
       <div className="mt-8 flex flex-col items-center gap-3 text-center">
         <a
           href="#enquire"
-          className="inline-flex items-center gap-2 rounded-xl bg-[linear-gradient(135deg,var(--chalk-yellow)_0%,var(--gold)_100%)] px-7 py-3.5 text-sm font-bold text-chalk-dark transition-transform active:scale-[0.98]"
+          className="inline-flex items-center gap-2 rounded-xl bg-[linear-gradient(135deg,var(--chalk-yellow)_0%,var(--gold)_100%)] px-7 py-3.5 text-sm font-bold text-chalk-dark transition-transform active:scale-[0.98] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chalk-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-board-deep"
         >
           Talk about building one
         </a>
@@ -303,8 +275,10 @@ function Deliverables() {
 
 export function CourseBuild() {
   const trackRef = useRef<HTMLDivElement>(null);
-  const [scrub, setScrub] = useState(false);
-  const [mobile, setMobile] = useState(false);
+  // Client-only component (ssr: false), so the first render can already read
+  // the media queries: no flash of the wrong layout.
+  const [scrub, setScrub] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [mobile, setMobile] = useState(() => window.matchMedia("(max-width: 767px)").matches);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -322,25 +296,15 @@ export function CourseBuild() {
     };
   }, []);
 
-  const progress = useActProgress(trackRef, scrub);
+  const progress = useActProgress(trackRef, scrub && !mobile);
 
-  const header = (
-    <div className="text-center">
-      <span className="text-[12px] font-bold text-chalk-yellow sm:text-[13px]">
-        {HEADING.kicker}
-      </span>
-      <h2 className="mx-auto mt-5 max-w-3xl text-balance font-playfair text-[clamp(1.6rem,5.4vw,3.25rem)] font-bold leading-[1.1] tracking-tight text-chalk">
-        {HEADING.title}
-      </h2>
-    </div>
-  );
-
-  if (!scrub) {
+  // Phones and reduced motion: cards, no pinned track (see ActCards).
+  if (!scrub || mobile) {
     return (
-      <section id="course-building" className="relative scroll-mt-20 overflow-hidden bg-board-deep bg-chalk-lines py-20 text-chalk">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          {header}
-          <Stacked />
+      <section id="course-building" className="relative scroll-mt-28 overflow-hidden bg-board-deep bg-chalk-lines py-16 text-chalk sm:py-20">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+          <CourseBuildHeading />
+          <ActCards />
         </div>
         <div className="mt-14">
           <Deliverables />
@@ -351,13 +315,13 @@ export function CourseBuild() {
 
   return (
     <section id="course-building" className="relative scroll-mt-20 bg-board-deep text-chalk">
-      <div ref={trackRef} className={`relative ${mobile ? "h-[340svh]" : "h-[420svh]"}`}>
+      <div ref={trackRef} className="relative h-[420svh]">
         {/* pt-16 keeps the eyebrow clear of the fixed navbar. Without it the
             centred block puts the section label right under the header bar. */}
         <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden bg-board-deep bg-chalk-lines pt-16">
           <div className="mx-auto w-full max-w-5xl px-5 sm:px-6">
-            {header}
-            <Stage progress={progress} mobile={mobile} />
+            <CourseBuildHeading />
+            <Stage progress={progress} mobile={false} />
             <Captions progress={progress} />
           </div>
         </div>
