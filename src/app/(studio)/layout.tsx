@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { EcosystemNavbar } from "@/components/marketing/EcosystemNavbar";
 import { StudioFooter } from "@/components/marketing/learning-studio/StudioFooter";
+import { RefBeacon } from "@/components/marketing/learning-studio/RefBeacon";
 import { Analytics } from "@/components/marketing/Analytics";
 import { STUDIO_NAME } from "@/lib/studio";
 import "./studio.css";
@@ -33,6 +34,7 @@ export default function StudioLayout({ children }: { children: React.ReactNode }
       <EcosystemNavbar />
       <main className={`studio ${bricolage.variable}`}>{children}</main>
       <StudioFooter />
+      <RefBeacon />
       <Analytics />
     </>
   );
