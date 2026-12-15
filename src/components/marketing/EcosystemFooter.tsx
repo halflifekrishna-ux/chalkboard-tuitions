@@ -25,7 +25,7 @@ const columns = {
     { label: "For Companies", href: "/learning-studio" },
     { label: "For Colleges & Universities", href: "/learning-studio/colleges" },
     { label: "Enquire", href: "/contact?for=company" },
-    { label: "For Trainers", href: "/learning-studio/trainers" },
+    { label: "Work with us", href: "/learning-studio/trainers" },
   ],
   Chalkboard: [
     { label: "About", href: "/about" },

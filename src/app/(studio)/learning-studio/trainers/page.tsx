@@ -1,148 +1,148 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Mail } from "lucide-react";
-import { Container } from "@/components/ui/container";
+import { Mail, Presentation, PenTool, Layers } from "lucide-react";
 import { STUDIO_PAGES, studioAlternates, studioGraph, breadcrumbs } from "@/lib/studio";
 import { CONTACT_EMAIL } from "@/lib/contact";
-import { Reveal } from "@/components/marketing/Reveal";
-import { Eyebrow } from "@/components/marketing/learning-studio/StudioParts";
-import { Ambient } from "@/components/ui/ambient";
+import { PopHero, PopSection, PopHeading, PopLead, PopCards, PopSteps, PopCloud, Pop, popFocus } from "@/components/marketing/learning-studio/Pop";
+import { StudioFaq, type Faq } from "@/components/marketing/learning-studio/StudioFaq";
 
 /*
- * /learning-studio/trainers — the supply side. It used to sit at the bottom of
- * the buyer's page, where it asked a company to read a pitch meant for someone
- * else. Here it tells one story to one reader: who we want, how we work,
- * send us your profile. Email only — the mailto is prefilled so profiles
- * arrive in a consistent shape.
+ * /learning-studio/trainers: the supply side. Freelance trainers,
+ * instructional designers and learning experience designers email their CV;
+ * HQ files each one (bin/talent.py) so we can call them when a project fits.
+ *
+ * Search target: "freelance instructional designer Bangalore", "corporate
+ * trainer jobs Bangalore", "learning experience designer freelance". The URL
+ * stays /trainers (it is linked from the footers and already indexed).
+ *
+ * Facts: we source freelance trainers once work is won (data/facts.md
+ * studio.delivery_model). So: no roster size, no pay figures, no promise of
+ * volume. Each mailto subject starts "Application: <role>" so HQ can sort it.
  */
 
 const PAGE = STUDIO_PAGES.trainers;
 
 export const metadata: Metadata = {
-  title: "Freelance Trainers & Facilitators, Bengaluru",
+  title: { absolute: "Instructional Designer & Trainer Jobs in Bengaluru | Chalkboard" },
   description:
-    "Chalkboard Learning Studio is building a network of trainers, subject experts and facilitators in Bengaluru. Tell us what you teach and who you have trained.",
+    "Freelance corporate trainers, instructional designers and learning experience designers: email your CV to Chalkboard Learning Studio, Bengaluru. We call when a project fits.",
   alternates: studioAlternates(PAGE.path),
   openGraph: {
-    title: "Train with Chalkboard Learning Studio",
-    description: "A network of trainers, subject experts and facilitators. Tell us what you teach.",
+    title: "Freelance trainers and instructional designers: send us your CV",
+    description: "Chalkboard Learning Studio, Bengaluru. Trainers, instructional designers and learning experience designers: email your CV and we call when a project fits.",
     url: studioAlternates(PAGE.path).canonical,
     type: "website",
     siteName: "Chalkboard Learning Studio",
   },
 };
 
-const LOOKING_FOR = [
-  { k: "Subject experts", v: "You know a field deeply, whether that's AI, sales, support, data or engineering, and you can teach it." },
-  { k: "Facilitators", v: "You can hold a room, run an exercise and make a quiet group talk." },
-  { k: "Course designers", v: "You can take a messy brief and storyboard it into something people learn from." },
+const mailto = (role: string, ask: string) =>
+  `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Application: ${role} - [Your name]`)}&body=${encodeURIComponent(
+    `Name:\nCity / time zone:\nWhat I do best:\n${ask}\nLinkedIn / portfolio:\nAvailability (hours a week, from when):\n\n(Please attach your CV.)`
+  )}`;
+
+const ROLES = [
+  {
+    title: "Trainers and facilitators",
+    body: "You can hold a room, run an exercise and make a quiet group talk. AI, sales, data, communication, compliance or tech.",
+    pills: ["Workshops", "Colleges", "Corporate teams"],
+    icon: Presentation,
+    href: mailto("Trainer", "Topics I train, formats (workshop, bootcamp, programme), who I have trained:\n"),
+    cta: "Email as a trainer",
+  },
+  {
+    title: "Instructional designers",
+    body: "You turn a messy brief into a storyboard people learn from: outcomes, activities, scripts, assessments.",
+    pills: ["Storyboards", "Scripts", "Assessments"],
+    icon: PenTool,
+    href: mailto("Instructional designer", "Courses I have designed, authoring tools I use (Storyline, Rise, others):\n"),
+    cta: "Email as a designer",
+  },
+  {
+    title: "Learning experience designers",
+    body: "You design the whole journey: scenarios, practice, feedback and the moments that make behaviour change.",
+    pills: ["Scenarios", "Interactive", "Blended"],
+    icon: Layers,
+    href: mailto("Learning experience designer", "Learning journeys or interactive work I have shipped (links welcome):\n"),
+    cta: "Email as an LX designer",
+  },
 ];
 
-const TRAINER_ASKS = [
-  "The topics and skills you train",
-  "Formats you deliver: workshops, bootcamps, longer programs",
-  "Who you've trained: teams, students, faculty",
-  "A short proposal or a sample session outline",
-  "Your CV, and a LinkedIn or portfolio link",
+const STEPS = [
+  { title: "Email us", body: "Your CV and a few lines. One email is enough." },
+  { title: "We file it", body: "We read it and keep it on file." },
+  { title: "A project fits", body: "We write to you with the brief and the dates." },
+  { title: "You work with us", body: "Scope and fee are agreed per project before you start." },
 ];
 
-const TRAINER_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Trainer profile: [Your name]")}&body=${encodeURIComponent(
-  "Name:\nTopics / skills I train:\nFormats (workshop, bootcamp, programme):\nAudiences I've trained:\nLinkedIn / portfolio:\n\nShort proposal or session idea:\n\n(Please attach your CV.)"
-)}`;
+const FAQS: Faq[] = [
+  {
+    q: "Is this a full-time job?",
+    a: "No. We work with freelance and contract trainers and designers, project by project. We are a small Bengaluru studio, so we call people when a project fits rather than keeping a large team.",
+  },
+  {
+    q: "Which roles do you work with?",
+    a: "Corporate trainers and facilitators, instructional designers, and learning experience designers. If you build eLearning in Articulate Storyline or Rise, say so in your email.",
+  },
+  {
+    q: "Do I need to be in Bengaluru?",
+    a: "Not for design work. Training on campus or on site is in Bengaluru, and we also run live online sessions. Tell us your city and time zone.",
+  },
+  {
+    q: "How do I apply?",
+    a: `Email ${CONTACT_EMAIL} with your CV, a LinkedIn or portfolio link and a few lines on what you do best. The buttons on this page open an email with the right subject already filled in.`,
+  },
+  {
+    q: "What happens after I email?",
+    a: "We read your profile and keep it on file. When a project matches your work we write to you. If nothing fits right now, we may not reply.",
+  },
+  {
+    q: "What do you do with my CV?",
+    a: "We use it only to consider you for our projects and do not share it. To have it deleted, reply to us with the word delete.",
+  },
+];
 
-const trainersSchema = studioGraph(breadcrumbs([STUDIO_PAGES.hub, PAGE]));
+const schema = studioGraph(breadcrumbs([STUDIO_PAGES.hub, PAGE]));
 
 export default function TrainersPage() {
   return (
-    <div className="bg-cream-bg">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(trainersSchema) }} />
-      <noscript>
-        <style>{`.reveal{opacity:1 !important;transform:none !important}`}</style>
-      </noscript>
+    <div className="overflow-x-clip bg-[color:var(--board-black)] text-chalk">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      {/* ── 1 · Hook ── */}
-      <section className="relative isolate overflow-hidden bg-board-deep pb-20 pt-32 text-chalk sm:pb-24 sm:pt-40">
-        <Ambient tone="dark" variant={1} />
-        <div aria-hidden className="grid-dots pointer-events-none" />
-        <Container className="relative z-10">
-          <div className="max-w-3xl">
-            <Eyebrow label="Learning Studio · For Trainers" tone="dark" />
-            <h1 className="mt-6 break-words font-playfair font-black leading-[1.04] tracking-tight text-[clamp(2.4rem,7vw,4.5rem)]">
-              Train with us.
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-chalk/70">
-              We&rsquo;re building a network of freelance trainers, subject experts and facilitators in Bengaluru
-              and online. If you design or deliver programmes for teams, colleges or faculty, tell us what you teach.
-            </p>
-          </div>
-        </Container>
-      </section>
+      <PopHero
+        label="Work with us"
+        line1="Teach. Design."
+        line2="Send us your CV."
+        sub="Freelance trainers, instructional designers and learning experience designers in Bengaluru and online."
+        primary={{ href: "#roles", label: "Pick your role" }}
+        secondary={{ href: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Application: [Your name]")}`, label: "Just email us" }}
+      >
+        <PopCloud label="What we build and run" items={["Corporate training", "AI at work", "Custom eLearning", "Storyline and Rise", "SCORM", "College programmes", "Workshops", "Scenarios"]} />
+      </PopHero>
 
-      {/* ── 2 · Who we're looking for ── */}
-      <section className="relative isolate py-20 text-board sm:py-24 overflow-clip">
-        <Ambient tone="light" variant={0} />
-        <Container className="relative">
-          <Reveal>
-            <Eyebrow label="Who We Work With" />
-          </Reveal>
-          <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-3">
-            {LOOKING_FOR.map((l, i) => (
-              <Reveal key={l.k} delay={i * 80} className="min-w-0">
-                <div className="border-t-2 border-gold/60 pt-4">
-                  <h2 className="font-playfair text-xl font-bold text-board">{l.k}</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-gray-600 sm:text-base">{l.v}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-          <Reveal delay={120}>
-            <p className="mt-12 max-w-2xl text-base leading-relaxed text-gray-600">
-              Everything we build is interactive. Learners make decisions, practise and get feedback.
-              See what that looks like on{" "}
-              <Link href="/learning-studio" className="font-semibold text-board underline decoration-gold/50 underline-offset-4">
-                the Studio overview
-              </Link>
-              .
-            </p>
-          </Reveal>
-        </Container>
-      </section>
+      <PopSection id="roles" labelledBy="roles-heading" variant={2}>
+        <PopHeading id="roles-heading">
+          Three ways to <Pop>work with us.</Pop>
+        </PopHeading>
+        <PopLead>Pick the one that is closest to you. The button opens an email with the subject filled in.</PopLead>
+        <div className="mt-12">
+          <PopCards items={ROLES} cols={3} />
+        </div>
+      </PopSection>
 
-      {/* ── 3 · Act ── */}
-      <section className="relative isolate border-t border-board/10 pb-24 pt-16 text-board sm:pb-28 overflow-clip">
-        <Ambient tone="light" variant={2} />
-        <Container className="relative">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-            <Reveal className="min-w-0 lg:col-span-5">
-              <h2 className="break-words font-playfair text-[clamp(1.75rem,4.8vw,3rem)] font-bold leading-[1.12] tracking-tight">
-                Send us your profile.
-              </h2>
-              <p className="mt-5 max-w-md text-base leading-relaxed text-gray-600">
-                One email with the five things listed here. That's all we need to start.
-              </p>
-            </Reveal>
-            <Reveal delay={100} className="min-w-0 lg:col-span-7">
-              <p className="text-[11px] font-semibold text-gold-deep">Email us with</p>
-              <ul className="mt-4 divide-y divide-board/10 border-y border-board/10">
-                {TRAINER_ASKS.map((t) => (
-                  <li key={t} className="py-3.5 text-base text-board">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <a
-                  href={TRAINER_MAILTO}
-                  className="inline-flex items-center gap-2 rounded-md bg-board px-5 py-3 text-sm font-semibold text-chalk transition-colors hover:bg-board-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
-                >
-                  <Mail size={15} aria-hidden /> Email your profile
-                </a>
-                <span className="min-w-0 break-all text-sm text-gray-500">{CONTACT_EMAIL}</span>
-              </div>
-            </Reveal>
-          </div>
-        </Container>
-      </section>
+      <PopSection labelledBy="how">
+        <PopHeading id="how">
+          One email. <Pop>That is the whole application.</Pop>
+        </PopHeading>
+        <PopSteps steps={STEPS} />
+        <a
+          href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Application: [Your name]")}`}
+          className={`btn-shine mt-12 inline-flex items-center gap-2 rounded-full bg-chalk-yellow px-7 py-4 text-base font-bold text-[color:var(--board-black)] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chalk-yellow focus-visible:ring-offset-2 ${popFocus}`}
+        >
+          <Mail size={18} aria-hidden /> {CONTACT_EMAIL}
+        </a>
+      </PopSection>
+
+      <StudioFaq faqs={FAQS} />
     </div>
   );
 }
