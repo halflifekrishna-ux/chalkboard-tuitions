@@ -9,6 +9,8 @@ const nextConfig = {
     // function needs the files bundled with it.
     outputFileTracingIncludes: {
       "/learning-studio/**": ["./src/assets/fonts/**", "./public/studio-emblem.png"],
+      // Private courses live outside public/ and are read from disk by the route.
+      "/work/private/**": ["./private-courses/**"],
     },
     serverActions: {
       // photo (5 MB) and document (10 MB) uploads go through Server Actions
@@ -52,6 +54,18 @@ const nextConfig = {
       // so this one file may be framed by our own origin. Later rules win.
       {
         source: "/learning-studio/sample-lessons.html",
+        headers: [{ key: "X-Frame-Options", value: "SAMEORIGIN" }],
+      },
+      // Private portfolio: never indexed. The course frame is same-origin only.
+      {
+        source: "/work/private/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+          { key: "Cache-Control", value: "private, no-store" },
+        ],
+      },
+      {
+        source: "/work/private/course/:path*",
         headers: [{ key: "X-Frame-Options", value: "SAMEORIGIN" }],
       },
     ];
