@@ -80,7 +80,7 @@ export const ROLE_CAPABILITIES: Record<Role, Set<Capability>> = {
     "subjects.manage", "batches.manage", "reports.view", "communications.manage",
     "leads.create", "leads.view", "leads.manage",
     "students.manage", "students.view", "parents.manage",
-    "attendance.mark", "homework.manage", "worksheets.upload", "documents.manage",
+    "attendance.mark", "homework.manage", "worksheets.upload", "fees.manage", "documents.manage",
   ]),
   // Learning Studio business development — studio leads once approved, nothing
   // from the tuitions side.
