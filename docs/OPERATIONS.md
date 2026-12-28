@@ -145,3 +145,18 @@ needed; no destructive drop was performed.
   any failed WhatsApp jobs.
 - **After each deploy:** Developer panel — version, commit, env all green.
 - **Monthly:** confirm a recent Supabase backup exists and PITR is on.
+
+---
+
+## Automatic checks
+
+| Check | When | What it does |
+|---|---|---|
+| No keys or phone numbers | every pull request | Gitleaks reads the whole history with `.gitleaks.toml`. This repository is public |
+| Website works | every pull request | Builds the site with made-up settings, then opens every public page, follows the links, fills in both enquiry forms and checks that every OS page needs a sign-in |
+| Live site | daily, 7:45 am IST | The read-only part of the same checks, on the real site |
+
+Run them yourself: `gitleaks git --redact -v`, `npm run test:e2e` (first time: `npx playwright install chromium`) and `npm run test:live`.
+The tests never sign in, never use real keys and never send a real enquiry. OS pages after sign-in are **not** covered.
+
+If Gitleaks finds a real key: replace the key first, then remove it from the code. Deleting it from the code alone is not enough, because the history is public.

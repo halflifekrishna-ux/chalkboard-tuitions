@@ -1,0 +1,49 @@
+# Secret check (Gitleaks). The default rules miss Telegram bot tokens and Supabase's
+# newer secret keys, so those are added here. Run: gitleaks git --redact -v
+title = "Chalkboard secret check"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "telegram-bot-token"
+description = "Telegram bot token"
+regex = '''\b[0-9]{8,10}:AA[A-Za-z0-9_-]{32,34}\b'''
+
+[[rules]]
+id = "supabase-secret-key"
+description = "Supabase secret key"
+regex = '''\bsb_secret_[A-Za-z0-9_-]{20,}'''
+
+[[rules]]
+id = "supabase-access-token"
+description = "Supabase account token"
+regex = '''\bsbp_(?:oauth_)?[a-f0-9]{40}\b'''
+
+[[rules]]
+id = "resend-api-key"
+description = "Resend key"
+regex = '''\bre_[A-Za-z0-9]{8}_[A-Za-z0-9]{20,}\b'''
+
+[[rules]]
+id = "meta-access-token"
+description = "Meta or WhatsApp access token"
+regex = '''(?:^|[^A-Za-z0-9+/])(EAA[A-Za-z0-9]{60,})(?:$|[^A-Za-z0-9+/=])'''
+secretGroup = 1
+
+# This repository is public: parents' and students' numbers must never be in it.
+[[rules]]
+id = "indian-mobile-number"
+description = "Indian mobile number (personal data in a public repository)"
+regex = '''(?:^|[^0-9A-Za-z.#-])((?:\+?91[ -]?)?[6-9][0-9]{4}[ -]?[0-9]{5})(?:$|[^0-9A-Za-z.])'''
+secretGroup = 1
+
+[[rules.allowlists]]
+description = "Our own published number, and made-up numbers used in examples and tests"
+regexTarget = "secret"
+regexes = [
+  '''74114 ?46381''',
+  '''98765 ?43210''',
+  '''98450[ -]?12345''',
+  '''(?:90000|99990) ?00\d{3}''',
+]
