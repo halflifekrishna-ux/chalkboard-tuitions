@@ -22,7 +22,7 @@ export const TUITIONS_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What are the class timings?",
-    a: "We run weekday batches from 4 PM to 8 PM, Monday to Friday. WhatsApp us to check current slot availability for your preferred grade.",
+    a: "The centre is open 4 PM to 8:30 PM, Monday to Saturday, and closed on Sundays. Each batch runs five days a week. WhatsApp us to check current slot availability for your preferred grade.",
   },
   {
     q: "Where is your tuition centre?",

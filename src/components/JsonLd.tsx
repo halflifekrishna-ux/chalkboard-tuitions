@@ -50,7 +50,7 @@ const schema = {
       areaServed: CENTRE.areasServed.map((name) => ({ "@type": "Place", name })),
       openingHoursSpecification: {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
         opens: CENTRE.hours.opens,
         closes: CENTRE.hours.closes,
       },

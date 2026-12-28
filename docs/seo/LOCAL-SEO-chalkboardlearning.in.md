@@ -33,7 +33,7 @@ Scores are estimates from public signals. This audit could not see GBP Insights,
 1. **Google Business Profile** (business.google.com):
    - Primary category **Tutoring service**. Secondary: **Coaching center**, **Educational institution**, **Learning center**.
    - Name exactly "Chalkboard Tuitions" (no keywords stuffed in, which is a suspension risk).
-   - Address exactly as above. Hours Mon–Fri 4–8 PM.
+   - Address exactly as above. Hours Mon–Sat 4–8:30 PM, Sunday closed.
    - Website: `https://www.chalkboardlearning.in/tuitions` (the tuition page, not the homepage).
    - Description: grades 1–10, CBSE/ICSE/State Board, max 8 per batch, nearby areas served.
    - **Services:** one per board and per grade band.
