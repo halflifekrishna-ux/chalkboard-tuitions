@@ -34,9 +34,34 @@ environment health, and applied migrations — check it after every deploy.
 
 ## Database migrations
 
-Migrations live in `supabase/migrations/` and are **run manually** in the
-Supabase SQL Editor (or via `supabase db push`). Run them **in order**; each is
-idempotent and safe to re-run.
+Migrations live in `supabase/migrations/` and are **run manually**, after
+approval. Run them **in order**; each is idempotent and safe to re-run.
+
+**Merging a pull request does not change the database.** Supabase's GitHub
+integration would otherwise apply new files to production on merge, so
+`supabase/config.toml` turns that off.
+
+**File names must match what the live database recorded.** Up to `0019` that is
+a plain number. After that it is the date and time the migration was applied, so
+a new file is named `YYYYMMDDHHMMSS_name.sql`. Once it has been applied, rename
+the file to the version shown in Supabase → Database → Migrations. If the live
+database has a version with no matching file, the "Supabase Preview" check fails
+with "Remote migration versions not found in local migrations directory".
+
+Comments and older notes still use the short numbers for these:
+
+| Short number | File |
+|---|---|
+| 0020 | `20261227050034_private_portfolio` |
+| 0021 | `20261226143701_hq_sync` |
+| 0022 | `20261227004606_hq_sync_funnel_totals` |
+| 0023 | `20261228122402_system_stats_signed_in_only` |
+| 0024 | `20261228160951_fees` |
+| 0025 | `20261228161412_attendance_spell` |
+| 0026 | `20261228164008_admin_fees` |
+| 0027 | `20261228175246_lead_next_steps` |
+
+What the first ones do:
 
 | File | Adds |
 |---|---|

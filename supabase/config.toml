@@ -1,0 +1,7 @@
+# Read by Supabase's GitHub integration.
+project_id = "chalkboard-tuitions"
+
+# Merging a pull request must never change the live database by itself.
+# Migrations are applied by hand, after approval: see docs/OPERATIONS.md.
+[db.migrations]
+enabled = false
