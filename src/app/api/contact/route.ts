@@ -3,6 +3,7 @@ export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
 import { createServiceClient } from "@/lib/supabase";
 import { getResend, FROM_EMAIL, ADMIN_EMAIL, buildConfirmationEmail, buildAdminEmail } from "@/lib/resend";
+import { addWebsiteLead } from "@/lib/os/website-lead";
 
 export async function POST(req: NextRequest) {
   try {
@@ -35,6 +36,14 @@ export async function POST(req: NextRequest) {
         { error: `DB error: ${dbError.message}` },
         { status: 500 }
       );
+    }
+
+    // Also put it on the OS Leads page. Best-effort: the enquiry is stored above
+    // and the team is emailed below, so the parent never sees this fail.
+    try {
+      await addWebsiteLead(supabase, { name, email, phone, child_grade, board, message });
+    } catch (leadErr) {
+      console.error("Website enquiry did not reach the Leads page:", leadErr);
     }
 
     // The enquiry is safely stored by this point. Email is best-effort from
