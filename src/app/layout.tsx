@@ -1,33 +1,9 @@
 import type { Metadata } from "next";
-import { Playfair_Display, DM_Sans, Special_Elite } from "next/font/google";
 import "./globals.css";
+import { dmSans, dmSansExt, playfair, playfairExt, specialElite, specialEliteExt } from "@/lib/fonts";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { WhatsAppFab } from "@/components/ui/whatsapp-fab";
 import { SITE_URL, OG_IMAGES } from "@/lib/site";
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-  weight: ["400", "700", "900"],
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-dm-sans",
-  weight: ["300", "400", "500", "600"],
-  display: "swap",
-});
-
-// Only the Tuitions page uses this face. Not preloaded, so other pages stop
-// paying for it on first paint; Tuitions still loads it when it's used.
-const specialElite = Special_Elite({
-  subsets: ["latin"],
-  variable: "--font-special-elite",
-  weight: "400",
-  display: "swap",
-  preload: false,
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -101,7 +77,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-IN"
-      className={`${playfair.variable} ${dmSans.variable} ${specialElite.variable}`}
+      className={`${playfair.variable} ${playfairExt.variable} ${dmSans.variable} ${dmSansExt.variable} ${specialElite.variable} ${specialEliteExt.variable}`}
       suppressHydrationWarning
     >
       <body className="antialiased">

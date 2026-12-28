@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Bricolage_Grotesque } from "next/font/google";
+import { bricolage, bricolageExt } from "@/lib/font-bricolage";
 import { ArrowRight } from "lucide-react";
 import { Ribbon } from "@/components/marketing/Ribbon";
 import { Container } from "@/components/ui/container";
@@ -11,9 +11,6 @@ import { SITE_URL, OG_IMAGES } from "@/lib/site";
 import { RATING } from "@/lib/reviews";
 import { ENROLMENTS, FIRST_YEAR } from "@/lib/portfolio";
 import { Ambient } from "@/components/ui/ambient";
-
-// The homepage's display face. Loaded here so only the homepage pays for it.
-const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
 
 export const metadata: Metadata = {
   title: { absolute: "Chalkboard Bengaluru | Tuitions, Corporate and College Training" },
@@ -109,7 +106,7 @@ function FactTile({ figure, label, hue, pan }: { figure: string; label: string; 
 
 export default function HomePage() {
   return (
-    <div className={`${bricolage.variable} overflow-x-clip bg-[color:var(--board-black)] text-chalk`}>
+    <div className={`${bricolage.variable} ${bricolageExt.variable} overflow-x-clip bg-[color:var(--board-black)] text-chalk`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
 
       {/* ── Hero: headline and two actions on the left, the three-card collage on the right ── */}

@@ -37,10 +37,10 @@ module.exports = {
         "pop-lime": "#b8f05a",
       },
       fontFamily: {
-        playfair: ["var(--font-playfair)", "serif"],
-        sans: ["var(--font-dm-sans)", "sans-serif"],
-        "special-elite": ["var(--font-special-elite)", "cursive"],
-        display: ["var(--font-bricolage)", "var(--font-dm-sans)", "sans-serif"],
+        playfair: ["var(--font-playfair-ext)", "var(--font-playfair)", "serif"],
+        sans: ["var(--font-dm-sans-ext)", "var(--font-dm-sans)", "sans-serif"],
+        "special-elite": ["var(--font-special-elite-ext)", "var(--font-special-elite)", "cursive"],
+        display: ["var(--font-bricolage-ext)", "var(--font-bricolage)", "var(--font-dm-sans-ext)", "var(--font-dm-sans)", "sans-serif"],
       },
       backgroundImage: {
         "chalk-lines":
