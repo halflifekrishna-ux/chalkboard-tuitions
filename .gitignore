@@ -40,3 +40,7 @@ yarn-error.log*
 *.pem
 .env*
 android/.kotlin/
+
+# Browser checks
+test-results/
+playwright-report/

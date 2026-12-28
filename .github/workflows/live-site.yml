@@ -1,0 +1,28 @@
+name: Live site
+
+# Read-only: opens the real pages, follows the links and checks the sign-in guard.
+# It never submits a form. GitHub emails the repository owner when it fails.
+on:
+  schedule:
+    - cron: "15 2 * * *" # 7:45 am IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    name: Live site is up
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:live
