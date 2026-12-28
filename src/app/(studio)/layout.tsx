@@ -5,10 +5,7 @@ import { RefBeacon } from "@/components/marketing/learning-studio/RefBeacon";
 import { Analytics } from "@/components/marketing/Analytics";
 import { STUDIO_NAME } from "@/lib/studio";
 import "./studio.css";
-import { Bricolage_Grotesque } from "next/font/google";
-
-// The homepage's display face, for every Studio page (the loud kit in Pop.tsx).
-const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
+import { bricolage, bricolageExt } from "@/lib/font-bricolage";
 
 /**
  * Learning Studio layout. Its own route group so the Studio gets its own
@@ -32,7 +29,7 @@ export default function StudioLayout({ children }: { children: React.ReactNode }
   return (
     <>
       <EcosystemNavbar />
-      <main className={`studio ${bricolage.variable}`}>{children}</main>
+      <main className={`studio ${bricolage.variable} ${bricolageExt.variable}`}>{children}</main>
       <StudioFooter />
       <RefBeacon />
       <Analytics />
