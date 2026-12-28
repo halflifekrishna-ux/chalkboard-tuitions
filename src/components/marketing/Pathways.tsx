@@ -34,7 +34,7 @@ const PATHS: Path[] = [
     href: "/tuitions",
     title: "Tuitions for Grades 1 to 10",
     description: "CBSE, ICSE and State Board tuitions in Kammanahalli, near Kalyan Nagar and HRBR Layout.",
-    fact: "Small batches, 4 to 8 PM, Monday to Friday",
+    fact: "Small batches, centre open 4 to 8:30 PM, Monday to Saturday",
     cta: "See how classes run",
     icon: GraduationCap,
     hue: "var(--chalk-yellow)",

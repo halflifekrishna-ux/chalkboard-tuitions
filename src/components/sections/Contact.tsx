@@ -132,7 +132,7 @@ export function Contact() {
               <div>
                 <p className="font-semibold text-chalk text-sm mb-1">Batch Timings</p>
                 <div className="text-chalk/60 text-sm space-y-0.5">
-                  <p>4:00 PM to 8:00 PM, Monday to Friday</p>
+                  <p>Centre open 4:00 PM to 8:30 PM, Monday to Saturday. Closed on Sundays.</p>
                 </div>
               </div>
             </div>

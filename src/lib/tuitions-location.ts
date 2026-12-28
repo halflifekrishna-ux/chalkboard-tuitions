@@ -19,7 +19,7 @@ export const CENTRE = {
   // The Google Business Profile pin — Google trusts its own coordinates.
   geo: { latitude: 13.0158889, longitude: 77.6361816 },
   mapsUrl: "https://maps.app.goo.gl/GUPsuattjnL3HrsT7",
-  hours: { days: "Monday to Friday", opens: "16:00", closes: "20:00", display: "4–8 PM, Monday to Friday" },
+  hours: { days: "Monday to Saturday", opens: "16:00", closes: "20:30", display: "4–8:30 PM, Monday to Saturday" },
   facebook: "https://www.facebook.com/p/ChalkBoard-Tutions-61556611419426/",
   instagram: "https://www.instagram.com/chalkboard.tuitions/",
   /**

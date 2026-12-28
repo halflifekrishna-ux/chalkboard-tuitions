@@ -249,7 +249,7 @@ function Route({ topic }: { topic: ContactTopic }) {
             </a>
           </div>
           <p className="flex items-center gap-2 text-xs text-chalk/50">
-            <Clock size={13} aria-hidden /> Classes {CENTRE.hours.display}
+            <Clock size={13} aria-hidden /> Centre open {CENTRE.hours.display}
           </p>
         </div>
       );

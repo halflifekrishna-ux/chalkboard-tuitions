@@ -17,7 +17,7 @@ const features = [
   {
     icon: Calendar,
     title: "5 Days a Week",
-    description: "Monday to Friday, 4 to 8 PM. Steady beats cramming.",
+    description: "Classes run five days a week. Centre open 4 to 8:30 PM, Monday to Saturday.",
     gradient: "from-board/80 to-board-light/50",
     iconColor: "text-chalk-yellow",
     iconBg: "bg-chalk-yellow/10",
