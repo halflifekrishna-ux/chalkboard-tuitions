@@ -34,7 +34,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: { q?: 
 
   let query = supabase
     .from("crm_leads")
-    .select("id, full_name, phone, vertical, status, next_action, next_action_at, created_at, owner:assigned_to(full_name)")
+    .select("id, full_name, organisation, phone, vertical, status, next_action, next_action_at, created_at, owner:assigned_to(full_name)")
     .is("deleted_at", null)
     .order("created_at", { ascending: false })
     .limit(200);
@@ -138,6 +138,9 @@ export default async function LeadsPage({ searchParams }: { searchParams: { q?: 
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="font-semibold text-base truncate" style={{ color: "#f5f0e8" }}>{l.full_name}</p>
+                      {l.organisation && l.organisation !== l.full_name && (
+                        <p className="text-xs mt-0.5 truncate" style={{ color: "rgba(245,240,232,0.7)" }}>{l.organisation}</p>
+                      )}
                       <p className="text-xs mt-1 flex items-center gap-2 flex-wrap" style={{ color: "rgba(245,240,232,0.5)" }}>
                         <span className="flex items-center gap-1"><Phone size={11} /> {l.phone}</span>
                         {owner && <span>· {owner.full_name}</span>}
