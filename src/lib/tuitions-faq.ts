@@ -29,6 +29,10 @@ export const TUITIONS_FAQS: { q: string; a: string }[] = [
     a: "2nd Floor, Pooja Arcade, 50/2, Kammanahalli Main Road, St Thomas Town, Bengaluru 560084 — close to Kalyan Nagar, HRBR Layout, Banaswadi and Lingarajapuram. Use the map link on this page for directions, or WhatsApp us and we'll send the pin.",
   },
   {
+    q: "Do you offer CBSE tuition for students in Kalyan Nagar and HRBR Layout?",
+    a: "Yes. Our centre is on Kammanahalli Main Road, and children from Kalyan Nagar and HRBR Layout attend our CBSE, ICSE and Karnataka State Board batches for Grades 1 to 10. Book a free demo class by WhatsApp to see a batch before you decide.",
+  },
+  {
     q: "Are the workbooks included in the fee?",
     a: "Yes — branded Chalkboard Tuitions workbooks are included in all packages. These are curated workbooks with exercises, solved examples, and board-pattern questions. No extra charges for materials.",
   },

@@ -10,16 +10,19 @@ import { About } from "@/components/sections/About";
 import { FAQ } from "@/components/sections/FAQ";
 import { Contact } from "@/components/sections/Contact";
 import { JsonLd } from "@/components/JsonLd";
+import { AreasServed } from "@/components/marketing/AreasServed";
 import { LegacyProof } from "@/components/marketing/LegacyProof";
 import { SITE_URL, OG_IMAGES } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: "Tuition Centre in Kammanahalli, Bengaluru | Chalkboard" },
   description:
-    "Small-batch tuitions for Grades 1–10 in Kammanahalli, near Kalyan Nagar & HRBR Layout. Max 8 per batch. CBSE, ICSE & State Board. Free demo class.",
+    "Small-batch tuitions for Grades 1–10 in Kammanahalli, for families in Kalyan Nagar & HRBR Layout. Max 8 per batch. CBSE, ICSE & State Board. Free demo class.",
   keywords: [
     "tuition centre Kammanahalli",
     "tuition classes Kalyan Nagar",
+    "CBSE tuition Kalyan Nagar",
+    "tuitions HRBR Layout",
     "CBSE tuitions Bangalore",
     "ICSE tuitions Bengaluru",
     "state board tuitions Bangalore",
@@ -56,6 +59,7 @@ export default function TuitionsPage() {
       <Testimonials />
       <Pricing />
       <About />
+      <AreasServed />
       <FAQ />
       <Contact />
     </>
