@@ -10,8 +10,8 @@ import { POSTS, postPath } from "@/lib/insights";
  * Google stops trusting a sitemap's lastmod once it sees that.
  */
 const PAGE_UPDATED = {
-  home: "2026-10-28",
-  tuitions: "2026-10-22",
+  home: "2026-12-06",
+  tuitions: "2026-12-28",
   contact: "2026-10-22",
   about: "2026-10-28",
   os: "2026-10-21",

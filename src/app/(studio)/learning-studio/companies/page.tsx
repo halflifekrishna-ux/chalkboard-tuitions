@@ -50,6 +50,8 @@ const TRACKS = [
     body: "Case-based sessions under the POSH Act, 2013, built on your own workplace.",
     icon: ShieldCheck,
     pills: ["POSH Act, 2013", "Case discussion", "Managers and staff"],
+    href: STUDIO_PAGES.poshTraining.path,
+    cta: "POSH training for companies",
   },
   {
     id: "data",
